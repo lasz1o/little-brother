@@ -4,12 +4,12 @@ Der Quellcode von LittleBrother steht unter der [Apache-Lizenz 2.0](LICENSE).
 Gemäß Abschnitt 6 der Apache-Lizenz 2.0 räumt die Softwarelizenz **keine**
 Rechte an den Namen, Marken oder visuellen Kennzeichen dieses Projekts ein.
 
-## Geschützte Kennzeichen
+## Name und Kennzeichen
 
 Die folgenden Bestandteile sind vom freien Code-Fork ausgenommen:
 
-- der App- und Projektname **„LittleBrother“** sowie **„LittleBrother: Who's Watching?“**,
-- das App-Icon (`LittleBrother/AppIcon.icon`) und davon abgeleitete Bildmarken,
+- der App- und Projektname **„LittleBrother“** sowie **„LittleBrother: Who's Watching“**,
+- das App-Icon (`LittleBrother/AppIcon.icon`) und davon abgeleitete Grafiken,
 - die Domain **`little-brother.de`** sowie offizielle App-Store-Auftritte.
 
 ## Regeln für Forks und eigene Builds
