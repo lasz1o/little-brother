@@ -10,7 +10,7 @@ enum TrustedPackKeys {
         publicKey: "Ip9JzAxtui3uNdcG9m7wH4MTB10aITiUVk9Ym0+W39U="
     )
 
-    /// Offline verwahrter Ersatzschlüssel für Rotation oder Kompromittierung.
+    /// Ersatzschlüssel für Rotation oder Kompromittierung; im Pipeline-Workflow nicht hinterlegt.
     private static let backup = (
         id: "lb-pack-backup-2026-11",
         publicKey: "F5GgALYYXfA0zXG7NVBgVcc1l3qP91nehF3aR86a3LI="

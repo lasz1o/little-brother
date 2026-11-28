@@ -25,7 +25,7 @@ Schlüssel werden entsprechend behandelt.
 |---|---|---|
 | Entwicklung (`lb-pack-dev-…`) | `~/.config/littlebrother/keys/<key-id>.key`, Verzeichnis `700`, Datei `600` | Entwicklerrechner |
 | Produktion, aktiv | GitHub-Actions-Secret `LB_PACK_SIGNING_KEY` des täglichen Pipeline-Workflows; im Lauf als Datei `600` im temporären Verzeichnis des Runners, am Ende gelöscht | Pipeline-Workflow |
-| Produktion, Ersatz | **offline**: verschlüsselter Datenträger bzw. Papier-Backup des Base64-Seeds an zwei getrennten Orten | nur für Rotation/Notfall |
+| Produktion, Ersatz | Sicherungskopie beim Betreiber, nicht im Pipeline-Workflow hinterlegt | nur für Rotation/Notfall |
 
 Dateiformat: 32-Byte-Ed25519-Seed als Base64-Text mit Zeilenumbruch (roh 32 Byte wird ebenfalls
 gelesen). Der öffentliche Schlüssel lässt sich jederzeit ableiten:
@@ -53,7 +53,7 @@ Aktuelle Schlüssel:
 | Key-ID | Rolle | Öffentlicher Schlüssel (Base64) |
 |---|---|---|
 | `lb-pack-prod-2026-11` | Produktion (aktiv, GitHub Actions Secret & App-Seed) | `Ip9JzAxtui3uNdcG9m7wH4MTB10aITiUVk9Ym0+W39U=` |
-| `lb-pack-backup-2026-11` | Produktion (Ersatz, offline verwahrt) | `F5GgALYYXfA0zXG7NVBgVcc1l3qP91nehF3aR86a3LI=` |
+| `lb-pack-backup-2026-11` | Produktion (Ersatz, nicht im Workflow hinterlegt) | `F5GgALYYXfA0zXG7NVBgVcc1l3qP91nehF3aR86a3LI=` |
 
 Der frühere Phase-1-Entwicklungsschlüssel `lb-pack-dev-2026-10` ist seit dem Wechsel auf den Produktions-Seed aus `trustedKeys` entfernt und in `revokedKeyIDs` eingetragen.
 
@@ -88,7 +88,7 @@ gültige Generation. Das ist gewollt: Daten werden alt, aber nie unsigniert.
 - **Beide verloren:** neue Schlüssel nur per App-Update. Bis dahin keine Pack-Updates; der Seed-Pack und
   bereits installierte Generationen bleiben nutzbar.
 
-`TrustedPackKeys` enthält den Produktionsschlüssel (`lb-pack-prod-2026-11`) und den offline gelagerten
+`TrustedPackKeys` enthält den Produktionsschlüssel (`lb-pack-prod-2026-11`) und den
 Ersatzschlüssel (`lb-pack-backup-2026-11`); der frühere Entwicklungsschlüssel `lb-pack-dev-2026-10`
 ist widerrufen.
 
