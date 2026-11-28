@@ -1,0 +1,91 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother"
+          }
+        }
+      }
+    },
+    "CameraReport" : {
+      "comment" : "Purpose of temporary full-accuracy location access for reporting a missing camera (NSLocationTemporaryUsageDescriptionDictionary)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für die Meldung einer fehlenden Kamera braucht LittleBrother einmalig deinen genauen Standort. Er wird nur gesendet, wenn du die Meldung an OpenStreetMap ausdrücklich bestätigst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To report a missing camera, LittleBrother needs your precise location once. It is sent only if you explicitly confirm the report to OpenStreetMap."
+          }
+        }
+      }
+    },
+    "NSLocationAlwaysAndWhenInUseUsageDescription" : {
+      "comment" : "Privacy - Location Always and When In Use Usage Description",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother nutzt deinen Standort im Hintergrund ausschließlich auf diesem iPhone, um dir in deinem gewählten Radius Hinweise auf bekannte Kameras zu geben. Dein Bewegungsverlauf wird nicht an uns gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother uses your location in the background only on this iPhone to alert you to known cameras within your chosen radius. Your movement history is not sent to us."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Privacy - Location When In Use Usage Description",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother nutzt deinen Standort auf dem iPhone, um Kameras in deiner Nähe zu zeigen und dir unterwegs Hinweise zu geben. Dein Standort wird nicht an uns gesendet. Meldest du eine Kamera, geht die gemeldete Position erst nach deiner Bestätigung an OpenStreetMap."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother uses your location on your iPhone to show cameras near you and to alert you on the go. Your location is not sent to us. If you report a camera, the reported position goes to OpenStreetMap only after you confirm."
+          }
+        }
+      }
+    },
+    "WarningSession" : {
+      "comment" : "Purpose of temporary full-accuracy location access (NSLocationTemporaryUsageDescriptionDictionary)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Hinweise auf Kameras in deinem gewählten Radius braucht LittleBrother während der Sitzung deinen genauen Standort. Er bleibt auf diesem iPhone."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To alert you to cameras within your chosen radius, LittleBrother needs your precise location during the session. It stays on this iPhone."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

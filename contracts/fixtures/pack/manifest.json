@@ -1,0 +1,8 @@
+{
+  "format": "lb-signed-envelope",
+  "version": 1,
+  "purpose": "pack-manifest",
+  "key_id": "lb-test-vector-1",
+  "payload": "eyJtYW5pZmVzdF92ZXJzaW9uIjoxLCJjb3VudHJ5IjoiREUiLCJnZW5lcmF0aW9uIjoxMDAwLCJjcmVhdGVkX2F0IjoiMjAyNi0xMC0xN1QxMTowMDowMFoiLCJzb3VyY2UiOnsibmFtZSI6Ik9wZW5TdHJlZXRNYXAiLCJzbmFwc2hvdF9hdCI6IjIwMjYtMTAtMTZUMjA6MjE6MDJaIiwibGljZW5zZSI6Ik9EYkwtMS4wIiwiYXR0cmlidXRpb24iOiLCqSBPcGVuU3RyZWV0TWFwLU1pdHdpcmtlbmRlIiwic25hcHNob3RfdXJsIjpudWxsfSwicGFjayI6eyJwYXRoIjoiREUtMTAwMC5sYnBhY2siLCJmb3JtYXQiOiJzcWxpdGUzK2RlZmxhdGUtcmF3IiwicGFja19zY2hlbWEiOjIsInNoYTI1NiI6IjE1OGZlYTY2ZmE1ODc5ZTBkMzQyYmY5NWI0MTYzMGU3OWEzYjViOGE2NGM0ZDYyZDJiN2Q4Y2MzODJhOTMyYzQiLCJjb21wcmVzc2VkX3NpemUiOjE1NTUsInVuY29tcHJlc3NlZF9zaXplIjoyODY3MiwicmVjb3JkX2NvdW50IjozfX0=",
+  "signature": "osZY98dgtsmLRTptcJYPWlxwvHgGNOuYOCJ+pDkoR3/0e9yIkzsoNPYa6x+e0dulUaFzmFfbvS0cMQHVcypSAQ=="
+}

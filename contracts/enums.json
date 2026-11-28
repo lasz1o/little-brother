@@ -1,0 +1,57 @@
+{
+  "_comment": "Verbindliche Zahlenwerte für Pack-Enums. Swift (LBDomain/Camera.swift) und Python (pipeline) werden in Tests gegen diese Datei geprüft. Werte niemals umnummerieren; entfernte Werte bleiben reserviert.",
+  "camera_status": {
+    "unknown": 0,
+    "imported": 1,
+    "provisional": 2,
+    "verified": 3,
+    "stale": 4,
+    "disputed": 5,
+    "removed": 6
+  },
+  "camera_type": {
+    "unknown": 0,
+    "fixed": 1,
+    "dome": 2,
+    "panning": 3
+  },
+  "mount_type": {
+    "unknown": 0,
+    "wall": 1,
+    "pole": 2,
+    "ceiling": 3,
+    "street_lamp": 4,
+    "other": 99
+  },
+  "zone": {
+    "unknown": 0,
+    "town": 1,
+    "parking": 2,
+    "traffic": 3,
+    "shop": 4,
+    "bank": 5,
+    "building": 6,
+    "other": 99
+  },
+  "area": {
+    "unknown": 0,
+    "public": 1,
+    "outdoor": 2,
+    "indoor": 3
+  },
+  "alpr": {
+    "unknown": 0,
+    "yes": 1,
+    "no": 2
+  },
+  "source_kind": {
+    "unknown": 0,
+    "openstreetmap": 1,
+    "community": 2
+  },
+  "hint_policy": {
+    "allowed": 0,
+    "suppressed_near_enforcement": 1,
+    "suppressed_other": 99
+  }
+}

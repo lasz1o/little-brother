@@ -1,0 +1,6 @@
+# Denylist für Takedowns (docs/operations/pipeline.md).
+# Eine Zeile je OSM-Objekt. Spalten: osm_ref (z. B. node/123), reason (knapp, ohne personenbezogene
+# Daten), date (Aufnahme, JJJJ-MM-TT), review_date (nächster Prüftermin, JJJJ-MM-TT, optional).
+# Beispiel (auskommentiert):
+# node/123456789,Takedown-Anfrage Eigentümer (Vorgang 2026-001),2026-10-17,2027-04-17
+osm_ref,reason,date,review_date

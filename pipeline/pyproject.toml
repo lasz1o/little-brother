@@ -1,0 +1,36 @@
+[project]
+name = "lbpipeline"
+version = "0.1.0"
+description = "LittleBrother-Datenpipeline: OSM-Überwachungskameras → signierter Kamerapack"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "osmium==4.3.1",
+    "cryptography>=50",
+]
+
+[project.scripts]
+lbpipeline = "lbpipeline.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.14",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "C4"]
+# Deutsche Texte verwenden bewusst typografische Zeichen („“, –).
+ignore = ["RUF001", "RUF002", "RUF003"]

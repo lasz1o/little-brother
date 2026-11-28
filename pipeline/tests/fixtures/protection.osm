@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Schutzfilter. Synthetische Koordinaten; Abstände in Metern relativ zum jeweiligen Bezugspunkt.
+     Erzeugt mit einem Hilfsskript (lokale äquidistante Projektion, wie lbpipeline.protection). -->
+<osm version="0.6" generator="lbpipeline-tests">
+  <!-- A: Wohnhaus (building=house) 10 m × 10 m -->
+  <node id="1001" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000000" lon="8.0000000"/>
+  <node id="1002" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000000" lon="8.0001399"/>
+  <!-- R2: Kamera ist Eckpunkt des Wohnhauses → residential_private -->
+  <node id="1003" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000899" lon="8.0001399">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <node id="1004" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000899" lon="8.0000000"/>
+  <!-- R1: innerhalb des Wohnhauses → residential_private -->
+  <node id="1005" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000450" lon="8.0000700">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- R3: 1,5 m vor der Fassade → residential_private -->
+  <node id="1006" version="1" timestamp="2026-01-01T12:00:00Z" lat="49.9999865" lon="8.0000700">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- R4: 2,5 m vor der Fassade (jenseits 2 m) → aufgenommen -->
+  <node id="1007" version="1" timestamp="2026-01-01T12:00:00Z" lat="49.9999775" lon="8.0000700">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- R5: operator:type=public → aufgenommen -->
+  <node id="1008" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000270" lon="8.0000420">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="operator:type" v="public"/>
+  </node>
+  <!-- R6: Betreiber Polizei → aufgenommen -->
+  <node id="1009" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000270" lon="8.0000979">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="operator" v="Polizeipräsidium Musterstadt"/>
+  </node>
+  <!-- R7: Wohnungsgesellschaft ist kein öffentlicher Betreiber → residential_private -->
+  <node id="1010" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000630" lon="8.0000420">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="operator" v="Stadt und Land"/>
+  </node>
+  <!-- B: Wohnblock als Multipolygon (building=apartments) mit Innenhof -->
+  <node id="1011" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000000" lon="8.0010000"/>
+  <node id="1012" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000000" lon="8.0015596"/>
+  <node id="1013" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0003597" lon="8.0015596"/>
+  <node id="1014" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0003597" lon="8.0010000"/>
+  <node id="1015" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000899" lon="8.0011399"/>
+  <node id="1016" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000899" lon="8.0014197"/>
+  <node id="1017" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0002698" lon="8.0014197"/>
+  <node id="1018" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0002698" lon="8.0011399"/>
+  <!-- B1: Mitte des Innenhofs, 10 m vom Gebäude → aufgenommen -->
+  <node id="1019" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0001799" lon="8.0012798">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- B2: im Gebäudekörper → residential_private -->
+  <node id="1020" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0001799" lon="8.0010700">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- C: Geschäftshaus (building=commercial) -->
+  <node id="1021" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000000" lon="8.0020000"/>
+  <node id="1022" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000000" lon="8.0021399"/>
+  <node id="1023" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000899" lon="8.0021399"/>
+  <node id="1024" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000899" lon="8.0020000"/>
+  <!-- C1: in einem Nicht-Wohngebäude → aufgenommen -->
+  <node id="1025" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000450" lon="8.0020700">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- D: Militärfläche (landuse=military) 200 m × 200 m -->
+  <node id="1026" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0100000" lon="8.0000000"/>
+  <node id="1027" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0100000" lon="8.0027988"/>
+  <node id="1028" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0117986" lon="8.0027988"/>
+  <node id="1029" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0117986" lon="8.0000000"/>
+  <!-- D1: innerhalb → military_area -->
+  <node id="1030" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0108993" lon="8.0013994">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- D2: 90 m außerhalb (Puffer 100 m) → military_area -->
+  <node id="1031" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0091906" lon="8.0013994">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- D3: 110 m außerhalb → aufgenommen -->
+  <node id="1032" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0090107" lon="8.0013994">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- E: Bunker als Punkte -->
+  <!-- historischer Bunker -->
+  <node id="1033" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000000" lon="8.0100000">
+    <tag k="military" v="bunker"/>
+    <tag k="historic" v="yes"/>
+  </node>
+  <!-- E1: 10 m neben historischem Bunker → aufgenommen -->
+  <node id="1034" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000000" lon="8.0101399">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- Bunker ohne Historik -->
+  <node id="1035" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0017986" lon="8.0100000">
+    <tag k="military" v="bunker"/>
+    <tag k="building" v="bunker"/>
+  </node>
+  <!-- E2: 50 m neben Bunker → military_area -->
+  <node id="1036" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0022483" lon="8.0100000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- military=no -->
+  <node id="1037" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0035973" lon="8.0100000">
+    <tag k="military" v="no"/>
+  </node>
+  <!-- E3: 5 m neben military=no → aufgenommen -->
+  <node id="1038" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0036422" lon="8.0100000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- M: Truppenübungsplatz als Multipolygon-Relation mit ungetaggtem Way -->
+  <node id="1039" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000000" lon="8.0200000"/>
+  <node id="1040" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0000000" lon="8.0213991"/>
+  <node id="1041" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0008993" lon="8.0213991"/>
+  <node id="1042" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0008993" lon="8.0200000"/>
+  <!-- M1: innerhalb → military_area -->
+  <node id="1043" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0004497" lon="8.0206995">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- F: Blitzer (highway=speed_camera) -->
+  <!-- Blitzer -->
+  <node id="1044" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0200000" lon="8.0000000">
+    <tag k="highway" v="speed_camera"/>
+    <tag k="maxspeed" v="50"/>
+  </node>
+  <!-- F1: 90 m entfernt, Zone town bleibt, hint_policy gesperrt -->
+  <node id="1045" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0208094" lon="8.0000000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="surveillance:zone" v="town"/>
+  </node>
+  <!-- F2: 110 m entfernt → unverändert -->
+  <node id="1046" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0190107" lon="8.0000000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="surveillance:zone" v="town"/>
+  </node>
+  <!-- F3: ALPR 90 m entfernt → hint_policy gesperrt, war schon nicht hinweisfähig -->
+  <node id="1047" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0200000" lon="8.0012597">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="ALPR"/>
+  </node>
+  <!-- F4: Zone traffic 50 m entfernt → hint_policy gesperrt, war schon nicht hinweisfähig -->
+  <node id="1048" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0200000" lon="7.9993002">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="surveillance:zone" v="traffic"/>
+  </node>
+  <!-- G: Enforcement-Relation mit ungetaggtem Gerät -->
+  <!-- Gerät (device) ohne eigene Tags -->
+  <node id="1049" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0300000" lon="8.0000000"/>
+  <!-- G1: 50 m vom Gerät, Zone shop bleibt, hint_policy gesperrt -->
+  <node id="1050" version="1" timestamp="2026-01-01T12:00:00Z" lat="50.0304497" lon="8.0000000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="surveillance:zone" v="shop"/>
+  </node>
+  <!-- Wohnhaus A -->
+  <way id="5001" version="1" timestamp="2026-01-01T12:00:00Z">
+    <nd ref="1001"/><nd ref="1002"/><nd ref="1003"/><nd ref="1004"/><nd ref="1001"/>
+    <tag k="building" v="house"/>
+  </way>
+  <!-- B außen -->
+  <way id="5002" version="1" timestamp="2026-01-01T12:00:00Z">
+    <nd ref="1011"/><nd ref="1012"/><nd ref="1013"/><nd ref="1014"/><nd ref="1011"/>
+  </way>
+  <!-- B Innenhof -->
+  <way id="5003" version="1" timestamp="2026-01-01T12:00:00Z">
+    <nd ref="1015"/><nd ref="1016"/><nd ref="1017"/><nd ref="1018"/><nd ref="1015"/>
+  </way>
+  <!-- Geschäftshaus C -->
+  <way id="5004" version="1" timestamp="2026-01-01T12:00:00Z">
+    <nd ref="1021"/><nd ref="1022"/><nd ref="1023"/><nd ref="1024"/><nd ref="1021"/>
+    <tag k="building" v="commercial"/>
+  </way>
+  <!-- Militärfläche D -->
+  <way id="5005" version="1" timestamp="2026-01-01T12:00:00Z">
+    <nd ref="1026"/><nd ref="1027"/><nd ref="1028"/><nd ref="1029"/><nd ref="1026"/>
+    <tag k="landuse" v="military"/>
+  </way>
+  <!-- M außen -->
+  <way id="5006" version="1" timestamp="2026-01-01T12:00:00Z">
+    <nd ref="1039"/><nd ref="1040"/><nd ref="1041"/><nd ref="1042"/><nd ref="1039"/>
+  </way>
+  <!-- Wohnblock B -->
+  <relation id="6001" version="1" timestamp="2026-01-01T12:00:00Z">
+    <member type="way" ref="5002" role="outer"/>
+    <member type="way" ref="5003" role="inner"/>
+    <tag k="type" v="multipolygon"/>
+    <tag k="building" v="apartments"/>
+  </relation>
+  <!-- Übungsplatz M -->
+  <relation id="6002" version="1" timestamp="2026-01-01T12:00:00Z">
+    <member type="way" ref="5006" role="outer"/>
+    <tag k="type" v="multipolygon"/>
+    <tag k="military" v="training_area"/>
+  </relation>
+  <!-- Enforcement G -->
+  <relation id="6003" version="1" timestamp="2026-01-01T12:00:00Z">
+    <member type="node" ref="1049" role="device"/>
+    <tag k="type" v="enforcement"/>
+    <tag k="enforcement" v="maxspeed"/>
+  </relation>
+</osm>

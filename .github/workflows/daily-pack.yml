@@ -1,0 +1,232 @@
+name: Täglicher Kamerapack (DE → Cloudflare R2)
+
+# Im öffentlichen Repository ohne Zeitplan: Der Produktivlauf (täglich 04:15 UTC) läuft getrennt davon.
+# Ein manueller Start braucht die Secrets LB_PACK_SIGNING_KEY und R2_* und bricht ohne sie ab.
+on:
+  workflow_dispatch:
+    inputs:
+      accept_changes:
+        description: "Änderungsgates nach manueller Prüfung einmalig freigeben"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Nur bauen und verifizieren, nichts nach R2 hochladen"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-pack-DE
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    name: DE-Kamerapack bauen & veröffentlichen
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      COUNTRY: DE
+      R2_BUCKET: ${{ vars.R2_BUCKET || 'little-brother-packs' }}
+      KEY_ID: ${{ vars.LB_PACK_KEY_ID || 'lb-pack-prod-2026-11' }}
+      PUBLIC_KEY: ${{ vars.LB_PACK_PUBLIC_KEY || 'Ip9JzAxtui3uNdcG9m7wH4MTB10aITiUVk9Ym0+W39U=' }}
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: uv einrichten
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "pipeline/uv.lock"
+
+      - name: Pipeline-Umgebung synchronisieren und testen
+        working-directory: pipeline
+        run: |
+          uv sync --locked
+          uv run pytest -q
+
+      - name: Eingabedaten von Geofabrik laden und prüfen
+        working-directory: pipeline
+        run: |
+          DATA_DIR="${RUNNER_TEMP}/lb-data"
+          mkdir -p "$DATA_DIR"
+          curl -fsSL -o "$DATA_DIR/germany-latest.osm.pbf" \
+            https://download.geofabrik.de/europe/germany-latest.osm.pbf
+          curl -fsSL -o "$DATA_DIR/germany-latest.osm.pbf.md5" \
+            https://download.geofabrik.de/europe/germany-latest.osm.pbf.md5
+          curl -fsSL -o "$DATA_DIR/germany.poly" \
+            https://download.geofabrik.de/europe/germany.poly
+          (cd "$DATA_DIR" && md5sum -c germany-latest.osm.pbf.md5)
+          uv run lbpipeline state \
+            --input "$DATA_DIR/germany-latest.osm.pbf" \
+            --out "$DATA_DIR/germany-updates-state.txt"
+
+      - name: Vorherigen Stand aus Cloudflare R2 für Qualitätsgates laden
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID || secrets.ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "Keine R2-Zugangsdaten gesetzt – überspringe Vorab-Vergleich."
+            echo "HAS_PREVIOUS=false" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          R2_ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          PREV_DIR="${RUNNER_TEMP}/lb-prev"
+          mkdir -p "$PREV_DIR"
+          if aws s3api head-object \
+            --endpoint-url "$R2_ENDPOINT" \
+            --bucket "$R2_BUCKET" \
+            --key "v1/packs/${COUNTRY}/manifest.json" >/dev/null 2>&1; then
+            aws s3 cp \
+              --endpoint-url "$R2_ENDPOINT" \
+              "s3://${R2_BUCKET}/v1/packs/${COUNTRY}/manifest.json" \
+              "$PREV_DIR/manifest.json"
+            # Der Pfad kommt aus dem noch ungeprüften Manifest: vor jeder Verwendung auf das Format von
+            # contracts.PACK_PATH_RE beschränken (kein Schrägstrich, kein „..“), sonst Abbruch.
+            PREV_PACK="$(python3 -c 'import base64, json, re, sys; env=json.load(open(sys.argv[1])); p=json.loads(base64.b64decode(env["payload"])); path=p["pack"]["path"]; ok=isinstance(path, str) and len(path) <= 255 and ".." not in path and re.fullmatch(r"[A-Za-z0-9._-]+\.lbpack", path); print(path) if ok else sys.exit("::error::Ungültiger Pack-Pfad im bisherigen Manifest")' "$PREV_DIR/manifest.json")"
+            aws s3 cp \
+              --endpoint-url "$R2_ENDPOINT" \
+              "s3://${R2_BUCKET}/v1/packs/${COUNTRY}/${PREV_PACK}" \
+              "$PREV_DIR/${PREV_PACK}"
+            echo "HAS_PREVIOUS=true" >> "$GITHUB_ENV"
+          else
+            echo "Kein bisheriger Stand im Bucket (Erstlauf)."
+            echo "HAS_PREVIOUS=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Kamerapack bauen und unabhängig verifizieren
+        working-directory: pipeline
+        env:
+          SIGNING_KEY: ${{ secrets.LB_PACK_SIGNING_KEY }}
+          ACCEPT_CHANGES: ${{ inputs.accept_changes || false }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::error::Secret LB_PACK_SIGNING_KEY ist nicht gesetzt."
+            exit 1
+          fi
+          umask 077
+          KEY_FILE="${RUNNER_TEMP}/lb-pack.key"
+          printf '%s\n' "$SIGNING_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
+          DATA_DIR="${RUNNER_TEMP}/lb-data"
+          OUT_DIR="${RUNNER_TEMP}/lb-out/${COUNTRY}"
+          mkdir -p "${RUNNER_TEMP}/lb-out"
+
+          ARGS=(
+            build
+            --input "$DATA_DIR/germany-latest.osm.pbf"
+            --state "$DATA_DIR/germany-updates-state.txt"
+            --poly "$DATA_DIR/germany.poly"
+            --denylist config/denylist.csv
+            --key "$KEY_FILE"
+            --key-id "$KEY_ID"
+            --out "$OUT_DIR"
+          )
+          if [ "${HAS_PREVIOUS:-false}" = "true" ]; then
+            ARGS+=(--previous-pack "${RUNNER_TEMP}/lb-prev")
+          fi
+          if [ "$ACCEPT_CHANGES" = "true" ]; then
+            ARGS+=(--accept-changes)
+          fi
+
+          uv run lbpipeline "${ARGS[@]}"
+          uv run lbpipeline verify \
+            --dir "$OUT_DIR" \
+            --public-key "$PUBLIC_KEY" \
+            --key-id "$KEY_ID"
+
+      - name: Atomar nach Cloudflare R2 veröffentlichen
+        if: ${{ !inputs.dry_run }}
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID || secrets.ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::error::Cloudflare-R2-Secrets (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY) fehlen."
+            exit 1
+          fi
+          R2_ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          OUT_DIR="${RUNNER_TEMP}/lb-out/${COUNTRY}"
+          PACK_FILE="$(python3 -c 'import base64, json, sys; env=json.load(open(sys.argv[1])); p=json.loads(base64.b64decode(env["payload"])); print(p["pack"]["path"])' "$OUT_DIR/manifest.json")"
+          LOCAL_SIZE="$(stat -c%s "$OUT_DIR/$PACK_FILE")"
+
+          # 1. Pack-Datei zuerst hochladen (immutable)
+          aws s3api put-object \
+            --endpoint-url "$R2_ENDPOINT" \
+            --bucket "$R2_BUCKET" \
+            --key "v1/packs/${COUNTRY}/${PACK_FILE}" \
+            --body "$OUT_DIR/$PACK_FILE" \
+            --content-type "application/octet-stream" \
+            --cache-control "public, max-age=31536000, immutable"
+
+          # 2. Größe per HEAD prüfen
+          REMOTE_SIZE="$(aws s3api head-object \
+            --endpoint-url "$R2_ENDPOINT" \
+            --bucket "$R2_BUCKET" \
+            --key "v1/packs/${COUNTRY}/${PACK_FILE}" \
+            --query ContentLength --output text)"
+          if [ "$REMOTE_SIZE" != "$LOCAL_SIZE" ]; then
+            echo "::error::Größenabweichung nach Upload: lokal=${LOCAL_SIZE}, R2=${REMOTE_SIZE}"
+            exit 1
+          fi
+
+          # 3. Zuletzt manifest.json aktualisieren (no-cache, ETag-Revalidierung)
+          aws s3api put-object \
+            --endpoint-url "$R2_ENDPOINT" \
+            --bucket "$R2_BUCKET" \
+            --key "v1/packs/${COUNTRY}/manifest.json" \
+            --body "$OUT_DIR/manifest.json" \
+            --content-type "application/json" \
+            --cache-control "no-cache"
+
+          # 4. Alte Packs (> 48 h) entfernen, mindestens aktuelle + vorletzte Generation behalten
+          python3 -c '
+          import datetime as dt, json, subprocess, sys
+          endpoint, bucket, prefix, current = sys.argv[1:5]
+          raw = subprocess.check_output([
+              "aws", "s3api", "list-objects-v2",
+              "--endpoint-url", endpoint, "--bucket", bucket, "--prefix", prefix, "--output", "json"
+          ], text=True)
+          items = [o for o in json.loads(raw).get("Contents", []) if o["Key"].endswith(".lbpack")]
+          items.sort(key=lambda o: o["LastModified"], reverse=True)
+          keep = {f"{prefix}{current}"}
+          for o in items[:2]:
+              keep.add(o["Key"])
+          cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=48)
+          for o in items:
+              if o["Key"] in keep:
+                  continue
+              lm = dt.datetime.fromisoformat(o["LastModified"].replace("Z", "+00:00"))
+              if lm < cutoff:
+                  subprocess.check_call([
+                      "aws", "s3api", "delete-object",
+                      "--endpoint-url", endpoint, "--bucket", bucket, "--key", o["Key"]
+                  ])
+                  print("Entfernt (älter als 48 h):", o["Key"])
+          ' "$R2_ENDPOINT" "$R2_BUCKET" "v1/packs/${COUNTRY}/" "$PACK_FILE"
+
+      - name: Signierschlüssel und große Eingabedaten aufräumen
+        if: always()
+        run: |
+          rm -f "${RUNNER_TEMP}/lb-pack.key"
+          rm -rf "${RUNNER_TEMP}/lb-data"
+
+      - name: Build-Report als Artifact sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pack-report-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/lb-out/DE/report.json
+            ${{ runner.temp }}/lb-out/DE.halted-report.json
+          if-no-files-found: ignore
+          retention-days: 30

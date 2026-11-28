@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Testfälle für die LittleBrother-Pipeline. Koordinaten sind synthetisch. -->
+<osm version="0.6" generator="lbpipeline-tests">
+  <!-- 1: aufgenommen, numerisch -->
+  <node id="1" version="2" timestamp="2026-01-02T12:00:00Z" lat="52.5001000" lon="13.4001000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="surveillance:zone" v="town"/>
+    <tag k="camera:type" v="dome"/>
+    <tag k="camera:mount" v="wall"/>
+    <tag k="camera:direction" v="90"/>
+  </node>
+  <!-- 2: ALPR-Tippfehler aplr, deutsches O -->
+  <node id="2" version="3" timestamp="2026-01-03T12:00:00Z" lat="52.5002000" lon="13.4002000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="aplr"/>
+    <tag k="surveillance:zone" v="traffic"/>
+    <tag k="camera:direction" v="NO"/>
+  </node>
+  <!-- 3: ALPR-Tippfehler ampr, ONO -->
+  <node id="3" version="4" timestamp="2026-01-04T12:00:00Z" lat="52.5003000" lon="13.4003000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="ampr"/>
+    <tag k="direction" v="ONO"/>
+  </node>
+  <!-- 4: ALPR mit camera:type, Großschreibung -->
+  <node id="4" version="5" timestamp="2026-01-05T12:00:00Z" lat="52.5004000" lon="13.4004000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="Public"/>
+    <tag k="surveillance:type" v="ALPR"/>
+    <tag k="camera:type" v="dome"/>
+  </node>
+  <!-- 5: outdoor, Standard aus -->
+  <node id="5" version="1" timestamp="2026-01-06T12:00:00Z" lat="52.5005000" lon="13.4005000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="outdoor"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- 6: indoor, immer aus -->
+  <node id="6" version="2" timestamp="2026-01-07T12:00:00Z" lat="52.5006000" lon="13.4006000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="indoor"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- 7: Bereich fehlt -->
+  <node id="7" version="3" timestamp="2026-01-08T12:00:00Z" lat="52.5007000" lon="13.4007000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="camera:mount" v="pole"/>
+  </node>
+  <!-- 8: Fehlwert traffic -->
+  <node id="8" version="4" timestamp="2026-01-09T12:00:00Z" lat="52.5008000" lon="13.4008000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="traffic"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- 9: Fehlwert webcam -->
+  <node id="9" version="5" timestamp="2026-01-10T12:00:00Z" lat="52.5009000" lon="13.4009000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="webcam"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- 10: Fehlwert private -->
+  <node id="10" version="1" timestamp="2026-01-11T12:00:00Z" lat="52.5010000" lon="13.4010000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="private"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- 11: sonstiger Bereich -->
+  <node id="11" version="2" timestamp="2026-01-12T12:00:00Z" lat="52.5011000" lon="13.4011000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="school"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- 12: Wache, keine Kamera -->
+  <node id="12" version="3" timestamp="2026-01-13T12:00:00Z" lat="52.5012000" lon="13.4012000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="guard"/>
+  </node>
+  <!-- 13: ohne Typ, aber camera:* -->
+  <node id="13" version="4" timestamp="2026-01-14T12:00:00Z" lat="52.5013000" lon="13.4013000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="camera:mount" v="pole"/>
+  </node>
+  <!-- 14: ohne Typ und ohne camera:* -->
+  <node id="14" version="5" timestamp="2026-01-15T12:00:00Z" lat="52.5014000" lon="13.4014000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+  </node>
+  <!-- 15: Blitzer -->
+  <node id="15" version="1" timestamp="2026-01-16T12:00:00Z" lat="52.5015000" lon="13.4015000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="highway" v="speed_camera"/>
+  </node>
+  <!-- 16: Enforcement -->
+  <node id="16" version="2" timestamp="2026-01-17T12:00:00Z" lat="52.5016000" lon="13.4016000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="enforcement" v="maxspeed"/>
+  </node>
+  <!-- 17: außerhalb (Warschau) -->
+  <node id="17" version="3" timestamp="2026-01-18T12:00:00Z" lat="52.2017000" lon="21.0017000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- 18: im Loch des Polygons -->
+  <node id="18" version="4" timestamp="2026-01-19T12:00:00Z" lat="50.2518000" lon="10.2518000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <!-- 19: Bereich -->
+  <node id="19" version="5" timestamp="2026-01-20T12:00:00Z" lat="52.5019000" lon="13.4019000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="camera:direction" v="90-270"/>
+  </node>
+  <!-- 20: Bereich mit Himmelsrichtung -->
+  <node id="20" version="1" timestamp="2026-01-21T12:00:00Z" lat="52.5020000" lon="13.4020000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="camera:direction" v="NW-45"/>
+  </node>
+  <!-- 21: Vollkreis -->
+  <node id="21" version="2" timestamp="2026-01-22T12:00:00Z" lat="52.5021000" lon="13.4021000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="camera:direction" v="0-360"/>
+  </node>
+  <!-- 22: Liste -->
+  <node id="22" version="3" timestamp="2026-01-23T12:00:00Z" lat="52.5022000" lon="13.4022000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="camera:direction" v="90;180"/>
+  </node>
+  <!-- 23: relativ -->
+  <node id="23" version="4" timestamp="2026-01-24T12:00:00Z" lat="52.5023000" lon="13.4023000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="direction" v="forward"/>
+  </node>
+  <!-- 24: negativ -->
+  <node id="24" version="5" timestamp="2026-01-25T12:00:00Z" lat="52.5024000" lon="13.4024000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="direction" v="-45"/>
+  </node>
+  <!-- 25: SO, camera:direction hat Vorrang -->
+  <node id="25" version="1" timestamp="2026-01-26T12:00:00Z" lat="52.5025000" lon="13.4025000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="camera:direction" v="SO"/>
+    <tag k="direction" v="10"/>
+  </node>
+  <!-- 26: unlesbar -->
+  <node id="26" version="2" timestamp="2026-01-27T12:00:00Z" lat="52.5026000" lon="13.4026000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="camera:direction" v="abc"/>
+  </node>
+  <!-- 27: Liste mit Kamera -->
+  <node id="27" version="3" timestamp="2026-01-28T12:00:00Z" lat="52.5027000" lon="13.4027000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera;guard"/>
+    <tag k="surveillance:zone" v="parking_entrance"/>
+    <tag k="camera:type" v="ptz"/>
+    <tag k="camera:mount" v="street_light"/>
+  </node>
+  <!-- 28: Denylist-Kandidat, Freitext und Nutzername werden nicht übernommen -->
+  <node id="28" version="4" timestamp="2026-01-01T12:00:00Z" lat="52.5028000" lon="13.4028000" user="Erika Mustermapper" uid="4711" changeset="9876543">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="operator" v="Beispiel GmbH"/>
+    <tag k="name" v="Kamera 1"/>
+  </node>
+  <!-- 29: mobile Anlage -->
+  <node id="29" version="5" timestamp="2026-01-02T12:00:00Z" lat="52.5029000" lon="13.4029000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="camera:type" v="mobile"/>
+  </node>
+  <!-- 30: traffic gewinnt -->
+  <node id="30" version="1" timestamp="2026-01-03T12:00:00Z" lat="52.5030000" lon="13.4030000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="surveillance:zone" v="town;traffic"/>
+    <tag k="camera:type" v="static"/>
+    <tag k="camera:mount" v="facade"/>
+  </node>
+  <!-- 31: Zone sonstige, Gradzeichen -->
+  <node id="31" version="2" timestamp="2026-01-04T12:00:00Z" lat="52.5031000" lon="13.4031000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="surveillance:zone" v="garden"/>
+    <tag k="camera:mount" v="ceiling"/>
+    <tag k="camera:direction" v="45°"/>
+  </node>
+  <!-- 32: Webcam, keine Kamera im Sinne des Packs -->
+  <node id="32" version="3" timestamp="2026-01-05T12:00:00Z" lat="52.5032000" lon="13.4032000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="webcam"/>
+  </node>
+  <!-- 33: Dezimal -->
+  <node id="33" version="4" timestamp="2026-01-06T12:00:00Z" lat="52.5033000" lon="13.4033000">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+    <tag k="surveillance:zone" v="Shop"/>
+    <tag k="camera:direction" v="359.5"/>
+  </node>
+  <!-- 90: kein man_made=surveillance, wird vom Tagfilter verworfen -->
+  <node id="90" version="1" timestamp="2026-01-01T12:00:00Z" lat="52.5" lon="13.4">
+    <tag k="amenity" v="bench"/>
+  </node>
+  <node id="91" version="1" timestamp="2026-01-01T12:00:00Z" lat="52.51" lon="13.41"/>
+  <node id="92" version="1" timestamp="2026-01-01T12:00:00Z" lat="52.52" lon="13.42"/>
+  <node id="93" version="1" timestamp="2026-01-01T12:00:00Z" lat="52.51" lon="13.43"/>
+  <!-- 100: Way mit man_made=surveillance, nur gezählt -->
+  <way id="100" version="1" timestamp="2026-01-01T12:00:00Z">
+    <nd ref="91"/><nd ref="92"/><nd ref="93"/><nd ref="91"/>
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </way>
+  <!-- 200: Relation mit man_made=surveillance, nur gezählt -->
+  <relation id="200" version="1" timestamp="2026-01-01T12:00:00Z">
+    <member type="way" ref="100" role="outer"/>
+    <tag k="type" v="multipolygon"/>
+    <tag k="man_made" v="surveillance"/>
+  </relation>
+</osm>

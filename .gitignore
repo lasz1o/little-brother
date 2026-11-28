@@ -1,0 +1,29 @@
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
+.build/
+.swiftpm/
+
+# Python / Pipeline
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+pipeline/data/
+pipeline/out/
+
+# Schlüssel und Secrets niemals einchecken
+*.key
+*.pem
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Lokale Build-Ausgaben
+build/

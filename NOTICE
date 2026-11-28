@@ -1,0 +1,9 @@
+LittleBrother
+Copyright 2026 LittleBrother Contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The camera data derived from OpenStreetMap (the bundled seed pack and the published
+data packs) is not covered by the Apache License. It is licensed under the Open
+Database License (ODbL) 1.0, see LICENSES/DATA-ODbL-1.0.md.
+Map data © OpenStreetMap contributors.

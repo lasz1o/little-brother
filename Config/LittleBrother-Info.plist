@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.littlebrother.deeplink</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>littlebrother</string>
+			</array>
+		</dict>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LBOSMAPIBaseURL</key>
+	<string>$(LB_OSM_API_BASE_URL)</string>
+	<key>LBPackBaseURL</key>
+	<string>$(LB_PACK_BASE_URL)</string>
+	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
+	<dict>
+		<key>CameraReport</key>
+		<string>Für die Meldung einer fehlenden Kamera braucht LittleBrother einmalig deinen genauen Standort. Er wird nur gesendet, wenn du die Meldung an OpenStreetMap ausdrücklich bestätigst.</string>
+		<key>WarningSession</key>
+		<string>Für Hinweise auf Kameras in deinem gewählten Radius braucht LittleBrother während der Sitzung deinen genauen Standort. Er bleibt auf diesem iPhone.</string>
+	</dict>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchLogo</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<false/>
+	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+</dict>
+</plist>

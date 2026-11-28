@@ -1,0 +1,8 @@
+{
+  "format": "lb-signed-envelope",
+  "version": 1,
+  "purpose": "pack-manifest",
+  "key_id": "lb-pack-prod-2026-11",
+  "payload": "eyJtYW5pZmVzdF92ZXJzaW9uIjoxLCJjb3VudHJ5IjoiREUiLCJnZW5lcmF0aW9uIjoxNzk1NTMyMzQ5LCJjcmVhdGVkX2F0IjoiMjAyNi0xMS0yNFQxNDo1OTowOVoiLCJzb3VyY2UiOnsibmFtZSI6Ik9wZW5TdHJlZXRNYXAiLCJzbmFwc2hvdF9hdCI6IjIwMjYtMTEtMjNUMjE6MjE6MTdaIiwibGljZW5zZSI6Ik9EYkwtMS4wIiwiYXR0cmlidXRpb24iOiLCqSBPcGVuU3RyZWV0TWFwLU1pdHdpcmtlbmRlIiwic25hcHNob3RfdXJsIjpudWxsfSwicGFjayI6eyJwYXRoIjoiREUtMTc5NTUzMjM0OS5sYnBhY2siLCJmb3JtYXQiOiJzcWxpdGUzK2RlZmxhdGUtcmF3IiwicGFja19zY2hlbWEiOjIsInNoYTI1NiI6ImE3NmNhMmM3ZWNjOTBiYTEyMDIzZDFhZGRhM2MwNjNiYjAwYjU5YmU5YjVkNTIzODY1YWJmZGVhNDc1MjM3NjkiLCJjb21wcmVzc2VkX3NpemUiOjkwMjkwNiwidW5jb21wcmVzc2VkX3NpemUiOjE3MTYyMjQsInJlY29yZF9jb3VudCI6ODUzN319",
+  "signature": "qzfviIirOfT3ab6/fYymqcmep5arLj/fvrKmbuAXjGUcmvp1wvVxaP7a6yEawfQX1GzI3ejSiZ9XLIa+vMXDDQ=="
+}

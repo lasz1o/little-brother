@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Eine gültige und eine ungültige Koordinate (Breite > 90°). -->
+<osm version="0.6" generator="lbpipeline-tests">
+  <node id="501" version="1" timestamp="2026-01-01T12:00:00Z" lat="52.5" lon="13.4">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+  <node id="502" version="1" timestamp="2026-01-01T12:00:00Z" lat="95.0" lon="13.4">
+    <tag k="man_made" v="surveillance"/>
+    <tag k="surveillance" v="public"/>
+    <tag k="surveillance:type" v="camera"/>
+  </node>
+</osm>

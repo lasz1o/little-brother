@@ -1,0 +1,6217 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "%@ (%lld°)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$lld°)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$lld°)"
+          }
+        }
+      }
+    },
+    "%@ Kameras auf der Karte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ cameras on the map"
+          }
+        }
+      }
+    },
+    "%@ Kameras auf der Karte, in %lld Bereichen zusammengefasst" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Kameras auf der Karte, in %#@areas@ zusammengefasst"
+          },
+          "substitutions" : {
+            "areas" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Bereich"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Bereichen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ cameras on the map, grouped into %#@areas@"
+          },
+          "substitutions" : {
+            "areas" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg area"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg areas"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ Kameras auf der Karte, in einem Bereich zusammengefasst" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ cameras on the map, grouped into one area"
+          }
+        }
+      }
+    },
+    "%@ entfernt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ away"
+          }
+        }
+      }
+    },
+    "%@ mit Kennzeichenerfassung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ with license plate recognition (ALPR)"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · zuletzt geändert am %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · zuletzt geändert am %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · last edited on %2$@"
+          }
+        }
+      }
+    },
+    "%lld Kameras" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Kamera"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Kameras"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld camera"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cameras"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Kameras im Umkreis von %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cameras@ im Umkreis von %2$@"
+          },
+          "substitutions" : {
+            "cameras" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Kamera"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Kameras"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cameras@ within %2$@"
+          },
+          "substitutions" : {
+            "cameras" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg camera"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cameras"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Kameras, nächste in ca. %lld m" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Kameras, nächste in ca. %2$lld m"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld cameras, nearest about %2$lld m"
+          }
+        }
+      }
+    },
+    "%lld Std." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hr"
+          }
+        }
+      }
+    },
+    "%lld m" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld m"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        }
+      }
+    },
+    "%lld von %lld Zeichen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld characters"
+          }
+        }
+      }
+    },
+    "1 Kamera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 camera"
+          }
+        }
+      }
+    },
+    "1 Kamera auf der Karte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 camera on the map"
+          }
+        }
+      }
+    },
+    "1 Kamera im Umkreis von %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 camera within %@"
+          }
+        }
+      }
+    },
+    "Abbrechen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Aktiv" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active"
+          }
+        }
+      }
+    },
+    "Aktiv (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active (%@)"
+          }
+        }
+      }
+    },
+    "Aktualisierung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates"
+          }
+        }
+      }
+    },
+    "Aktuelle Genauigkeit: ca. %@. Benötigt werden %@ oder besser." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current accuracy: about %1$@. %2$@ or better is required."
+          }
+        }
+      }
+    },
+    "Aktueller Standort (wird nicht gespeichert)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current location (not stored)"
+          }
+        }
+      }
+    },
+    "Alle Kameras" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All cameras"
+          }
+        }
+      }
+    },
+    "Alle lokalen Einstellungen zurücksetzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset all local settings"
+          }
+        }
+      }
+    },
+    "Alle lokalen Einstellungen zurücksetzen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset all local settings?"
+          }
+        }
+      }
+    },
+    "An" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        }
+      }
+    },
+    "An OpenStreetMap senden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send to OpenStreetMap"
+          }
+        }
+      }
+    },
+    "Angaben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details"
+          }
+        }
+      }
+    },
+    "Angaben gemäß § 5 DDG findest du im Impressum auf der Projekt-Website." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legal notice details (Section 5 DDG) are available on the project website."
+          }
+        }
+      }
+    },
+    "Angaben ändern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit details"
+          }
+        }
+      }
+    },
+    "App" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App"
+          }
+        }
+      }
+    },
+    "App-Code" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App code"
+          }
+        }
+      }
+    },
+    "App-Update nötig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App update required"
+          }
+        }
+      }
+    },
+    "App: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App: %@"
+          }
+        }
+      }
+    },
+    "Apples rechtliche Hinweise öffnet der Link unten links in der Karte, neben dem Apple-Maps-Logo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple’s legal notices open from the link in the bottom-left corner of the map, next to the Apple Maps logo."
+          }
+        }
+      }
+    },
+    "Auf Wunsch gibt die App Hinweise, wenn du dich einer bekannten Kamera näherst. Die Entscheidung fällt lokal auf diesem iPhone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you choose, the app alerts you when you approach a known camera. The decision is made locally on this iPhone."
+          }
+        }
+      }
+    },
+    "Auf dem Sperrbildschirm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the Lock Screen"
+          }
+        }
+      }
+    },
+    "Auf dem iPhone ist nicht genug Speicher frei, um die Kameradaten vorzubereiten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is not enough free storage on this iPhone to prepare the camera data."
+          }
+        }
+      }
+    },
+    "Auf diesem Gerät ist kein Kompass verfügbar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No compass is available on this device."
+          }
+        }
+      }
+    },
+    "Aus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        }
+      }
+    },
+    "Aus deinem GPS-Standort. Karte: Apple" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From your GPS location. Map: Apple"
+          }
+        }
+      }
+    },
+    "Ausgeglichen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balanced"
+          }
+        }
+      }
+    },
+    "Ausgeschlossen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluded"
+          }
+        }
+      }
+    },
+    "Auto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Car"
+          }
+        }
+      }
+    },
+    "Bank" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bank"
+          }
+        }
+      }
+    },
+    "Basiskarte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base map"
+          }
+        }
+      }
+    },
+    "Batteriemodus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Battery mode"
+          }
+        }
+      }
+    },
+    "Bauform" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
+          }
+        }
+      }
+    },
+    "Bauform unbekannt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type unknown"
+          }
+        }
+      }
+    },
+    "Beendet die laufende Unterwegs-Sitzung von LittleBrother." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops the current LittleBrother alert session."
+          }
+        }
+      }
+    },
+    "Beim Betreten eines Bereichs: eine Position und ein Bereichshinweis mit der ungefähren Zahl bekannter Kameras." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you enter an area: one position fix and an area alert with the approximate number of known cameras."
+          }
+        }
+      }
+    },
+    "Beim Verwenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "While Using"
+          }
+        }
+      }
+    },
+    "Beispieldaten für Tests und Vorschau. Es findet keine Netzwerkprüfung statt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample data for testing and previews. No network check takes place."
+          }
+        }
+      }
+    },
+    "Beispielort" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample location"
+          }
+        }
+      }
+    },
+    "Bekannte Kamera in ca. %lld m" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Known camera about %lld m away"
+          }
+        }
+      }
+    },
+    "Bekannte Kamera in der Nähe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Known camera nearby"
+          }
+        }
+      }
+    },
+    "Bekannte Kameras auf einen Blick" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Known cameras at a glance"
+          }
+        }
+      }
+    },
+    "Bekannte Kameras in der Nähe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Known cameras nearby"
+          }
+        }
+      }
+    },
+    "Berechtigungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissions"
+          }
+        }
+      }
+    },
+    "Bereich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Area"
+          }
+        }
+      }
+    },
+    "Bereich mit %lld Kameras" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Bereich mit %lld Kamera"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Bereich mit %lld Kameras"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Area with %lld camera"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Area with %lld cameras"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Bereich mit 1 Kamera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Area with 1 camera"
+          }
+        }
+      }
+    },
+    "Bereichshinweis zugestellt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Area alert delivered"
+          }
+        }
+      }
+    },
+    "Bereichsüberwachung ist nicht verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Region monitoring is not available"
+          }
+        }
+      }
+    },
+    "Bereits gemeldet (Cooldown)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already alerted (cooldown)"
+          }
+        }
+      }
+    },
+    "Beschreibung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
+    "Beschreibung (Pflicht)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description (required)"
+          }
+        }
+      }
+    },
+    "Beschreibung (optional)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description (optional)"
+          }
+        }
+      }
+    },
+    "Bestimmt, wie iOS die Position bestimmt (Fußweg, Radweg oder Straße)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Determines how iOS tracks your position (on foot, by bike or on the road)."
+          }
+        }
+      }
+    },
+    "Bevor du sendest" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before you send"
+          }
+        }
+      }
+    },
+    "Bezugsort wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Reference Point"
+          }
+        }
+      }
+    },
+    "Bezugspunkt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reference point"
+          }
+        }
+      }
+    },
+    "Bis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To"
+          }
+        }
+      }
+    },
+    "Bitte beachten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please note"
+          }
+        }
+      }
+    },
+    "Bleibt auf diesem iPhone" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stays on this iPhone"
+          }
+        }
+      }
+    },
+    "Blickrichtung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viewing direction"
+          }
+        }
+      }
+    },
+    "Blickrichtung (optional)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viewing direction (optional)"
+          }
+        }
+      }
+    },
+    "Blickrichtung entfernen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove viewing direction"
+          }
+        }
+      }
+    },
+    "Breite %@, Länge %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latitude %1$@, longitude %2$@"
+          }
+        }
+      }
+    },
+    "Community" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Community"
+          }
+        }
+      }
+    },
+    "Copyright und Lizenz bei OpenStreetMap" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright and License at OpenStreetMap"
+          }
+        }
+      }
+    },
+    "Damit LittleBrother dich unterwegs auf bekannte Kameras in deinem Radius hinweisen kann, braucht die App während der Sitzung deinen genauen Standort. Solange die Sitzung läuft, zeigt iOS den blauen Standortindikator." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To alert you to known cameras within your radius on the go, LittleBrother needs your precise location during the session. While the session is running, iOS shows the blue location indicator."
+          }
+        }
+      }
+    },
+    "Damit zeigt die Karte deine Umgebung und die Umgebungsliste Kameras in deiner Nähe. LittleBrother nutzt deinen Standort nur auf diesem iPhone, speichert ihn nicht und sendet ihn nicht an uns." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This lets the map show your surroundings and the Nearby list show cameras near you. LittleBrother uses your location only on this iPhone, does not store it and does not send it to us."
+          }
+        }
+      }
+    },
+    "Danach erscheint die Einführung erneut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The introduction will then be shown again."
+          }
+        }
+      }
+    },
+    "Danach fragt iOS nach. Wähle „Beim Verwenden der App erlauben“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS will then ask you. Choose “Allow While Using App”."
+          }
+        }
+      }
+    },
+    "Danach fragt iOS nach. Wähle „Immer erlauben“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS will then ask you. Choose “Change to Always Allow”."
+          }
+        }
+      }
+    },
+    "Danach fragt iOS, ob LittleBrother Mitteilungen senden darf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS will then ask whether LittleBrother may send notifications."
+          }
+        }
+      }
+    },
+    "Danke fürs Prüfen. Eine zweite Meldung ist nicht nötig. Stimmen ihre Angaben nicht, kannst du in den Kameradetails ein Problem melden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thanks for checking. A second report is not needed. If its details are wrong, you can report a problem in the camera details."
+          }
+        }
+      }
+    },
+    "Danke! Deine Meldung ist bei OpenStreetMap." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thanks! Your report has been sent to OpenStreetMap."
+          }
+        }
+      }
+    },
+    "Das Kartenbild für den angezeigten Ausschnitt lädt Apple Maps." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The map imagery for the visible area is loaded by Apple Maps."
+          }
+        }
+      }
+    },
+    "Das Kartenbild lädt Apple Maps. Dabei erfährt Apple den angezeigten Kartenausschnitt; es gelten Apples Datenschutzbestimmungen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The map imagery is loaded by Apple Maps. Apple learns which map area is displayed; Apple’s privacy policy applies."
+          }
+        }
+      }
+    },
+    "Das angebotene Update war ungültig und wurde verworfen. Die bisherigen Daten bleiben aktiv." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The offered update was invalid and has been discarded. The existing data remains active."
+          }
+        }
+      }
+    },
+    "Das dauert länger als üblich. Geh möglichst ins Freie, weg von hohen Gebäuden. In Innenräumen ist GPS oft zu ungenau." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is taking longer than usual. Go outside if you can, away from tall buildings. Indoors, GPS is often too inaccurate."
+          }
+        }
+      }
+    },
+    "Das passiert lokal auf diesem iPhone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This happens locally on this iPhone."
+          }
+        }
+      }
+    },
+    "Daten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data"
+          }
+        }
+      }
+    },
+    "Daten neu aufbauen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rebuild data"
+          }
+        }
+      }
+    },
+    "Daten neu aufbauen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rebuild data?"
+          }
+        }
+      }
+    },
+    "Daten veraltet · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data out of date · %@"
+          }
+        }
+      }
+    },
+    "Datenschutz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        }
+      }
+    },
+    "Datenschutz & Rechtliches" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy & Legal"
+          }
+        }
+      }
+    },
+    "Datenschutzerklärung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy"
+          }
+        }
+      }
+    },
+    "Datenschutzerklärung auf little-brother.de" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy on little-brother.de"
+          }
+        }
+      }
+    },
+    "Datenschutzerklärung der OSMF" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OSMF Privacy Policy"
+          }
+        }
+      }
+    },
+    "Datenschutzerklärung öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Privacy Policy"
+          }
+        }
+      }
+    },
+    "Datenstand" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data as of"
+          }
+        }
+      }
+    },
+    "Datenstand & Speicher" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data Status & Storage"
+          }
+        }
+      }
+    },
+    "Datenstand: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data as of: %@"
+          }
+        }
+      }
+    },
+    "Datensätze: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records: %lld"
+          }
+        }
+      }
+    },
+    "Dauer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duration"
+          }
+        }
+      }
+    },
+    "Debug-Builds senden an den Testserver von OpenStreetMap, veröffentlichte Builds an openstreetmap.org." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debug builds send to the OpenStreetMap test server, released builds to openstreetmap.org."
+          }
+        }
+      }
+    },
+    "Decke" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ceiling"
+          }
+        }
+      }
+    },
+    "Dein Standort konnte gerade nicht bestimmt werden. Versuche es erneut oder suche einen Ort." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your location could not be determined right now. Try again or search for a place."
+          }
+        }
+      }
+    },
+    "Dein Standort konnte gerade nicht bestimmt werden. Versuche es später erneut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your location could not be determined right now. Try again later."
+          }
+        }
+      }
+    },
+    "Dein Standort wird nur auf diesem iPhone ausgewertet. LittleBrother sendet ihn nicht an eigene Server und speichert keinen Verlauf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your location is processed only on this iPhone. LittleBrother does not send it to its own servers and does not store a history."
+          }
+        }
+      }
+    },
+    "Der Datenstand schließt diese Kamera von Hinweisen aus, zum Beispiel aus rechtlichen Gründen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera data excludes this camera from alerts, for example for legal reasons."
+          }
+        }
+      }
+    },
+    "Der Filter gilt für Karte und Umgebungsliste und wird nur auf diesem iPhone gespeichert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The filter applies to the map and the Nearby list and is stored only on this iPhone."
+          }
+        }
+      }
+    },
+    "Der Inhalt steht wie alle OpenStreetMap-Daten unter der Open Database License (ODbL)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Like all OpenStreetMap data, the content is licensed under the Open Database License (ODbL)."
+          }
+        }
+      }
+    },
+    "Der Quellcode von LittleBrother steht unter der Apache-Lizenz 2.0." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother’s source code is licensed under the Apache License 2.0."
+          }
+        }
+      }
+    },
+    "Der Text ist bewusst auf Deutsch, damit die Freiwilligen in Deutschland ihn direkt lesen können." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The text is intentionally in German so that volunteers in Germany can read it directly."
+          }
+        }
+      }
+    },
+    "Details anzeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show details"
+          }
+        }
+      }
+    },
+    "Details auf dem Sperrbildschirm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details on Lock Screen"
+          }
+        }
+      }
+    },
+    "Diagnose kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy diagnostics"
+          }
+        }
+      }
+    },
+    "Diagnose kopiert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostics copied"
+          }
+        }
+      }
+    },
+    "Die Angaben sind falsch" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The details are wrong"
+          }
+        }
+      }
+    },
+    "Die Antwort von OpenStreetMap war unvollständig." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The response from OpenStreetMap was incomplete."
+          }
+        }
+      }
+    },
+    "Die App enthält einen Offline-Datenstand und ruft höchstens einmal täglich signierte Updates für Deutschland von packs.little-brother.de ab. Dabei werden nur Land und Version übermittelt – kein Konto, keine Kennung und niemals dein Standort." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app includes an offline database and fetches signed updates for Germany from packs.little-brother.de at most once a day. Only country and version are sent — no account, no identifier, and never your location."
+          }
+        }
+      }
+    },
+    "Die App erkennt keine Kameras selbst. Die Daten sind unvollständig, und ob eine Kamera aufzeichnet, ist nicht bekannt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app does not detect cameras itself. The data is incomplete, and whether a camera is recording is not known."
+          }
+        }
+      }
+    },
+    "Die App prüft höchstens einmal pro Tag auf neue Daten. Dabei werden nur Land und Version abgefragt, nie dein Standort." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app checks for new data at most once a day. Only the country and version are requested, never your location."
+          }
+        }
+      }
+    },
+    "Die Beschreibung ist zu lang. Bitte kürze sie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The description is too long. Please shorten it."
+          }
+        }
+      }
+    },
+    "Die Blickrichtung wird nur gemessen, wenn du sie für eine Meldung bestimmst, und nur auf deinen Wunsch übernommen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The viewing direction is only measured when you determine it for a report, and only used if you choose to."
+          }
+        }
+      }
+    },
+    "Die Diagnose enthält keine Koordinaten, keine Orte und keine Kamera-IDs." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The diagnostics contain no coordinates, places or camera IDs."
+          }
+        }
+      }
+    },
+    "Die Diagnose enthält keine Standortdaten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The diagnostics contain no location data."
+          }
+        }
+      }
+    },
+    "Die Kamera existiert nicht mehr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera no longer exists"
+          }
+        }
+      }
+    },
+    "Die Kameradaten haben ein neueres Format. Bitte aktualisiere die App. Es gehen keine Daten verloren." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera data uses a newer format. Please update the app. No data will be lost."
+          }
+        }
+      }
+    },
+    "Die Kameradaten konnten nicht geladen werden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera data could not be loaded."
+          }
+        }
+      }
+    },
+    "Die Kameradaten sind aktuell." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera data is up to date."
+          }
+        }
+      }
+    },
+    "Die Kameradaten sind in der App enthalten. Neue Datenstände kommen mit App-Updates – es findet keine automatische Netzabfrage statt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera data is bundled with the app. New snapshots arrive with app updates — no automatic network requests are made."
+          }
+        }
+      }
+    },
+    "Die Kameradaten sind älter als 60 Tage. Neue Kameras können fehlen, entfernte noch angezeigt werden. Neue Daten kommen mit App-Updates." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera data is more than 60 days old. New cameras may be missing, and removed ones may still be shown. New data arrives with app updates."
+          }
+        }
+      }
+    },
+    "Die Kameradaten sind älter als sieben Tage. Neue Kameras können fehlen, entfernte noch angezeigt werden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera data is more than seven days old. New cameras may be missing, and removed ones may still be shown."
+          }
+        }
+      }
+    },
+    "Die Kameradaten stammen aus OpenStreetMap und stehen unter der Open Database License (ODbL) 1.0." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera data comes from OpenStreetMap and is licensed under the Open Database License (ODbL) 1.0."
+          }
+        }
+      }
+    },
+    "Die Meldung konnte nicht gesendet werden. Bitte versuche es erneut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The report could not be sent. Please try again."
+          }
+        }
+      }
+    },
+    "Die Meldung nutzt ausschließlich deinen aktuellen GPS-Standort, nie das Kartenbild. Stell dich möglichst direkt unter oder vor die Kamera." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The report uses only your current GPS location, never the map image. Stand as close as possible below or in front of the camera."
+          }
+        }
+      }
+    },
+    "Die Meldung wird öffentlich und anonym als Hinweis (Note) bei OpenStreetMap veröffentlicht, mit genau diesem Text und dieser Position. Jeder kann sie lesen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The report is published publicly and anonymously as an OSM note, with exactly this text and this position. Anyone can read it."
+          }
+        }
+      }
+    },
+    "Die Position stammt ausschließlich aus GPS, nicht aus dem Kartenbild. Karte: Apple" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The position comes from GPS only, not from the map image. Map: Apple"
+          }
+        }
+      }
+    },
+    "Die Prüfung der Kameradaten ist fehlgeschlagen. Die Daten werden nicht verwendet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verification of the camera data failed. The data will not be used."
+          }
+        }
+      }
+    },
+    "Die Sitzung endet automatisch nach der gewählten Zeit (höchstens 8 Stunden wegen iOS-Live-Aktivitäten). Für Hinweise ohne Zeitlimit kannst du unter Einstellungen → Hinweise die passiven Hinweise einschalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The session ends automatically after the selected time (up to 8 hours due to iOS Live Activity limits). For alerts without a time limit, enable passive alerts in Settings → Alerts."
+          }
+        }
+      }
+    },
+    "Die Standortbestimmung übernimmt iOS nach Apples Regeln." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location is determined by iOS according to Apple’s rules."
+          }
+        }
+      }
+    },
+    "Die Suche ist gerade nicht verfügbar. Prüfe die Internetverbindung." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search is not available right now. Check your internet connection."
+          }
+        }
+      }
+    },
+    "Die Suche nutzt Apple Maps. Deine Eingaben gehen an Apple; LittleBrother speichert keine Suchhistorie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search uses Apple Maps. What you type is sent to Apple; LittleBrother does not store a search history."
+          }
+        }
+      }
+    },
+    "Die Verbindung ist während des Sendens abgebrochen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The connection dropped while sending."
+          }
+        }
+      }
+    },
+    "Die abgeleitete Kameradatenbank dieser App steht unter der ODbL 1.0 zum Download bereit." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The derived camera database of this app is available for download under the ODbL 1.0."
+          }
+        }
+      }
+    },
+    "Die letzte Sitzung wurde beendet, weil Hinweise ausgeschaltet wurden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last session ended because alerts were turned off."
+          }
+        }
+      }
+    },
+    "Die letzte Sitzung wurde beendet, weil der Standortzugriff fehlt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last session ended because location access is missing."
+          }
+        }
+      }
+    },
+    "Die letzte Sitzung wurde beendet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last session has ended."
+          }
+        }
+      }
+    },
+    "Die letzte Sitzung wurde nach Ablauf der gewählten Dauer automatisch beendet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last session ended automatically after the selected duration."
+          }
+        }
+      }
+    },
+    "Die mitgelieferten Kameradaten fehlen in dieser App-Version." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The bundled camera data is missing from this app version."
+          }
+        }
+      }
+    },
+    "Die passive Überwachung meldet sich auch ohne gestartete Sitzung. Dafür registriert LittleBrother bis zu 19 Bereiche um bekannte Kameras bei iOS; iOS weckt die App, wenn du einen davon betrittst." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background alerts work even without a running session. For this, LittleBrother registers up to 19 areas around known cameras with iOS; iOS wakes the app when you enter one of them."
+          }
+        }
+      }
+    },
+    "Diese Angaben stammen aus OpenStreetMap und wurden nicht vor Ort bestätigt. Sie sind kein Nachweis, dass die Kamera in Betrieb ist oder aufzeichnet. Erfassungsbereich und Reichweite sind nicht bekannt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This information comes from OpenStreetMap and has not been verified on site. It is no proof that the camera is in operation or recording. Coverage area and range are not known."
+          }
+        }
+      }
+    },
+    "Diese Kamera ist im aktuellen Datenstand nicht enthalten. Möglicherweise wurde sie in OpenStreetMap entfernt oder der Link ist veraltet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This camera is not included in the current data. It may have been removed from OpenStreetMap, or the link may be outdated."
+          }
+        }
+      }
+    },
+    "Diese Kamera ist im aktuellen Datenstand nicht mehr enthalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This camera is no longer included in the current data."
+          }
+        }
+      }
+    },
+    "Diese Kamera ist schon bekannt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This camera is already known"
+          }
+        }
+      }
+    },
+    "Diese Richtung übernehmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use This Direction"
+          }
+        }
+      }
+    },
+    "Dieser Link verweist auf keine bekannte Kamera." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This link does not point to a known camera."
+          }
+        }
+      }
+    },
+    "Dieser Ort konnte nicht aufgelöst werden. Versuche einen anderen Vorschlag." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This place could not be resolved. Try another suggestion."
+          }
+        }
+      }
+    },
+    "Du hast heute schon %lld Meldungen gesendet. Damit OpenStreetMap nicht mit Meldungen überflutet wird, sind weitere erst morgen möglich." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Du hast heute schon %lld Meldung gesendet. Damit OpenStreetMap nicht mit Meldungen überflutet wird, sind weitere erst morgen möglich."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Du hast heute schon %lld Meldungen gesendet. Damit OpenStreetMap nicht mit Meldungen überflutet wird, sind weitere erst morgen möglich."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You have already sent %lld report today. To avoid flooding OpenStreetMap with reports, more are only possible tomorrow."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You have already sent %lld reports today. To avoid flooding OpenStreetMap with reports, more are only possible tomorrow."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Du kannst den Zugriff in den Einstellungen erlauben. Karte und Umgebungsliste funktionieren auch ohne Standort." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can allow access in Settings. The map and the Nearby list also work without your location."
+          }
+        }
+      }
+    },
+    "Du startest die Sitzung bewusst; sie endet manuell, nach der gewählten Dauer (1–8 Stunden) oder wenn der Standortzugriff fehlt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You start the session deliberately; it ends when you stop it, after the selected duration (1–8 hours), or if location access is missing."
+          }
+        }
+      }
+    },
+    "Durch Einschränkungen gesperrt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocked by restrictions"
+          }
+        }
+      }
+    },
+    "Ein neuerer Datenstand erfordert ein App-Update." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Newer data requires an app update."
+          }
+        }
+      }
+    },
+    "Eine Karte bekannter, stationärer Überwachungskameras in Deutschland – lokal, ohne Konto und ohne Tracking." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A map of known stationary surveillance cameras in Germany – local, with no account and no tracking."
+          }
+        }
+      }
+    },
+    "Einführung erneut anzeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Introduction Again"
+          }
+        }
+      }
+    },
+    "Eingeschränkt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limited"
+          }
+        }
+      }
+    },
+    "Eingeschränkt (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limited (%@)"
+          }
+        }
+      }
+    },
+    "Einschränkungen: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limitations: %@"
+          }
+        }
+      }
+    },
+    "Einstellungen öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        }
+      }
+    },
+    "Endet spätestens" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ends at the latest"
+          }
+        }
+      }
+    },
+    "Entfernung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distance"
+          }
+        }
+      }
+    },
+    "Enthält keine Standortdaten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contains no location data."
+          }
+        }
+      }
+    },
+    "Ergebnis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Result"
+          }
+        }
+      }
+    },
+    "Erlaube den Standortzugriff in den Einstellungen oder suche einen Ort als Bezugspunkt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow location access in Settings, or search for a place to use as a reference point."
+          }
+        }
+      }
+    },
+    "Erlaubt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed"
+          }
+        }
+      }
+    },
+    "Erneut versuchen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        }
+      }
+    },
+    "Erneuter Hinweis frühestens nach" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repeat alert no sooner than"
+          }
+        }
+      }
+    },
+    "Erst nach dem ersten Entsperren verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available only after first unlock"
+          }
+        }
+      }
+    },
+    "Erstellt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Created"
+          }
+        }
+      }
+    },
+    "Erstellt: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Created: %@"
+          }
+        }
+      }
+    },
+    "Es ist kein geprüfter Kameradatenbestand aktiv." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No verified camera data is active."
+          }
+        }
+      }
+    },
+    "Es konnte keine sichere Verbindung zu OpenStreetMap hergestellt werden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A secure connection to OpenStreetMap could not be established."
+          }
+        }
+      }
+    },
+    "Es werden die nächsten %lld Kameras angezeigt." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Es wird die nächste %lld Kamera angezeigt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Es werden die nächsten %lld Kameras angezeigt."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Showing the nearest %lld camera."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Showing the nearest %lld cameras."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Etwa %lld im Umkreis – Hinweis im Hintergrund, ohne genaue Entfernung." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About %lld in the area – background alert, no exact distance."
+          }
+        }
+      }
+    },
+    "Experimentell" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimental"
+          }
+        }
+      }
+    },
+    "Experimentell: Hinweise können deutlich später kommen oder ausbleiben, vor allem im Stromsparmodus oder ohne Hintergrundaktualisierung. iOS speichert die Mittelpunkte der registrierten Bereiche lokal, auch über das Beenden der App hinaus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimental: alerts may arrive much later or not at all, especially in Low Power Mode or without Background App Refresh. iOS stores the centers of the registered areas locally, even after the app is closed."
+          }
+        }
+      }
+    },
+    "Fahrrad" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bike"
+          }
+        }
+      }
+    },
+    "Fehler" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error"
+          }
+        }
+      }
+    },
+    "Fertig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "Fest" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed"
+          }
+        }
+      }
+    },
+    "Feste Kamera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed camera"
+          }
+        }
+      }
+    },
+    "Filter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter"
+          }
+        }
+      }
+    },
+    "Filter der Karte ist aktiv" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map filter is active"
+          }
+        }
+      }
+    },
+    "Filter und Hinweis-Einstellungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filters and alert settings"
+          }
+        }
+      }
+    },
+    "Filter zurücksetzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset Filter"
+          }
+        }
+      }
+    },
+    "Filter, aktiv" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter, active"
+          }
+        }
+      }
+    },
+    "Fortbewegung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travel mode"
+          }
+        }
+      }
+    },
+    "Freiwillige der OpenStreetMap-Community prüfen die Meldung und tragen die Kamera gegebenenfalls ein oder korrigieren sie. In LittleBrother erscheint die Änderung erst nach einem späteren Datenupdate." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volunteers from the OpenStreetMap community review the report and add or correct the camera if appropriate. The change will only appear in LittleBrother after a later data update."
+          }
+        }
+      }
+    },
+    "Für eine Meldung braucht LittleBrother deinen genauen Standort. Schalte in den Einstellungen „Genauer Standort“ ein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother needs your precise location for a report. Turn on “Precise Location” in Settings."
+          }
+        }
+      }
+    },
+    "Für neue Kameradaten ist ein App-Update nötig." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An app update is required for new camera data."
+          }
+        }
+      }
+    },
+    "GRDB.swift · MIT-Lizenz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GRDB.swift · MIT License"
+          }
+        }
+      }
+    },
+    "Ganz in deiner Nähe ist bereits eine Kamera bekannt. Bitte prüfe, ob du sie meinst, damit keine doppelte Meldung entsteht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A camera is already known very close to you. Please check whether you mean this one, so that no duplicate report is created."
+          }
+        }
+      }
+    },
+    "Gebäude" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Building"
+          }
+        }
+      }
+    },
+    "Gegen Spam zählt die App auf diesem iPhone, wie viele Meldungen du heute gesendet hast (nur Datum und Anzahl, höchstens 10 pro Tag). Der Zähler bleibt beim Zurücksetzen erhalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To prevent spam, the app counts on this iPhone how many reports you have sent today (date and count only, at most 10 per day). The counter is kept when you reset."
+          }
+        }
+      }
+    },
+    "Geht an Apple" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sent to Apple"
+          }
+        }
+      }
+    },
+    "Geht an OpenStreetMap (nur beim Melden)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sent to OpenStreetMap (only when reporting)"
+          }
+        }
+      }
+    },
+    "Genau" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precise"
+          }
+        }
+      }
+    },
+    "Genaue Verfolgung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precise tracking"
+          }
+        }
+      }
+    },
+    "Genaue Verfolgung: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precise tracking: %@"
+          }
+        }
+      }
+    },
+    "Genauigkeit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accuracy"
+          }
+        }
+      }
+    },
+    "Generation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generation"
+          }
+        }
+      }
+    },
+    "Gerade keine Position verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No position available right now"
+          }
+        }
+      }
+    },
+    "Geschäft" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shop"
+          }
+        }
+      }
+    },
+    "Geschützte Daten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protected data"
+          }
+        }
+      }
+    },
+    "Gesperrt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locked"
+          }
+        }
+      }
+    },
+    "Gewählter Ort (Umgebung)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected place (Nearby)"
+          }
+        }
+      }
+    },
+    "Grenzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limitations"
+          }
+        }
+      }
+    },
+    "Gruppe mit %lld Kameras" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Gruppe mit %lld Kamera"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Gruppe mit %lld Kameras"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Group of %lld camera"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Group of %lld cameras"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Gruppe mit %lld Kameras, auch mit Kennzeichenerfassung" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Gruppe mit %lld Kamera, auch mit Kennzeichenerfassung"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Gruppe mit %lld Kameras, auch mit Kennzeichenerfassung"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Group of %lld camera, including license plate recognition (ALPR)"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Group of %lld cameras, including license plate recognition (ALPR)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Gruppe, die Zahl nennt die Kameras darin" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group; the number is how many cameras it holds"
+          }
+        }
+      }
+    },
+    "Herkunft" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origin"
+          }
+        }
+      }
+    },
+    "Herkunft: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origin: %@"
+          }
+        }
+      }
+    },
+    "Heruntergeladen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded"
+          }
+        }
+      }
+    },
+    "Heruntergeladene Kameradaten werden verworfen und der mitgelieferte Datenstand neu eingerichtet. Deine Einstellungen bleiben erhalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded camera data will be discarded and the bundled data set up again. Your settings will be kept."
+          }
+        }
+      }
+    },
+    "Heute sind noch %lld Meldungen möglich." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Heute ist noch %lld Meldung möglich."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Heute sind noch %lld Meldungen möglich."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Heute sind keine weiteren Meldungen möglich."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more report is possible today."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more reports are possible today."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "No more reports are possible today."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Hintergrundaktualisierung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background App Refresh"
+          }
+        }
+      }
+    },
+    "Hintergrundaktualisierung ist aus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background App Refresh is off"
+          }
+        }
+      }
+    },
+    "Hintergrundaktualisierung: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background App Refresh: %@"
+          }
+        }
+      }
+    },
+    "Hinweis Nr. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OSM note no. %@"
+          }
+        }
+      }
+    },
+    "Hinweis im Hintergrund, ohne genaue Entfernung." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background alert, no exact distance."
+          }
+        }
+      }
+    },
+    "Hinweis zugestellt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alert delivered"
+          }
+        }
+      }
+    },
+    "Hinweis-Diagnose" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alert Diagnostics"
+          }
+        }
+      }
+    },
+    "Hinweis-Radius" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alert radius"
+          }
+        }
+      }
+    },
+    "Hinweis-Sperrzeiten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alert cooldowns"
+          }
+        }
+      }
+    },
+    "Hinweise" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts"
+          }
+        }
+      }
+    },
+    "Hinweise an" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts on"
+          }
+        }
+      }
+    },
+    "Hinweise aus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts off"
+          }
+        }
+      }
+    },
+    "Hinweise beenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop Alerts"
+          }
+        }
+      }
+    },
+    "Hinweise beziehen sich nur auf bekannte Kameras aus OpenStreetMap und sind ohne Gewähr: Kameras können fehlen, verlegt oder außer Betrieb sein, Hinweise können verspätet kommen oder ausbleiben. Dein Standort wird nur auf diesem iPhone verarbeitet. Die Sitzung endet automatisch nach der gewählten Dauer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts refer only to known cameras from OpenStreetMap and come without any guarantee: cameras may be missing, moved or out of service, and alerts may arrive late or not at all. Your location is processed only on this iPhone. The session ends automatically after the selected duration."
+          }
+        }
+      }
+    },
+    "Hinweise entstehen lokal auf diesem iPhone. Es gibt keine Push-Mitteilungen von einem Server." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts are generated locally on this iPhone. There are no push notifications from a server."
+          }
+        }
+      }
+    },
+    "Hinweise erscheinen als Mitteilung, auch bei gesperrtem iPhone. Der Sperrbildschirm zeigt standardmäßig nur „Bekannte Kamera in ca. 80 m“, ohne Ort oder Adresse. LittleBrother umgeht keinen Fokus und nutzt keine kritischen Hinweise." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts appear as notifications, even when your iPhone is locked. By default, the Lock Screen shows only “Known camera about 80 m away”, with no place or address. LittleBrother does not bypass Focus and does not use Critical Alerts."
+          }
+        }
+      }
+    },
+    "Hinweise in dieser Sitzung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts this session"
+          }
+        }
+      }
+    },
+    "Hinweise sind nicht garantiert und können zu spät kommen. Berechtigungen fragt die App erst, wenn du Hinweise einschaltest." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts are not guaranteed and may arrive too late. The app asks for permissions only when you turn on alerts."
+          }
+        }
+      }
+    },
+    "Hinweise sind ohne Gewähr. Bitte achte weiter selbst auf deine Umgebung." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts come without any guarantee. Please keep paying attention to your surroundings."
+          }
+        }
+      }
+    },
+    "Hinweise starten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Alerts"
+          }
+        }
+      }
+    },
+    "Hinweise unterwegs – auf dem iPhone" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts on the go – on your iPhone"
+          }
+        }
+      }
+    },
+    "Ich habe das gelesen und möchte die Meldung so veröffentlichen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I have read this and want to publish the report as shown."
+          }
+        }
+      }
+    },
+    "Im Bereich wird bis zu 10 Minuten genau verfolgt, danach erst wieder beim nächsten Betreten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inside an area, your position is tracked precisely for up to 10 minutes, then not again until you next enter it."
+          }
+        }
+      }
+    },
+    "Im Bereich wird genau verfolgt, bis du ihn verlässt. Braucht am meisten Akku." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inside an area, your position is tracked precisely until you leave it. Uses the most battery."
+          }
+        }
+      }
+    },
+    "Im Umkreis von %@ ist keine Kamera bekannt. Das heißt nicht, dass es dort keine gibt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No cameras are known within %@. That doesn’t mean there are none."
+          }
+        }
+      }
+    },
+    "Immer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always"
+          }
+        }
+      }
+    },
+    "Impressum" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legal Notice (Impressum)"
+          }
+        }
+      }
+    },
+    "Impressum öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Legal Notice"
+          }
+        }
+      }
+    },
+    "In den iOS-Einstellungen aus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off in iOS Settings"
+          }
+        }
+      }
+    },
+    "Innenraum" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indoor"
+          }
+        }
+      }
+    },
+    "Ist es diese Kamera?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is this the camera?"
+          }
+        }
+      }
+    },
+    "Ist es eine dieser Kameras?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is it one of these cameras?"
+          }
+        }
+      }
+    },
+    "Ja, diese Kamera ist es" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes, this is it"
+          }
+        }
+      }
+    },
+    "Ja, eine dieser Kameras ist es" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes, it’s one of these"
+          }
+        }
+      }
+    },
+    "Jetzt prüfen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Now"
+          }
+        }
+      }
+    },
+    "Kamera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera"
+          }
+        }
+      }
+    },
+    "Kamera fehlt?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera missing?"
+          }
+        }
+      }
+    },
+    "Kamera fehlt? Melden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera missing? Report it"
+          }
+        }
+      }
+    },
+    "Kamera mit Kennzeichenerfassung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera with license plate recognition (ALPR)"
+          }
+        }
+      }
+    },
+    "Kamera nicht gefunden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera not found"
+          }
+        }
+      }
+    },
+    "Kamera nicht mehr vorhanden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera no longer listed"
+          }
+        }
+      }
+    },
+    "Kamera, Bauform unbekannt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera, type unknown"
+          }
+        }
+      }
+    },
+    "Kameradaten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera data"
+          }
+        }
+      }
+    },
+    "Kameradaten konnten nicht geladen werden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera data could not be loaded."
+          }
+        }
+      }
+    },
+    "Kameradaten nicht verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera data not available"
+          }
+        }
+      }
+    },
+    "Kameradaten sind nicht verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera data is not available"
+          }
+        }
+      }
+    },
+    "Kameradaten werden vorbereitet …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparing camera data…"
+          }
+        }
+      }
+    },
+    "Kameradaten © OpenStreetMap-Mitwirkende · ODbL" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera data © OpenStreetMap contributors · ODbL"
+          }
+        }
+      }
+    },
+    "Kameradaten © OpenStreetMap-Mitwirkende · ODbL · Karte: Apple" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera data © OpenStreetMap contributors · ODbL · Map: Apple"
+          }
+        }
+      }
+    },
+    "Kameradaten © OpenStreetMap-Mitwirkende · ODbL. Entfernungen sind gerundet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera data © OpenStreetMap contributors · ODbL. Distances are rounded."
+          }
+        }
+      }
+    },
+    "Kameradaten-Updates" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera data updates"
+          }
+        }
+      }
+    },
+    "Kameradatenbank herunterladen (ODbL)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download camera database (ODbL)"
+          }
+        }
+      }
+    },
+    "Kamerapack: Generation %lld, Stand %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kamerapack: Generation %1$lld, Stand %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data pack: generation %1$lld, data as of %2$@"
+          }
+        }
+      }
+    },
+    "Kamerapack: keiner aktiv" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data pack: none active"
+          }
+        }
+      }
+    },
+    "Kameras" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cameras"
+          }
+        }
+      }
+    },
+    "Kameras mit Kennzeichenerfassung lösen keine Hinweise aus, weil die Rechtslage nach § 23 Abs. 1c StVO für sie ungeklärt ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "License-plate (ALPR) cameras do not trigger alerts, because their legal status under Section 23(1c) of the German Road Traffic Regulations (StVO) is unclear."
+          }
+        }
+      }
+    },
+    "Kameras mit unsicherem Status (veraltet, umstritten, entfernt) lösen keine Hinweise aus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cameras with an uncertain status (outdated, disputed, removed) do not trigger alerts."
+          }
+        }
+      }
+    },
+    "Kameras werden geladen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading cameras…"
+          }
+        }
+      }
+    },
+    "Kameras werden gesucht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching for cameras"
+          }
+        }
+      }
+    },
+    "Kameras zur Verkehrsüberwachung lösen keine Hinweise aus, weil die Rechtslage nach § 23 Abs. 1c StVO für sie ungeklärt ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traffic cameras do not trigger alerts, because their legal status under Section 23(1c) of the German Road Traffic Regulations (StVO) is unclear."
+          }
+        }
+      }
+    },
+    "Kameras zur Verkehrsüberwachung und Kameras mit Kennzeichenerfassung lösen in dieser Version keine Hinweise aus, weil die Rechtslage nach § 23 Abs. 1c StVO für sie ungeklärt ist. Ebenso Kameras, die der Datenstand von Hinweisen ausschließt, und Kameras mit unsicherem Status (veraltet, umstritten, entfernt). Auf Karte und Liste bleiben sie sichtbar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traffic and license-plate (ALPR) cameras do not trigger alerts in this version, because their legal status under Section 23(1c) of the German Road Traffic Regulations (StVO) is unclear. The same applies to cameras that the camera data excludes from alerts and to cameras with an uncertain status (outdated, disputed, removed). They remain visible on the map and in the list."
+          }
+        }
+      }
+    },
+    "Karte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map"
+          }
+        }
+      }
+    },
+    "Kartenansicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map view"
+          }
+        }
+      }
+    },
+    "Kartenausschnitt mit der Kameraposition" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map section showing the camera position"
+          }
+        }
+      }
+    },
+    "Kartenausschnitt mit der Position der Meldung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map section showing the position of the report"
+          }
+        }
+      }
+    },
+    "Kartenbild und Ortssuche stammen von Apple Maps. Sie sind eine eigene Quelle und werden von LittleBrother weder gespeichert noch mit den Kameradaten vermischt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map imagery and place search come from Apple Maps. They are a separate source and are neither stored by LittleBrother nor mixed with the camera data."
+          }
+        }
+      }
+    },
+    "Kartenbild und Ortssuche stammen von Apple. Details findest du jederzeit unter „Mehr › Datenschutz“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map imagery and place search come from Apple. You can find details at any time under “More › Privacy”."
+          }
+        }
+      }
+    },
+    "Kartenmitte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map center"
+          }
+        }
+      }
+    },
+    "Kartenmitte nicht verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map center not available"
+          }
+        }
+      }
+    },
+    "Kein Konto, kein Tracking" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account, no tracking"
+          }
+        }
+      }
+    },
+    "Kein Konto, keine Werbung, keine Analyse-Dienste, kein Tracking." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account, no ads, no analytics services, no tracking."
+          }
+        }
+      }
+    },
+    "Kein Konto, keine Werbung, keine Analyse-Dienste. Dein Standort wird nicht an uns gesendet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account, no ads, no analytics services. Your location is not sent to us."
+          }
+        }
+      }
+    },
+    "Kein Ort gewählt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No place selected"
+          }
+        }
+      }
+    },
+    "Kein aktiver Kamerapack." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No active data pack."
+          }
+        }
+      }
+    },
+    "Keine Hinweise: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No alerts: %@"
+          }
+        }
+      }
+    },
+    "Keine Internetverbindung. Deine Angaben bleiben erhalten. Versuche es erneut, sobald du online bist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No internet connection. Your details are kept. Try again once you are online."
+          }
+        }
+      }
+    },
+    "Keine Kamera im Radius" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No camera within radius"
+          }
+        }
+      }
+    },
+    "Keine Kameras an Privathäusern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No cameras on private homes."
+          }
+        }
+      }
+    },
+    "Keine Namen, Kennzeichen oder anderen personenbezogenen Angaben in der Beschreibung." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No names, license plates or other personal data in the description."
+          }
+        }
+      }
+    },
+    "Keine bekannten Kameras" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No known cameras"
+          }
+        }
+      }
+    },
+    "Keine bekannten Kameras auf der Karte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No known cameras on the map"
+          }
+        }
+      }
+    },
+    "Keine bekannten Kameras in diesem Ausschnitt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No known cameras in this map area."
+          }
+        }
+      }
+    },
+    "Kennzeichenerfassung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "License plate recognition (ALPR)"
+          }
+        }
+      }
+    },
+    "Kompass" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compass"
+          }
+        }
+      }
+    },
+    "Kuppel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dome"
+          }
+        }
+      }
+    },
+    "Kuppelkamera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dome camera"
+          }
+        }
+      }
+    },
+    "Kurz zuvor gemeldet (Drosselung)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerted shortly before (throttled)"
+          }
+        }
+      }
+    },
+    "Laufende Position" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current position"
+          }
+        }
+      }
+    },
+    "Legende" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legend"
+          }
+        }
+      }
+    },
+    "Letzte Auswertung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last evaluation"
+          }
+        }
+      }
+    },
+    "Letzte Auswertung: %@ – %@ (neue Treffer: %lld)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last evaluation: %1$@ – %2$@ (new matches: %3$lld)"
+          }
+        }
+      }
+    },
+    "Letzte Auswertung: –" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last evaluation: –"
+          }
+        }
+      }
+    },
+    "Letzte Genauigkeit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last accuracy"
+          }
+        }
+      }
+    },
+    "Letzte Genauigkeit: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last accuracy: %@"
+          }
+        }
+      }
+    },
+    "Link" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
+          }
+        }
+      }
+    },
+    "Link nicht erkannt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link not recognized"
+          }
+        }
+      }
+    },
+    "LittleBrother hat dafür keinen eigenen Server und speichert die Meldung nicht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother has no server of its own for this and does not store the report."
+          }
+        }
+      }
+    },
+    "LittleBrother nutzt deinen Standort dafür nur auf diesem iPhone. Er wird erst gesendet, wenn du die Meldung im letzten Schritt bestätigst." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother uses your location for this only on this iPhone. It is only sent once you confirm the report in the last step."
+          }
+        }
+      }
+    },
+    "LittleBrother zeigt stationäre Überwachungskameras in Deutschland, die in OpenStreetMap eingetragen sind – auf der Karte und als Liste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother shows stationary surveillance cameras in Germany that are recorded in OpenStreetMap – on the map and as a list."
+          }
+        }
+      }
+    },
+    "LittleBrother – Diagnose" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother – Diagnostics"
+          }
+        }
+      }
+    },
+    "LittleBrother – Hinweis-Diagnose" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother – Alert Diagnostics"
+          }
+        }
+      }
+    },
+    "Live-Aktivität" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Activity"
+          }
+        }
+      }
+    },
+    "Live-Aktivität (Sperrbildschirm)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Activity (Lock Screen)"
+          }
+        }
+      }
+    },
+    "Lizenz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "License"
+          }
+        }
+      }
+    },
+    "Lizenztext der ODbL 1.0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ODbL 1.0 License Text"
+          }
+        }
+      }
+    },
+    "Lokal auf diesem iPhone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locally on this iPhone."
+          }
+        }
+      }
+    },
+    "Los geht’s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Started"
+          }
+        }
+      }
+    },
+    "Löscht Filter, gewählten Ort, Hinweis-Einstellungen, Sperrzeiten und beendet laufende Hinweise. Die Kameradaten bleiben erhalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clears filters, the selected place, alert settings and cooldowns, and stops running alerts. The camera data is kept."
+          }
+        }
+      }
+    },
+    "Löst Hinweise aus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triggers alerts"
+          }
+        }
+      }
+    },
+    "Mast" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pole"
+          }
+        }
+      }
+    },
+    "Mehr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More"
+          }
+        }
+      }
+    },
+    "Meine Position" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My location"
+          }
+        }
+      }
+    },
+    "Meine Position, Standortzugriff ausgeschaltet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My location, location access turned off"
+          }
+        }
+      }
+    },
+    "Melde nur Kameras, die öffentlichen Raum zeigen, zum Beispiel Straßen, Plätze oder Bahnhöfe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only report cameras that cover public space, such as streets, squares or stations."
+          }
+        }
+      }
+    },
+    "Melde nur, was du vor Ort selbst gesehen hast." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only report what you have seen on site yourself."
+          }
+        }
+      }
+    },
+    "Meldet eine nicht verzeichnete Kamera an deinem Standort bei OpenStreetMap." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reports an unlisted camera at your location to OpenStreetMap."
+          }
+        }
+      }
+    },
+    "Meldet sich auch ohne Sitzung, wenn du einen Bereich mit bekannten Kameras betrittst. Benötigt Standort „Immer“. Hinweise können deutlich später kommen oder ausbleiben, besonders im Stromsparmodus. iOS speichert die Mittelpunkte der registrierten Bereiche lokal, auch über das Beenden der App hinaus; beim Ausschalten werden sie entfernt. Ruhezeiten gelten nur hier, nicht für eine gestartete Sitzung." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts you even without a session when you enter an area with known cameras. Requires “Always” location access. Alerts may arrive much later or not at all, especially in Low Power Mode. iOS stores the centers of the registered areas locally, even after the app is closed; they are removed when you turn this off. Quiet hours apply only here, not to a session you have started."
+          }
+        }
+      }
+    },
+    "Meldezähler" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report counter"
+          }
+        }
+      }
+    },
+    "Meldung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report"
+          }
+        }
+      }
+    },
+    "Meldung bei OpenStreetMap ansehen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Report on OpenStreetMap"
+          }
+        }
+      }
+    },
+    "Meldungen an OpenStreetMap" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reports to OpenStreetMap"
+          }
+        }
+      }
+    },
+    "Mit deinem Standort zeigt die Liste Kameras in deiner Nähe. LittleBrother nutzt ihn nur auf diesem iPhone und speichert ihn nicht. Alternativ kannst du einen Ort suchen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With your location, the list shows cameras near you. LittleBrother uses it only on this iPhone and does not store it. Alternatively, you can search for a place."
+          }
+        }
+      }
+    },
+    "Mit dem Kompass bestimmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the Compass"
+          }
+        }
+      }
+    },
+    "Mit der App ausgeliefert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundled with the app"
+          }
+        }
+      }
+    },
+    "Mitte des Kartenausschnitts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Center of the map area"
+          }
+        }
+      }
+    },
+    "Mitteilung abgelehnt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notification rejected"
+          }
+        }
+      }
+    },
+    "Mitteilungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
+          }
+        }
+      }
+    },
+    "Mitteilungen für Hinweise" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications for alerts"
+          }
+        }
+      }
+    },
+    "Mitteilungen sind nicht erlaubt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are not allowed"
+          }
+        }
+      }
+    },
+    "Mitteilungen sind nicht erlaubt. Du kannst sie in den Einstellungen unter „Mitteilungen“ erlauben." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are not allowed. You can allow them in Settings under “Notifications”."
+          }
+        }
+      }
+    },
+    "Mitteilungen: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications: %@"
+          }
+        }
+      }
+    },
+    "Montage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mounting"
+          }
+        }
+      }
+    },
+    "Möglicherweise ist die Meldung trotzdem angekommen. Prüfe vor einem neuen Versuch auf openstreetmap.org, ob an dieser Stelle schon ein neuer Hinweis steht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The report may have arrived anyway. Before trying again, check on openstreetmap.org whether a new note already exists at this spot."
+          }
+        }
+      }
+    },
+    "Nein, es ist eine andere Kamera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No, it’s a different camera"
+          }
+        }
+      }
+    },
+    "Neu aufbauen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rebuild"
+          }
+        }
+      }
+    },
+    "Neue Kameradaten wurden geprüft und aktiviert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New camera data has been verified and activated."
+          }
+        }
+      }
+    },
+    "Neue Treffer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New matches"
+          }
+        }
+      }
+    },
+    "Nicht angezeigt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not shown"
+          }
+        }
+      }
+    },
+    "Nicht erhoben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not collected"
+          }
+        }
+      }
+    },
+    "Nicht erlaubt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not allowed"
+          }
+        }
+      }
+    },
+    "Noch keine Auswertung in diesem App-Start." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No evaluation since the app was launched."
+          }
+        }
+      }
+    },
+    "Noch nicht gefragt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not asked yet"
+          }
+        }
+      }
+    },
+    "Nord" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "North"
+          }
+        }
+      }
+    },
+    "Nordost" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Northeast"
+          }
+        }
+      }
+    },
+    "Nordwest" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Northwest"
+          }
+        }
+      }
+    },
+    "Nur Kamera-ID und Ablaufzeit, bis zum Ablauf. Es gibt keinen Verlauf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the camera ID and expiry time, until it expires. There is no history."
+          }
+        }
+      }
+    },
+    "Nur Kameras, die öffentlichen Raum überwachen, erscheinen später in LittleBrother." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only cameras that monitor public space will appear in LittleBrother later."
+          }
+        }
+      }
+    },
+    "Nur flüchtig im Arbeitsspeicher für Karte, Umgebung und Hinweise. Sie wird nicht gespeichert, nicht protokolliert und nicht an uns gesendet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Held only briefly in memory for the map, Nearby and alerts. It is not stored, not logged and not sent to us."
+          }
+        }
+      }
+    },
+    "Nur mit Kennzeichenerfassung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only with license plate recognition (ALPR)"
+          }
+        }
+      }
+    },
+    "Nur ungefährer Standort erlaubt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only approximate location allowed"
+          }
+        }
+      }
+    },
+    "Nur ungefährer Standort – genaue Position ist nötig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approximate location only – precise location required"
+          }
+        }
+      }
+    },
+    "Nur wenn du eine Meldung („Kamera fehlt?“ oder ein Problem mit einer Kamera) ausdrücklich bestätigst: Text und Position werden öffentlich und anonym als Hinweis bei OpenStreetMap veröffentlicht (ODbL). Bei „Kamera fehlt?“ ist die Position dein GPS-Standort, sonst die Position der Kamera. OpenStreetMap verarbeitet dabei deine IP-Adresse. LittleBrother speichert die Meldung nicht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only if you explicitly confirm a report (“Camera missing?” or a problem with a camera): its text and position are published publicly and anonymously as an OSM note (ODbL). For “Camera missing?” the position is your GPS location, otherwise the position of the camera. OpenStreetMap processes your IP address in doing so. LittleBrother does not store the report."
+          }
+        }
+      }
+    },
+    "Nächste: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nearest: %@"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Objekt bei OpenStreetMap ansehen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View on OpenStreetMap"
+          }
+        }
+      }
+    },
+    "Offline: Das Kartenbild kann fehlen. Kameras und Umgebungsliste funktionieren weiter mit den Daten auf diesem iPhone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline: map imagery may be missing. Cameras and the Nearby list keep working with the data on this iPhone."
+          }
+        }
+      }
+    },
+    "Ohne Angabe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not specified"
+          }
+        }
+      }
+    },
+    "Ohne Details zeigt der Sperrbildschirm nur „Bekannte Kamera in ca. 80 m“, ohne Ort oder Adresse. Mit Details zusätzlich die Bauform." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without details, the Lock Screen only shows “Known camera about 80 m away”, without a place or address. With details, it also shows the camera type."
+          }
+        }
+      }
+    },
+    "Ohne Kennzeichenerfassung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without license plate recognition (ALPR)"
+          }
+        }
+      }
+    },
+    "Ohne Standort ist keine Meldung möglich. Du kannst den Zugriff in den Einstellungen erlauben." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A report is not possible without your location. You can allow access in Settings."
+          }
+        }
+      }
+    },
+    "OpenStreetMap" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenStreetMap"
+          }
+        }
+      }
+    },
+    "OpenStreetMap hat die Meldung abgelehnt (HTTP %lld)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenStreetMap rejected the report (HTTP %lld)."
+          }
+        }
+      }
+    },
+    "OpenStreetMap ist gerade nicht erreichbar (HTTP %lld). Bitte versuche es später erneut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenStreetMap is currently unavailable (HTTP %lld). Please try again later."
+          }
+        }
+      }
+    },
+    "OpenStreetMap nimmt an diesem Ort derzeit keine anonymen Hinweise an. Mit einem eigenen OpenStreetMap-Konto kannst du die Kamera auf openstreetmap.org melden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenStreetMap currently does not accept anonymous notes at this location. With your own OpenStreetMap account, you can report the camera on openstreetmap.org."
+          }
+        }
+      }
+    },
+    "OpenStreetMap nimmt gerade zu viele Anfragen an. Bitte versuche es später erneut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenStreetMap is receiving too many requests right now. Please try again later."
+          }
+        }
+      }
+    },
+    "OpenStreetMap verarbeitet beim Senden deine IP-Adresse. Dafür gilt die Datenschutzerklärung der OpenStreetMap Foundation." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenStreetMap processes your IP address when you send. The privacy policy of the OpenStreetMap Foundation applies."
+          }
+        }
+      }
+    },
+    "OpenStreetMap: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenStreetMap: %@"
+          }
+        }
+      }
+    },
+    "Ort" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place"
+          }
+        }
+      }
+    },
+    "Ort nicht gefunden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place not found"
+          }
+        }
+      }
+    },
+    "Ort oder Adresse" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place or address"
+          }
+        }
+      }
+    },
+    "Ort suchen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for a Place"
+          }
+        }
+      }
+    },
+    "Ortssuche" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place search"
+          }
+        }
+      }
+    },
+    "Ortungsdienste" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location Services"
+          }
+        }
+      }
+    },
+    "Ortungsdienste sind ausgeschaltet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location Services are turned off"
+          }
+        }
+      }
+    },
+    "Ost" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "East"
+          }
+        }
+      }
+    },
+    "Pack: %@, Generation %lld, Schema %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Pack: %1$@, Generation %2$lld, Schema %3$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pack: %1$@, generation %2$lld, schema %3$lld"
+          }
+        }
+      }
+    },
+    "Parkplatz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parking"
+          }
+        }
+      }
+    },
+    "Passiv an" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background on"
+          }
+        }
+      }
+    },
+    "Passiv eingeschränkt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background limited"
+          }
+        }
+      }
+    },
+    "Passive Hinweise" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background alerts"
+          }
+        }
+      }
+    },
+    "Passive Überwachung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background alerts"
+          }
+        }
+      }
+    },
+    "Passive Überwachung: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background alerts: %@"
+          }
+        }
+      }
+    },
+    "Per GPS, Genauigkeit ca. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By GPS, accuracy about %@"
+          }
+        }
+      }
+    },
+    "Position" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position"
+          }
+        }
+      }
+    },
+    "Position bestimmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Determining position"
+          }
+        }
+      }
+    },
+    "Position der Kamera in OpenStreetMap. Karte: Apple" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position of the camera in OpenStreetMap. Map: Apple"
+          }
+        }
+      }
+    },
+    "Position der Meldung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position of the report"
+          }
+        }
+      }
+    },
+    "Position mit falscher Zeit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position with incorrect timestamp"
+          }
+        }
+      }
+    },
+    "Position neu bestimmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update Position"
+          }
+        }
+      }
+    },
+    "Position ungültig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position invalid"
+          }
+        }
+      }
+    },
+    "Position zu alt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position too old"
+          }
+        }
+      }
+    },
+    "Position zu ungenau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position too inaccurate"
+          }
+        }
+      }
+    },
+    "Privater Außenbereich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private outdoor area"
+          }
+        }
+      }
+    },
+    "Problem melden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report a Problem"
+          }
+        }
+      }
+    },
+    "Problem mit dieser Kamera melden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report a problem with this camera"
+          }
+        }
+      }
+    },
+    "Präzise" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precise"
+          }
+        }
+      }
+    },
+    "Prüfung fehlgeschlagen. Bitte später erneut versuchen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check failed. Please try again later."
+          }
+        }
+      }
+    },
+    "Quellcode auf GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source code on GitHub"
+          }
+        }
+      }
+    },
+    "Quelle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source"
+          }
+        }
+      }
+    },
+    "Quelle: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source: %@"
+          }
+        }
+      }
+    },
+    "Quellen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources"
+          }
+        }
+      }
+    },
+    "Quellen & Lizenzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources & Licenses"
+          }
+        }
+      }
+    },
+    "Radius" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radius"
+          }
+        }
+      }
+    },
+    "Ruhezeit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiet hours"
+          }
+        }
+      }
+    },
+    "Ruhezeiten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiet hours"
+          }
+        }
+      }
+    },
+    "SQLite-Zugriff für die lokale Kameradatenbank." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SQLite access for the local camera database."
+          }
+        }
+      }
+    },
+    "Schwenkbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pan-tilt (PTZ)"
+          }
+        }
+      }
+    },
+    "Schwenkkamera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pan-tilt camera (PTZ)"
+          }
+        }
+      }
+    },
+    "Seit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Since"
+          }
+        }
+      }
+    },
+    "Sitzung anzeigen oder beenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show or end alert session"
+          }
+        }
+      }
+    },
+    "Sitzungsbeginn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session start"
+          }
+        }
+      }
+    },
+    "Software von Dritten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Third-party software"
+          }
+        }
+      }
+    },
+    "Sonstiges" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        }
+      }
+    },
+    "Sparsam" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Economy"
+          }
+        }
+      }
+    },
+    "Speicher" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storage"
+          }
+        }
+      }
+    },
+    "Stand %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As of %@"
+          }
+        }
+      }
+    },
+    "Standort" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location"
+          }
+        }
+      }
+    },
+    "Standort für Hinweise" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location for alerts"
+          }
+        }
+      }
+    },
+    "Standort für die Umgebung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location for Nearby"
+          }
+        }
+      }
+    },
+    "Standort nicht verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location not available"
+          }
+        }
+      }
+    },
+    "Standort ungenau (± %@): Entfernungen und Reihenfolge können abweichen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location imprecise (± %@): distances and order may be off."
+          }
+        }
+      }
+    },
+    "Standort verwenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use location"
+          }
+        }
+      }
+    },
+    "Standort verwenden?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use your location?"
+          }
+        }
+      }
+    },
+    "Standort wird bestimmt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Determining location"
+          }
+        }
+      }
+    },
+    "Standort wird bestimmt …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Determining location…"
+          }
+        }
+      }
+    },
+    "Standort „Immer“ für passive Hinweise" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Always” location for background alerts"
+          }
+        }
+      }
+    },
+    "Standort „Immer“ ist nicht erlaubt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Always” location access is not allowed"
+          }
+        }
+      }
+    },
+    "Standort: %@, %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Standort: %1$@, %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location: %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Standortzugriff ausgeschaltet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location access turned off"
+          }
+        }
+      }
+    },
+    "Standortzugriff fehlt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location access missing"
+          }
+        }
+      }
+    },
+    "Standortzugriff ist ausgeschaltet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location access is turned off"
+          }
+        }
+      }
+    },
+    "Standortzugriff ist nicht erlaubt. Du kannst ihn in den Einstellungen unter „Standort“ ändern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location access is not allowed. You can change this in Settings under “Location”."
+          }
+        }
+      }
+    },
+    "Startet Hinweise für unterwegs." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts alerts on the go."
+          }
+        }
+      }
+    },
+    "Startet …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starting…"
+          }
+        }
+      }
+    },
+    "Status" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        }
+      }
+    },
+    "Stell dich unter die Kamera und richte die Oberkante des iPhones in die Richtung, in die sie blickt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand under the camera and point the top edge of your iPhone in the direction it faces."
+          }
+        }
+      }
+    },
+    "Straßenlaterne" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Street lamp"
+          }
+        }
+      }
+    },
+    "Stromsparmodus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low Power Mode"
+          }
+        }
+      }
+    },
+    "Stromsparmodus ist an" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low Power Mode is on"
+          }
+        }
+      }
+    },
+    "Stromsparmodus: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low Power Mode: %@"
+          }
+        }
+      }
+    },
+    "Suchbegriffe gehen an Apple. LittleBrother speichert keine Suchhistorie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search terms are sent to Apple. LittleBrother does not store a search history."
+          }
+        }
+      }
+    },
+    "Suche einen Ort. Er wird nur auf diesem iPhone gespeichert und funktioniert danach auch offline." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for a place. It is stored only on this iPhone and then also works offline."
+          }
+        }
+      }
+    },
+    "Suche nicht verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search not available"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        }
+      }
+    },
+    "System: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System: %@"
+          }
+        }
+      }
+    },
+    "Süd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "South"
+          }
+        }
+      }
+    },
+    "Südost" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Southeast"
+          }
+        }
+      }
+    },
+    "Südwest" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Southwest"
+          }
+        }
+      }
+    },
+    "Testhinweis gesendet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test alert sent."
+          }
+        }
+      }
+    },
+    "Testhinweis nicht möglich: Mitteilungen sind nicht erlaubt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test alert not possible: notifications are not allowed."
+          }
+        }
+      }
+    },
+    "Testhinweis senden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send Test Alert"
+          }
+        }
+      }
+    },
+    "Testhinweis: So erscheinen Hinweise von LittleBrother." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test alert: this is how alerts from LittleBrother appear."
+          }
+        }
+      }
+    },
+    "Text der Meldung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report text"
+          }
+        }
+      }
+    },
+    "Ton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound"
+          }
+        }
+      }
+    },
+    "Umgebung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nearby"
+          }
+        }
+      }
+    },
+    "Umkreis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radius"
+          }
+        }
+      }
+    },
+    "Umkreis auf %@ erweitern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expand radius to %@"
+          }
+        }
+      }
+    },
+    "Ungefähr" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approximate"
+          }
+        }
+      }
+    },
+    "Unterwegs-Hinweise" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts on the Go"
+          }
+        }
+      }
+    },
+    "Unterwegs-Hinweise beenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop Alerts on the Go"
+          }
+        }
+      }
+    },
+    "Unterwegs-Hinweise starten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Alerts on the Go"
+          }
+        }
+      }
+    },
+    "Unterwegs-Sitzung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alert session"
+          }
+        }
+      }
+    },
+    "Unterwegs-Sitzung: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alert session: %@"
+          }
+        }
+      }
+    },
+    "Updates sind in diesem Build deaktiviert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates are disabled in this build."
+          }
+        }
+      }
+    },
+    "Verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available"
+          }
+        }
+      }
+    },
+    "Vergrößert die Karte auf diese Gruppe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zooms the map to this group."
+          }
+        }
+      }
+    },
+    "Vergrößert die Karte auf diesen Bereich." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zooms the map to this area."
+          }
+        }
+      }
+    },
+    "Verkehr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traffic"
+          }
+        }
+      }
+    },
+    "Verkehrsüberwachung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traffic monitoring"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    },
+    "Von" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From"
+          }
+        }
+      }
+    },
+    "Wand" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wall"
+          }
+        }
+      }
+    },
+    "Was die App mit Daten macht, beschreibt „Mehr › Datenschutz“ sowie die Datenschutzerklärung auf der Projekt-Website." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the app does with data is explained in “More › Privacy” and in the privacy policy on the project website."
+          }
+        }
+      }
+    },
+    "Was ist falsch? Zum Beispiel Bauform, Montage oder Blickrichtung." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is wrong? For example the type, mounting or viewing direction."
+          }
+        }
+      }
+    },
+    "Was stimmt nicht?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is wrong?"
+          }
+        }
+      }
+    },
+    "Was überwacht die Kamera?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What does the camera monitor?"
+          }
+        }
+      }
+    },
+    "Website & Support" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Website & Support"
+          }
+        }
+      }
+    },
+    "Weiter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        }
+      }
+    },
+    "Weiter zur Vorschau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue to Preview"
+          }
+        }
+      }
+    },
+    "Weiß nicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t know"
+          }
+        }
+      }
+    },
+    "Wer ein Fahrzeug führt, darf keine Funktionen zur Anzeige von Verkehrsüberwachung nutzen (§ 23 Abs. 1c StVO). LittleBrother schließt Verkehrs- und Kennzeichenkameras sowie im Datenstand gesperrte Kameras von Hinweisen aus. Starte die Sitzung vor der Abfahrt; Bedienung während der Fahrt ist nicht vorgesehen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anyone driving a vehicle must not use features that indicate traffic enforcement (Section 23(1c) of the German Road Traffic Regulations, StVO). LittleBrother excludes traffic and license-plate (ALPR) cameras, as well as cameras blocked in the camera data, from alerts. Start the session before you set off; the app is not meant to be used while driving."
+          }
+        }
+      }
+    },
+    "Wer schaut hier zu?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who’s watching?"
+          }
+        }
+      }
+    },
+    "Werden von iOS lokal verwaltet und beim Abschalten entfernt. iOS speichert registrierte Regionszentren lokal auch über das Beenden der App hinaus; eines davon ist der Ort der letzten Planung, also dein damaliger Standort." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Managed locally by iOS and removed when turned off. iOS stores the centers of registered regions locally, even after the app is closed; one of them is where the app last planned, which is where you were at the time."
+          }
+        }
+      }
+    },
+    "West" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "West"
+          }
+        }
+      }
+    },
+    "Wichtig beim Autofahren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Important when driving"
+          }
+        }
+      }
+    },
+    "Wird gesendet …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending…"
+          }
+        }
+      }
+    },
+    "Wird lokal gespeichert, und zwar nur, wenn du ihn selbst suchst – nie aus GPS." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stored locally, and only if you search for it yourself – never from GPS."
+          }
+        }
+      }
+    },
+    "Zeigt Datenstand und Speicher." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows data status and storage."
+          }
+        }
+      }
+    },
+    "Zeigt Details." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows details."
+          }
+        }
+      }
+    },
+    "Zeigt Quellen und Lizenz der Kameradaten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows sources and license of the camera data."
+          }
+        }
+      }
+    },
+    "Zeigt die Kurzinfo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows a summary."
+          }
+        }
+      }
+    },
+    "Zeigt die laufende Sitzung und beendet sie auf Wunsch." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows the running alert session and lets you end it."
+          }
+        }
+      }
+    },
+    "Zeigt während einer Unterwegs-Sitzung nur Status, Fortbewegung, Zahl der Hinweise, Uhrzeit des letzten Hinweises und Sitzungsende – nie Kameras, Orte, Abstände oder Richtungen. Sie wird lokal aktualisiert und endet mit der Sitzung. Abschaltbar in den iOS-Einstellungen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "During an alert session it shows only the status, travel mode, number of alerts, time of the last alert and session end – never cameras, places, distances or directions. It is updated locally and ends with the session. Can be turned off in iOS Settings."
+          }
+        }
+      }
+    },
+    "Zeigt, wie ein Hinweis auf diesem iPhone aussieht – mit deinen Einstellungen für Ton und Sperrbildschirm." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows what an alert looks like on this iPhone – with your sound and Lock Screen settings."
+          }
+        }
+      }
+    },
+    "Zeit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        }
+      }
+    },
+    "Zeitüberschreitung: OpenStreetMap hat nicht rechtzeitig geantwortet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timeout: OpenStreetMap did not respond in time."
+          }
+        }
+      }
+    },
+    "Ziel: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server: %@"
+          }
+        }
+      }
+    },
+    "Zu Fuß" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On foot"
+          }
+        }
+      }
+    },
+    "Zu wenig Speicher" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough storage"
+          }
+        }
+      }
+    },
+    "Zuletzt geprüft" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last checked"
+          }
+        }
+      }
+    },
+    "Zum Beispiel, wenn sie nicht mehr existiert oder Angaben falsch sind." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example, if it no longer exists or details are wrong."
+          }
+        }
+      }
+    },
+    "Zum Beispiel, wo genau die Kamera hängt und wohin sie zeigt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example, where exactly the camera is mounted and where it points."
+          }
+        }
+      }
+    },
+    "Zur Karte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to Map"
+          }
+        }
+      }
+    },
+    "Zurück" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
+    "Zurücksetzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset"
+          }
+        }
+      }
+    },
+    "Zustand: Fehler (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "State: error (%@)"
+          }
+        }
+      }
+    },
+    "Zustand: Start läuft" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "State: starting"
+          }
+        }
+      }
+    },
+    "Zustand: bereit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "State: ready"
+          }
+        }
+      }
+    },
+    "ca. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "approx. %@"
+          }
+        }
+      }
+    },
+    "fest" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed"
+          }
+        }
+      }
+    },
+    "https://little-brother.de/daten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://little-brother.de/en/data"
+          }
+        }
+      }
+    },
+    "https://little-brother.de/datenschutz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://little-brother.de/en/privacy"
+          }
+        }
+      }
+    },
+    "https://little-brother.de/impressum" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://little-brother.de/en/imprint"
+          }
+        }
+      }
+    },
+    "https://little-brother.de/support" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://little-brother.de/en/support"
+          }
+        }
+      }
+    },
+    "iOS fragt dich gleich nach der Erlaubnis. Du kannst sie jederzeit in den Einstellungen ändern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS will ask for your permission in a moment. You can change it at any time in Settings."
+          }
+        }
+      }
+    },
+    "iOS hat die Standortupdates pausiert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS has paused location updates"
+          }
+        }
+      }
+    },
+    "im Datenstand ausgeschlossen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "excluded in the camera data"
+          }
+        }
+      }
+    },
+    "ja" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes"
+          }
+        }
+      }
+    },
+    "keine Angabe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not specified"
+          }
+        }
+      }
+    },
+    "nein" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No"
+          }
+        }
+      }
+    },
+    "nein (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No (%@)"
+          }
+        }
+      }
+    },
+    "nicht ermittelt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not determined"
+          }
+        }
+      }
+    },
+    "schwenkbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pan-tilt (PTZ)"
+          }
+        }
+      }
+    },
+    "sonstige" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        }
+      }
+    },
+    "unbekannt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown"
+          }
+        }
+      }
+    },
+    "unbekannte Quelle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown source"
+          }
+        }
+      }
+    },
+    "ungefähr %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "approximately %@"
+          }
+        }
+      }
+    },
+    "unsicherer Status" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "uncertain status"
+          }
+        }
+      }
+    },
+    "wird gemessen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measuring…"
+          }
+        }
+      }
+    },
+    "© OpenStreetMap-Mitwirkende" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© OpenStreetMap contributors"
+          }
+        }
+      }
+    },
+    "± %lld m" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "± %lld m"
+          }
+        }
+      }
+    },
+    "Ändern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change"
+          }
+        }
+      }
+    },
+    "Öffentlichen Raum (Straße, Platz, Bahnhof)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Public space (street, square, station)"
+          }
+        }
+      }
+    },
+    "Öffentlicher Bereich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Public area"
+          }
+        }
+      }
+    },
+    "Öffentlicher Raum" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Public space"
+          }
+        }
+      }
+    },
+    "Öffne zuerst die Karte, damit ein Kartenausschnitt bekannt ist, oder suche einen Ort." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First open the map so that a map area is known, or search for a place."
+          }
+        }
+      }
+    },
+    "Öffnet github.com im Browser." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens github.com in the browser."
+          }
+        }
+      }
+    },
+    "Öffnet little-brother.de im Browser." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens little-brother.de in the browser."
+          }
+        }
+      }
+    },
+    "Öffnet openstreetmap.org im Browser." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens openstreetmap.org in the browser."
+          }
+        }
+      }
+    },
+    "Öffnet osmfoundation.org im Browser." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens osmfoundation.org in the browser."
+          }
+        }
+      }
+    },
+    "Über" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        }
+      }
+    },
+    "Über & Rechtliches" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About & Legal"
+          }
+        }
+      }
+    },
+    "Überwacht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitors"
+          }
+        }
+      }
+    },
+    "Überwacht: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitors: %@"
+          }
+        }
+      }
+    },
+    "Überwachte Regionen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitored regions"
+          }
+        }
+      }
+    },
+    "Überwachte Regionen (passiv)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitored regions (background)"
+          }
+        }
+      }
+    },
+    "Überwachte Regionen: %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitored regions: %lld"
+          }
+        }
+      }
+    },
+    "Überwachter Bereich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitored area"
+          }
+        }
+      }
+    },
+    "„Immer“ ist nicht erlaubt. Ohne diese Freigabe bleibt die passive Überwachung eingeschränkt. Du kannst es in den Einstellungen unter „Standort“ ändern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Always” is not allowed. Without it, background alerts remain limited. You can change this in Settings under “Location”."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

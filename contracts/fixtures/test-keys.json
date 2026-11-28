@@ -1,0 +1,18 @@
+{
+  "_comment": "NUR für Tests. Diese Schlüssel sind öffentlich bekannt und dürfen nie produktiv vertraut werden.",
+  "trusted": {
+    "lb-test-vector-1": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+  },
+  "untrusted": {
+    "lb-test-vector-unknown": "Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+  },
+  "private_seeds_for_tests_only": {
+    "lb-test-vector-1": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "lb-test-vector-unknown": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8="
+  },
+  "uuid5_examples": {
+    "osm:node:101": "faab3856-544c-5312-862d-e1e04796bf41",
+    "osm:node:102": "2d2ee08f-770d-5a95-8e4e-30a7a576d6ae",
+    "osm:node:103": "d0130624-97cc-5ace-9314-8393f15d8b5e"
+  }
+}
