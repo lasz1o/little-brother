@@ -16,22 +16,26 @@ struct MainTabView: View {
                     MapScreen(session: session)
                         .navigationDestination(for: AppRoute.self) { RouteDestination(route: $0, session: session) }
                 }
+                .contentForegroundStyle()
             }
             Tab("Umgebung", systemImage: "location.viewfinder", value: AppTab.nearby) {
                 NavigationStack(path: $router.nearbyPath) {
                     NearbyScreen(session: session)
                         .navigationDestination(for: AppRoute.self) { RouteDestination(route: $0, session: session) }
                 }
+                .contentForegroundStyle()
             }
             Tab("Mehr", systemImage: "ellipsis", value: AppTab.more) {
                 NavigationStack(path: $router.morePath) {
                     MoreScreen(session: session)
                         .navigationDestination(for: AppRoute.self) { RouteDestination(route: $0, session: session) }
                 }
+                .contentForegroundStyle()
             }
         }
         .fullScreenCover(isPresented: $app.isReplayingOnboarding) {
             OnboardingView { session.app.completeOnboarding() }
+                .contentForegroundStyle()
         }
         .onChange(of: session.dependencies.deepLinks.pendingURL, initial: true) {
             guard let url = session.dependencies.deepLinks.consume() else { return }

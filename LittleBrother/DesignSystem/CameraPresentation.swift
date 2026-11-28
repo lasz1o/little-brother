@@ -143,9 +143,9 @@ nonisolated extension WarningPolicy.Exclusion {
     var explanation: String {
         switch self {
         case .trafficZone:
-            String(localized: "Kameras zur Verkehrsüberwachung lösen keine Hinweise aus, weil die Rechtslage nach § 23 Abs. 1c StVO für sie ungeklärt ist.")
+            String(localized: "Kameras zur Verkehrsüberwachung lösen keine Hinweise aus (§ 23 Abs. 1c StVO).")
         case .licensePlateRecognition:
-            String(localized: "Kameras mit Kennzeichenerfassung lösen keine Hinweise aus, weil die Rechtslage nach § 23 Abs. 1c StVO für sie ungeklärt ist.")
+            String(localized: "Kameras mit Kennzeichenerfassung lösen keine Hinweise aus (§ 23 Abs. 1c StVO).")
         case .nearSpeedEnforcement, .suppressedByData:
             String(localized: "Der Datenstand schließt diese Kamera von Hinweisen aus, zum Beispiel aus rechtlichen Gründen.")
         case .status:

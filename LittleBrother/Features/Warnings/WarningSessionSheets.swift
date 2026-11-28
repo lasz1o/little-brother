@@ -106,7 +106,7 @@ struct WarningSessionStartSheet: View {
             } header: {
                 Text("Dauer")
             } footer: {
-                Text("Die Sitzung endet automatisch nach der gewählten Zeit (höchstens 8 Stunden wegen iOS-Live-Aktivitäten). Für Hinweise ohne Zeitlimit kannst du unter Einstellungen → Hinweise die passiven Hinweise einschalten.")
+                Text("Die Sitzung endet automatisch nach der gewählten Zeit (höchstens 8 Stunden wegen iOS-Live-Aktivitäten). Für Hinweise ohne Zeitlimit kannst du unter Mehr → Hinweise die passiven Hinweise einschalten.")
                     .foregroundStyle(LBColor.secondaryText)
             }
 

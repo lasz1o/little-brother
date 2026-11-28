@@ -101,7 +101,7 @@ struct WarningSettingsView: View {
     private var exclusionSection: some View {
         Section {
             Label {
-                Text("Kameras zur Verkehrsüberwachung und Kameras mit Kennzeichenerfassung lösen in dieser Version keine Hinweise aus, weil die Rechtslage nach § 23 Abs. 1c StVO für sie ungeklärt ist. Ebenso Kameras, die der Datenstand von Hinweisen ausschließt, und Kameras mit unsicherem Status (veraltet, umstritten, entfernt). Auf Karte und Liste bleiben sie sichtbar.")
+                Text("Kameras zur Verkehrsüberwachung und Kameras mit Kennzeichenerfassung lösen keine Hinweise aus (§ 23 Abs. 1c StVO). Ebenso Kameras, die der Datenstand von Hinweisen ausschließt, und Kameras mit unsicherem Status (veraltet, umstritten, entfernt). Auf Karte und Liste bleiben sie sichtbar.")
             } icon: {
                 Image(systemName: "nosign")
             }

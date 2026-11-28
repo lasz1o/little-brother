@@ -36,10 +36,6 @@ struct RootView: View {
         content
             .labeledContentStyle(.adaptive)
             .adaptiveButtonBorderShape()
-            // Das Systemgrau für Abschnittsköpfe, Fußzeilen und Beschreibungen erreicht auf dem
-            // Listenhintergrund nur 3,3:1. Mit ausdrücklichem Vordergrundstil zeichnet SwiftUI sie in
-            // der Primärfarbe; Fußzeilen und Beschreibungen setzen LBColor.secondaryText selbst.
-            .foregroundStyle(Color.primary, LBColor.secondaryText)
             .onOpenURL { dependencies.deepLinks.handle($0) }
             .task { await session.app.start() }
     }
@@ -49,15 +45,29 @@ struct RootView: View {
         switch app.phase {
         case .launching:
             BootstrapView()
+                .contentForegroundStyle()
         case .failed(let error):
             LaunchFailureView(error: error, app: app)
+                .contentForegroundStyle()
         case .ready:
             if app.hasCompletedOnboarding {
                 MainTabView(session: session)
             } else {
                 OnboardingView { app.completeOnboarding() }
+                    .contentForegroundStyle()
             }
         }
+    }
+}
+
+extension View {
+    /// Das Systemgrau für Abschnittsköpfe, Fußzeilen und Beschreibungen erreicht auf dem
+    /// Listenhintergrund nur 3,3:1. Mit ausdrücklichem Vordergrundstil zeichnet SwiftUI sie in der
+    /// Primärfarbe; Fußzeilen und Beschreibungen setzen LBColor.secondaryText selbst.
+    /// Nur auf Inhalte anwenden, nie über der `TabView`: Dort würde der Stil die Symbole der
+    /// Tab-Leiste überfärben (schwarz in beiden Modi statt Systemfarbe bzw. Akzentfarbe).
+    func contentForegroundStyle() -> some View {
+        foregroundStyle(Color.primary, LBColor.secondaryText)
     }
 }
 
