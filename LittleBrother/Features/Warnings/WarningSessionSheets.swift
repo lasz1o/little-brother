@@ -65,30 +65,31 @@ struct WarningSessionStartSheet: View {
         }
     }
 
+    @State private var isShowingLimits = false
+
     private var configuration: some View {
         Form {
             Section {
                 Picker("Fortbewegung", selection: $travelMode) {
                     ForEach(TravelMode.allCases, id: \.self) { mode in
-                        Label(mode.title, systemImage: mode.symbol).tag(mode)
+                        Text(mode.title).tag(mode)
                     }
                 }
-                .pickerStyle(.inline)
-                .labelsHidden()
+                .adaptivePickerStyle()
+                .accessibilityIdentifier("warningSession.travelMode")
             } header: {
                 Text("Fortbewegung")
-            } footer: {
-                Text("Bestimmt, wie iOS die Position bestimmt (Fußweg, Radweg oder Straße).")
-                    .foregroundStyle(LBColor.secondaryText)
             }
 
             if travelMode == .driving {
                 Section {
                     Label {
-                        Text("Wer ein Fahrzeug führt, darf keine Funktionen zur Anzeige von Verkehrsüberwachung nutzen (§ 23 Abs. 1c StVO). LittleBrother schließt Verkehrs- und Kennzeichenkameras sowie im Datenstand gesperrte Kameras von Hinweisen aus. Starte die Sitzung vor der Abfahrt; Bedienung während der Fahrt ist nicht vorgesehen.")
+                        Text("§ 23 Abs. 1c StVO verbietet Funktionen zur Anzeige von Verkehrsüberwachung am Steuer. Verkehrs-, Kennzeichen- und gesperrte Kameras sind ausgeschlossen. Vor Abfahrt starten.")
+                            .font(.callout)
                     } icon: {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundStyle(LBColor.warning)
+                            .accessibilityHidden(true)
                     }
                 } header: {
                     Text("Wichtig beim Autofahren")
@@ -96,28 +97,37 @@ struct WarningSessionStartSheet: View {
             }
 
             Section {
-                WarningRadiusPicker(selection: $radius)
-            } header: {
-                Text("Hinweis-Radius")
-            }
-
-            Section {
+                WarningRadiusSlider(selection: $radius, identifier: "warningSession.radiusSlider")
                 WarningDurationPicker(selection: $duration)
             } header: {
-                Text("Dauer")
+                Text("Radius & Dauer")
             } footer: {
-                Text("Die Sitzung endet automatisch nach der gewählten Zeit (höchstens 8 Stunden wegen iOS-Live-Aktivitäten). Für Hinweise ohne Zeitlimit kannst du unter Mehr → Hinweise die passiven Hinweise einschalten.")
+                Text("Endet automatisch (max. 8 Std.). Dauerhafte Hinweise: Mehr → Hinweise.")
                     .foregroundStyle(LBColor.secondaryText)
             }
 
             Section {
-                Text("Hinweise beziehen sich nur auf bekannte Kameras aus OpenStreetMap und sind ohne Gewähr: Kameras können fehlen, verlegt oder außer Betrieb sein, Hinweise können verspätet kommen oder ausbleiben. Dein Standort wird nur auf diesem iPhone verarbeitet. Die Sitzung endet automatisch nach der gewählten Dauer.")
-                    .font(.callout)
-            } header: {
-                Text("Grenzen")
+                DisclosureGroup(isExpanded: $isShowingLimits) {
+                    Text("Hinweise beziehen sich nur auf bekannte Kameras aus OpenStreetMap und sind ohne Gewähr: Kameras können fehlen, verlegt oder außer Betrieb sein, Hinweise können verspätet kommen oder ausbleiben. Dein Standort wird nur auf diesem iPhone verarbeitet.")
+                        .font(.callout)
+                        .foregroundStyle(LBColor.secondaryText)
+                } label: {
+                    Label {
+                        Text("Nur bekannte OSM-Kameras, ohne Gewähr – lokal")
+                            .font(.subheadline)
+                            .foregroundStyle(LBColor.secondaryText)
+                    } icon: {
+                        Image(systemName: "info.circle")
+                            .foregroundStyle(LBColor.secondaryText)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .accessibilityIdentifier("warningSession.limits")
             }
-
-            Section {
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) {
+                Divider()
                 Button {
                     Task { await proceed() }
                 } label: {
@@ -128,9 +138,10 @@ struct WarningSessionStartSheet: View {
                 .buttonStyle(.borderedProminent)
                 .disabled(isStarting)
                 .accessibilityIdentifier("warningSession.start")
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
             }
+            .background(.bar)
         }
     }
 
@@ -168,17 +179,49 @@ struct WarningSessionStartSheet: View {
     }
 }
 
-/// Radius-Kurzwahl; bei großen Schriftgrößen als Menü statt Segmenten.
-struct WarningRadiusPicker: View {
+/// Radius-Schieberegler in 50-m-Stufen (50–500 m), analog zur Umgebungsliste.
+struct WarningRadiusSlider: View {
     @Binding var selection: WarningRadius
+    var identifier: String = "warningSession.radiusSlider"
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        Picker("Radius", selection: $selection) {
-            ForEach(WarningRadius.allCases, id: \.self) { radius in
-                Text(radius.title).tag(radius)
+        let stops = WarningRadius.allCases
+        let indexBinding = Binding<Double>(
+            get: { Double(stops.firstIndex(of: selection) ?? 0) },
+            set: { newValue in
+                let index = min(max(Int(newValue.rounded()), 0), stops.count - 1)
+                selection = stops[index]
             }
+        )
+        let headerLayout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout())
+        VStack(alignment: .leading, spacing: 6) {
+            headerLayout {
+                Text("Hinweis-Radius")
+                if !dynamicTypeSize.isAccessibilitySize { Spacer() }
+                Text(selection.title)
+                    .monospacedDigit()
+                    .foregroundStyle(LBColor.secondaryText)
+                    .accessibilityIdentifier("\(identifier).value")
+            }
+            Slider(value: indexBinding, in: 0...Double(stops.count - 1), step: 1) {
+                Text("Hinweis-Radius")
+            }
+            .accessibilityLabel(Text("Hinweis-Radius"))
+            .accessibilityValue(Text(selection.title))
+            .accessibilityIdentifier(identifier)
+            HStack {
+                Text(stops[0].title)
+                Spacer()
+                Text(stops[stops.count - 1].title)
+            }
+            .font(.caption.monospacedDigit())
+            .foregroundStyle(LBColor.secondaryText)
+            .accessibilityHidden(true)
         }
-        .adaptivePickerStyle()
+        .padding(.vertical, 2)
     }
 }
 

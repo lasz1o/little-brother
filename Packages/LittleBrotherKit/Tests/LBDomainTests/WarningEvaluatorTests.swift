@@ -350,4 +350,12 @@ struct WarningPolicyTests {
         #expect(!settings.isWarnable(Fixtures.camera(1, at: Fixtures.berlin, status: .stale)))
         #expect(settings.isWarnable(Fixtures.camera(2, at: Fixtures.berlin, status: .imported)))
     }
+
+    @Test func warningRadiusCovers50mStepsAndDecodesLegacyValues() throws {
+        #expect(WarningRadius.allCases.map(\.rawValue) == [50, 100, 150, 200, 250, 300, 350, 400, 450, 500])
+        for legacy in [50, 100, 200, 300, 500] {
+            let decoded = try JSONDecoder().decode(WarningSettings.self, from: Data(#"{"radius":\#(legacy)}"#.utf8))
+            #expect(decoded.radius.rawValue == legacy)
+        }
+    }
 }

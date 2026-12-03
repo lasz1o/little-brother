@@ -8,7 +8,6 @@ struct MapScreen: View {
     let session: AppSession
     /// Vom Nutzer geöffnetes Sheet (Suche, Filter, Quellen); Kurzinfo und Primer folgen dem Modell.
     @State private var requestedSheet: MapSheet?
-    @State private var bottomBarHeight: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.openURL) private var openURL
 
@@ -22,13 +21,12 @@ struct MapScreen: View {
             selectionID: map.selection?.id,
             showsUserLocation: session.dependencies.location.access.authorization.allowsForegroundUse,
             reduceMotion: reduceMotion,
-            bottomInset: bottomBarHeight
+            bottomInset: 0
         )
         .ignoresSafeArea()
         .overlay(alignment: .top) { topControls }
         .safeAreaInset(edge: .bottom) {
             bottomBar
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { bottomBarHeight = $0 }
         }
         .toolbar(.hidden, for: .navigationBar)
         // Ein einziges Sheet: Wechsel (z. B. Kurzinfo → Filter) ersetzt das offene, statt still zu scheitern.
@@ -49,7 +47,11 @@ struct MapScreen: View {
         } message: {
             Text("Dein Standort konnte gerade nicht bestimmt werden. Versuche es später erneut.")
         }
-        .task { await map.focusOnUserIfAuthorized() }
+        .task {
+            if !(session.app.isFixture && FixtureOptions.current.startsAtWideZoom) {
+                await map.focusOnUserIfAuthorized()
+            }
+        }
         .onChange(of: session.app.packGeneration) {
             Task { await map.packDidChange() }
         }
@@ -109,27 +111,37 @@ struct MapScreen: View {
     private var bottomBar: some View {
         VStack(alignment: .leading, spacing: 8) {
             statusBanner
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 8) {
-                    dataChip
-                    attributionButton
-                }
-                VStack(alignment: .leading, spacing: 8) {
-                    dataChip
-                    attributionButton
-                }
+            VStack(alignment: .trailing, spacing: -16) {
+                dataChip
+                    .zIndex(1)
+                attributionButton
             }
+            .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16)
-        .padding(.bottom, 8)
+        .padding(.bottom, 6)
+        .animation(reduceMotion ? nil : .snappy(duration: 0.28), value: session.app.isDataStale)
+        .animation(reduceMotion ? nil : .snappy(duration: 0.28), value: session.app.manualCheck == .checking)
     }
 
     @ViewBuilder private var dataChip: some View {
-        if let info = session.app.packInfo {
-            DataStatusChip(info: info, isStale: session.app.isDataStale) {
-                session.router.show(.dataStatus, in: .more)
+        let isUpdating = session.app.manualCheck == .checking
+        if let info = session.app.packInfo, session.app.isDataStale || isUpdating {
+            let canRefresh = session.app.updatesConfigured && !session.app.appUpdateRequired
+            DataStatusChip(
+                info: info,
+                isStale: session.app.isDataStale,
+                isUpdating: isUpdating,
+                canRefresh: canRefresh
+            ) {
+                if canRefresh {
+                    Task { await session.app.checkForUpdatesNow() }
+                } else {
+                    session.router.show(.dataStatus, in: .more)
+                }
             }
+            .transition(.opacity.combined(with: .scale(scale: 0.94, anchor: .trailing)))
         }
     }
 
@@ -137,15 +149,18 @@ struct MapScreen: View {
         Button {
             present(.attribution)
         } label: {
-            Text("Kameradaten © OpenStreetMap-Mitwirkende · ODbL")
-                .font(.caption)
-                .multilineTextAlignment(.leading)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .frame(minHeight: LBMetrics.minimumTapTarget)
+            Text("© OSM")
+                .font(.caption.weight(.medium))
+                .underline()
+                .foregroundStyle(LBColor.secondaryText)
+                .fixedSize(horizontal: true, vertical: true)
+                .frame(minWidth: LBMetrics.minimumTapTarget, minHeight: LBMetrics.minimumTapTarget, alignment: .bottomTrailing)
+                .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: LBMetrics.chipCornerRadius))
+        .frame(minWidth: LBMetrics.minimumTapTarget, minHeight: LBMetrics.minimumTapTarget, alignment: .bottomTrailing)
+        .contentShape(.rect)
+        .accessibilityLabel(Text("Kameradaten © OpenStreetMap-Mitwirkende · ODbL"))
         .accessibilityHint(Text("Zeigt Quellen und Lizenz der Kameradaten."))
         .accessibilityIdentifier("map.attribution")
     }
@@ -282,30 +297,79 @@ struct MapControlButton: View {
     }
 }
 
-/// Datenstand mit Datum; nach sieben Tagen deutlich als veraltet markiert (Text, Symbol, Farbe).
+/// Warn-Chip für veralteten Datenstand; tippt man darauf, startet die Aktualisierung direkt im Chip.
 struct DataStatusChip: View {
     let info: PackInfo
     let isStale: Bool
+    let isUpdating: Bool
+    let canRefresh: Bool
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var fullLabel: LocalizedStringKey {
+        if isUpdating {
+            "Aktualisierung läuft …"
+        } else if isStale {
+            "Daten veraltet · \(PackDateText.short(info.sourceSnapshotAt))"
+        } else {
+            "Stand \(PackDateText.short(info.sourceSnapshotAt))"
+        }
+    }
+
+    private var hintLabel: LocalizedStringKey {
+        if isUpdating {
+            "Kameradaten werden aktualisiert."
+        } else if canRefresh {
+            "Prüft auf neuere Kameradaten."
+        } else {
+            "Zeigt Datenstand und Speicher."
+        }
+    }
+
+    @ViewBuilder private var leadingGlyph: some View {
+        if isUpdating {
+            ProgressView()
+                .controlSize(.small)
+                .transition(.scale(scale: 0.7).combined(with: .opacity))
+        } else {
+            Image(systemName: isStale ? "exclamationmark.triangle.fill" : "clock")
+                .transition(.scale(scale: 0.7).combined(with: .opacity))
+        }
+    }
 
     var body: some View {
         Button(action: action) {
-            Label {
-                Text(isStale
-                    ? "Daten veraltet · \(PackDateText.short(info.sourceSnapshotAt))"
-                    : "Stand \(PackDateText.short(info.sourceSnapshotAt))")
-            } icon: {
-                Image(systemName: isStale ? "exclamationmark.triangle.fill" : "clock")
+            Group {
+                if dynamicTypeSize.isAccessibilitySize {
+                    leadingGlyph
+                        .font(.body.weight(.semibold))
+                        .frame(width: LBMetrics.minimumTapTarget, height: LBMetrics.minimumTapTarget)
+                } else {
+                    HStack(spacing: 6) {
+                        leadingGlyph
+                            .frame(width: 16, height: 16)
+                            .accessibilityHidden(true)
+                        Text(fullLabel)
+                            .contentTransition(.interpolate)
+                    }
+                    .font(.caption.weight(isStale && !isUpdating ? .semibold : .medium))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .frame(minHeight: LBMetrics.minimumTapTarget)
+                }
             }
-            .font(.caption.weight(isStale ? .semibold : .regular))
-            .foregroundStyle(isStale ? LBColor.warning : .primary)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .frame(minHeight: LBMetrics.minimumTapTarget)
+            .foregroundStyle(isStale && !isUpdating ? LBColor.warning : .primary)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .disabled(isUpdating)
+        .frame(minHeight: LBMetrics.minimumTapTarget)
+        .contentShape(.rect)
         .glassEffect(.regular.interactive(), in: .rect(cornerRadius: LBMetrics.chipCornerRadius))
-        .accessibilityHint(Text("Zeigt Datenstand und Speicher."))
+        .animation(reduceMotion ? nil : .snappy(duration: 0.28), value: isUpdating)
+        .accessibilityLabel(Text(fullLabel))
+        .accessibilityHint(Text(hintLabel))
         .accessibilityIdentifier("map.dataStatus")
     }
 }

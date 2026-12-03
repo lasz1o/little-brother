@@ -10,6 +10,8 @@ import LBData
 struct FixtureOptions {
     /// Dichter Beispielbestand: Die Karte aggregiert bei weitem Zoom.
     var isDense = false
+    /// Startet ohne automatischen Standort-Zoom auf dem weiten Startausschnitt (für Aggregat-UI-Tests).
+    var startsAtWideZoom = false
     /// 61 Tage alter Datenstand („Daten veraltet“; ohne Netz-Updates gilt die 60-Tage-Grenze).
     var isStale = false
     /// Einstellungen bleiben über Neustarts erhalten (sonst bei jedem Start gelöscht).
@@ -46,6 +48,7 @@ struct FixtureOptions {
             return arguments[index + 1]
         }
         isDense = arguments.contains("-LBFixtureDense")
+        startsAtWideZoom = arguments.contains("-LBFixtureWideZoom")
         isStale = arguments.contains("-LBFixtureStale")
         keepsState = arguments.contains("-LBFixtureKeepState")
         skipsOnboarding = arguments.contains("-LBFixtureSkipOnboarding")

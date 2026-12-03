@@ -178,6 +178,36 @@ struct WarningEngineTests {
         #expect(await notifier.alerts.count == 2)
     }
 
+    @Test func cancelledSessionJobDeliversNoLateHintDuringQuery() async {
+        let camera = WarningFixtures.camera(1, at: origin)
+        let store = HoldingCameraStore(cameras: [camera])
+        let engine = engine(store: store)
+
+        await engine.submit(fix(origin), settings: .default, trigger: .session)
+        #expect(await eventually { await store.isHolding })
+        await engine.cancelSessionJobs()
+        await store.release()
+        await engine.waitUntilIdle()
+
+        #expect(await notifier.attempts == 0)
+        #expect(await notifier.alerts.isEmpty)
+        #expect(cooldowns.load(now: clock.now).isEmpty)
+    }
+
+    @Test func cancelSessionJobsKeepsPassiveWorkAlive() async {
+        let camera = WarningFixtures.camera(1, at: origin)
+        let store = HoldingCameraStore(cameras: [camera])
+        let engine = engine(store: store)
+
+        await engine.submit(fix(origin), settings: passiveSettings, trigger: .passive)
+        #expect(await eventually { await store.isHolding })
+        await engine.cancelSessionJobs()
+        await store.release()
+        await engine.waitUntilIdle()
+
+        #expect(await notifier.alerts.count == 1)
+    }
+
     // MARK: Ruhezeiten
 
     @Test func quietHoursOnlyAffectPassiveTrigger() async {
@@ -436,5 +466,51 @@ struct WarningSessionStoreTests {
         #expect(store.record == record)
         store.record = nil
         #expect(store.record == nil)
+    }
+}
+
+private actor HoldingCameraStore: CameraQuerying {
+    private let backing: InMemoryCameraStore
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+    private var released = false
+
+    init(cameras: [Camera]) {
+        self.backing = InMemoryCameraStore(cameras: cameras)
+    }
+
+    var isHolding: Bool { !waiters.isEmpty }
+
+    func release() {
+        released = true
+        let pending = waiters
+        waiters.removeAll()
+        for waiter in pending { waiter.resume() }
+    }
+
+    func cameras(in rect: GeoRect, filter: CameraFilter, limit: Int) async throws -> [Camera] {
+        try await backing.cameras(in: rect, filter: filter, limit: limit)
+    }
+
+    func count(in rect: GeoRect, filter: CameraFilter) async throws -> Int {
+        try await backing.count(in: rect, filter: filter)
+    }
+
+    func aggregates(in rect: GeoRect, cellSizeDegrees: Double, filter: CameraFilter) async throws -> [CameraAggregate] {
+        try await backing.aggregates(in: rect, cellSizeDegrees: cellSizeDegrees, filter: filter)
+    }
+
+    func cameras(near center: Coordinate, radiusMeters: Double, filter: CameraFilter, limit: Int) async throws
+        -> [CameraDistance]
+    {
+        if !released {
+            await withCheckedContinuation { continuation in
+                waiters.append(continuation)
+            }
+        }
+        return try await backing.cameras(near: center, radiusMeters: radiusMeters, filter: filter, limit: limit)
+    }
+
+    func camera(id: CameraID) async throws -> Camera? {
+        try await backing.camera(id: id)
     }
 }

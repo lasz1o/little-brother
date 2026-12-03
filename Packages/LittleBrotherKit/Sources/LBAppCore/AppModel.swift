@@ -44,6 +44,8 @@ public final class AppModel {
     /// Mindestabstand automatischer Prüfungen innerhalb eines Prozesses; der PackManager
     /// erzwingt denselben Abstand zusätzlich über Neustarts hinweg.
     public static let automaticCheckInterval: TimeInterval = 24 * 60 * 60
+    /// Kürzeres Rückfallintervall nach einem fehlgeschlagenen automatischen Abruf.
+    public static let failedCheckRetryInterval: TimeInterval = 15 * 60
 
     public private(set) var phase: Phase = .launching {
         didSet {
@@ -69,6 +71,7 @@ public final class AppModel {
     @ObservationIgnored private let clock: any WallClock
     @ObservationIgnored private var didStart = false
     @ObservationIgnored private var lastAutomaticCheck: Date?
+    @ObservationIgnored private var lastAutomaticCheckSucceeded = false
     @ObservationIgnored private let logger = Logger(subsystem: "app.littlebrother", category: "app")
 
     public init(source: PackSource, preferences: PreferencesStore, clock: any WallClock = SystemWallClock()) {
@@ -162,17 +165,21 @@ public final class AppModel {
 
     // MARK: Updates
 
-    /// Automatische Prüfung nach Anzeige der Oberfläche; höchstens einmal pro Tag und still bei Fehlern.
+    /// Automatische Prüfung nach Anzeige der Oberfläche; höchstens einmal pro Tag (bei Fehler
+    /// erneuter Versuch nach `failedCheckRetryInterval`) und still bei Fehlern.
     public func automaticUpdateCheckIfDue() async {
         guard case .live(let pack) = source, packInfo != nil else { return }
         let now = clock.now
-        if let last = lastAutomaticCheck, now.timeIntervalSince(last) < Self.automaticCheckInterval { return }
+        let interval = lastAutomaticCheckSucceeded ? Self.automaticCheckInterval : Self.failedCheckRetryInterval
+        if let last = lastAutomaticCheck, now.timeIntervalSince(last) < interval { return }
         lastAutomaticCheck = now
         do {
             apply(try await pack.checkForUpdate(force: false))
+            lastAutomaticCheckSucceeded = true
         } catch is CancellationError {
             lastAutomaticCheck = nil
         } catch {
+            lastAutomaticCheckSucceeded = false
             let code = (error as? PackError)?.diagnosticCode ?? "unknown"
             logger.notice("Automatische Packprüfung fehlgeschlagen: \(code, privacy: .public)")
         }

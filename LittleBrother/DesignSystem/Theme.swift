@@ -23,7 +23,7 @@ enum LBColor {
     static let alpr = Color(uiColor: alprMarker)
     /// Nebentext statt `.secondary`: Apples systemGray für erhöhten Kontrast, bei aktivem
     /// „Kontrast erhöhen“ noch eine Stufe kräftiger.
-    static let secondaryText = dynamic(light: 0x6C6C70, dark: 0xAEAEB2, lightHigh: 0x545458, darkHigh: 0xC7C7CC)
+    static let secondaryText = dynamic(light: 0x59595E, dark: 0xAEAEB2, lightHigh: 0x48484C, darkHigh: 0xC7C7CC)
     static let warning = dynamic(light: 0xC93400, dark: 0xFFB340, lightHigh: 0xA92C00, darkHigh: 0xFFC266)
     static let failure = dynamic(light: 0xD70015, dark: 0xFF6961, lightHigh: 0xB50012, darkHigh: 0xFF8A84)
     /// Schrift auf gefüllten Akzentknöpfen: weiß, im Dunkelmodus dunkles Violett. Weiß auf dem hellen

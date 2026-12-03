@@ -251,4 +251,48 @@ struct PackManagerBootstrapTests {
         let manager = harness.makeManager(trustStore: Contracts.testKeys.trustStore(revoking: [TestKeys.trustedKeyID]))
         await #expect(throws: PackError.untrustedKey(TestKeys.trustedKeyID)) { try await manager.bootstrap() }
     }
+
+    @Test("Widerruf des aktiven Schlüssels verankert den Downgrade-Schutz auf den Seed zurück")
+    func revokedActiveKeyResetsDowngradeFloorForBackupUpdates() async throws {
+        let keys = Contracts.testKeys
+        let backupKeyID = TestKeys.unknownKeyID
+        let backupPublicKey = Data(base64Encoded: try #require(keys.untrusted[backupKeyID]))!
+        var bothKeys = keys.trustStore().trustedKeys
+        bothKeys[backupKeyID] = backupPublicKey
+        let initialStore = TrustStore(trustedKeys: bothKeys)
+
+        // Seed ist mit dem Ersatzschlüssel signiert (Generation 1500), aktives Update zuvor
+        // mit dem später kompromittierten Schlüssel in extrem hoher Generation (9_000_000).
+        try harness.installSeed(try TestPackBuilder.build(PackSpec(generation: 1500, keyID: backupKeyID)))
+        let initialManager = harness.makeManager(trustStore: initialStore)
+        _ = try await initialManager.bootstrap()
+        harness.downloader.publish(
+            try TestPackBuilder.build(PackSpec(generation: 9_000_000, keyID: TestKeys.trustedKeyID)),
+            etag: "\"evil\""
+        )
+        _ = try await initialManager.checkForUpdate(force: true)
+        #expect(try harness.state().highestAcceptedGeneration == 9_000_000)
+
+        // Nach dem App-Update wird der kompromittierte Schlüssel widerrufen.
+        let revokedStore = TrustStore(trustedKeys: bothKeys, revokedKeyIDs: [TestKeys.trustedKeyID])
+        let updatedManager = harness.makeManager(trustStore: revokedStore)
+        let booted = try await updatedManager.bootstrap()
+        #expect(booted.generation == 1500)
+        #expect(booted.origin == .bundled)
+        #expect(try harness.state().highestAcceptedGeneration == 1500)
+        #expect(try harness.state().etag == nil)
+
+        // Legitime Updates mit dem Ersatzschlüssel (2000 < 9_000_000) müssen wieder greifen.
+        harness.downloader.publish(
+            try TestPackBuilder.build(PackSpec(generation: 2000, keyID: backupKeyID)),
+            etag: "\"backup2000\""
+        )
+        let result = try await updatedManager.checkForUpdate(force: true)
+        guard case .updated(let info) = result else {
+            Issue.record("Erwartet .updated, erhalten \(result)")
+            return
+        }
+        #expect(info.generation == 2000)
+        #expect(try harness.state().highestAcceptedGeneration == 2000)
+    }
 }

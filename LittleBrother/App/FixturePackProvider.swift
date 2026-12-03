@@ -28,7 +28,8 @@ actor FixturePackProvider: PackProviding {
     }
 
     func checkForUpdate(force: Bool) async throws -> PackUpdateResult {
-        try? await Task.sleep(for: .milliseconds(300))
+        guard force else { return .skipped }
+        try? await Task.sleep(for: .milliseconds(800))
         switch updateOutcome {
         case .updated:
             info = .fixture(recordCount: info.recordCount + 1)

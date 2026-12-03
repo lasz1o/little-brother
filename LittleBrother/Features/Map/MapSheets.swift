@@ -50,10 +50,12 @@ private struct QuickInfoContent: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(CameraPresentation.title(for: camera))
                                 .font(.title3.bold())
+                                .fixedSize(horizontal: false, vertical: true)
                             if let distance = model.distanceMeters {
                                 Text("\(DistanceText.short(distance)) entfernt")
                                     .font(.subheadline)
                                     .foregroundStyle(LBColor.secondaryText)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
                         }
                     }
@@ -117,9 +119,7 @@ private struct LegendRow: View {
     let title: LocalizedStringKey
 
     var body: some View {
-        Label {
-            Text(title)
-        } icon: {
+        HStack(alignment: .center, spacing: 12) {
             ZStack {
                 Circle().fill(Color(uiColor: fill))
                 if let symbol {
@@ -132,6 +132,10 @@ private struct LegendRow: View {
             .frame(width: 26, height: 26)
             .overlay(Circle().stroke(.white, lineWidth: 1.5))
             .shadow(color: .black.opacity(0.2), radius: 1, y: 1)
+            .accessibilityHidden(true)
+
+            Text(title)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
     }

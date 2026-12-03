@@ -30,37 +30,51 @@ struct OnboardingView: View {
     ]
 
     var body: some View {
-        VStack(spacing: 0) {
-            TabView(selection: $page) {
-                ForEach(pages.indices, id: \.self) { index in
-                    OnboardingPageView(page: pages[index])
-                        .tag(index)
-                }
+        TabView(selection: $page) {
+            ForEach(pages.indices, id: \.self) { index in
+                OnboardingPageView(page: pages[index])
+                    .tag(index)
             }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-            .indexViewStyle(.page(backgroundDisplayMode: .always))
+        }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) {
+                Divider()
+                HStack(spacing: 8) {
+                    ForEach(pages.indices, id: \.self) { index in
+                        Circle()
+                            .fill(index == page ? Color.accentColor : LBColor.secondaryText.opacity(0.35))
+                            .frame(width: 8, height: 8)
+                    }
+                }
+                .padding(.vertical, 12)
+                .accessibilityHidden(true)
 
-            Group {
-                if page < pages.count - 1 {
-                    Button {
-                        withAnimation(reduceMotion ? nil : .default) { page += 1 }
-                    } label: {
-                        Text("Weiter").foregroundStyle(LBColor.onAccent).frame(maxWidth: .infinity)
+                Group {
+                    if page < pages.count - 1 {
+                        Button {
+                            withAnimation(reduceMotion ? nil : .default) { page += 1 }
+                        } label: {
+                            Text("Weiter").foregroundStyle(LBColor.onAccent).frame(maxWidth: .infinity)
+                        }
+                        .accessibilityIdentifier("onboarding.next")
+                    } else {
+                        Button {
+                            onFinish()
+                        } label: {
+                            Text("Los geht’s").foregroundStyle(LBColor.onAccent).frame(maxWidth: .infinity)
+                        }
+                        .accessibilityIdentifier("onboarding.finish")
                     }
-                    .accessibilityIdentifier("onboarding.next")
-                } else {
-                    Button {
-                        onFinish()
-                    } label: {
-                        Text("Los geht’s").foregroundStyle(LBColor.onAccent).frame(maxWidth: .infinity)
-                    }
-                    .accessibilityIdentifier("onboarding.finish")
                 }
+                .buttonStyle(.glassProminent)
+                .controlSize(.large)
+                .padding(.horizontal, 24)
+                .padding(.bottom, 24)
             }
-            .buttonStyle(.glassProminent)
-            .controlSize(.large)
-            .padding(.horizontal, 24)
-            .padding(.bottom, 24)
+            .background(.bar)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("onboarding.bottomBar")
         }
     }
 }
@@ -76,38 +90,44 @@ private struct OnboardingPage {
 
 private struct OnboardingPageView: View {
     let page: OnboardingPage
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
+        let compact = dynamicTypeSize.isAccessibilitySize
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: compact ? 12 : 20) {
                 Group {
                     if page.showsLogo {
                         BrandLogo(color: .accentColor)
-                            .frame(width: 84, height: 84)
+                            .frame(width: compact ? 48 : 84, height: compact ? 48 : 84)
                     } else {
                         Image(systemName: page.symbol)
-                            .font(.system(size: 56, weight: .semibold))
+                            .font(.system(size: compact ? 36 : 56, weight: .semibold))
                             .foregroundStyle(.tint)
                     }
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.top, 48)
+                .padding(.top, compact ? 16 : 48)
                 .accessibilityHidden(true)
                 Text(page.title)
                     .font(.largeTitle.bold())
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Text(page.text)
                     .font(.body)
+                    .fixedSize(horizontal: false, vertical: true)
                 Label {
                     Text(page.limits)
+                        .fixedSize(horizontal: false, vertical: true)
                 } icon: {
                     Image(systemName: "info.circle")
+                        .accessibilityHidden(true)
                 }
                 .font(.callout)
                 .foregroundStyle(LBColor.secondaryText)
             }
             .padding(.horizontal, 24)
-            .padding(.bottom, 48)
+            .padding(.bottom, 24)
         }
     }
 }

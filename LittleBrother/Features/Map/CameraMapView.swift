@@ -43,9 +43,7 @@ struct CameraMapView: UIViewRepresentable {
         if mapView.showsUserLocation != showsUserLocation {
             mapView.showsUserLocation = showsUserLocation
         }
-        if mapView.layoutMargins.bottom != bottomInset {
-            mapView.layoutMargins.bottom = bottomInset
-        }
+        coordinator.applyBottomInset(bottomInset, to: mapView)
         coordinator.apply(content)
         coordinator.apply(focus)
         coordinator.sync(selectionID: selectionID)
@@ -66,6 +64,7 @@ final class CameraMapCoordinator: NSObject, MKMapViewDelegate {
     private var aggregateAnnotations: [String: AggregateAnnotation] = [:]
     private var appliedContent: MapModel.Content?
     private var appliedFocusID: Int?
+    private var appliedBottomInset: CGFloat?
 
     init(model: MapModel) {
         self.model = model
@@ -76,12 +75,24 @@ final class CameraMapCoordinator: NSObject, MKMapViewDelegate {
         self.appliedFocusID = appliedFocusID
     }
 
+    /// Unterer Rand für Apples Kartenhinweise. Nur bei Änderung und immer als vollständiger Wert
+    /// setzen: Der Getter von `layoutMargins` enthält den sicheren Bereich. Ein Lesen-Ändern-Schreiben
+    /// (`layoutMargins.bottom = …`) schreibt ihn als festen Rand zurück, sodass er sich bei jedem
+    /// Update aufaddiert (iPhone Duo mit seitlicher Tab-Leiste, Querformat). Wird der Rand breiter als
+    /// die Karte, rechnet MapKit Regionen ohne Breite und springt in den Nordpazifik.
+    func applyBottomInset(_ inset: CGFloat, to mapView: MKMapView) {
+        guard inset != appliedBottomInset else { return }
+        appliedBottomInset = inset
+        mapView.layoutMargins = UIEdgeInsets(top: 0, left: 0, bottom: inset, right: 0)
+    }
+
     // MARK: Inhalt
 
     func apply(_ content: MapModel.Content?) {
-        guard let mapView, content != appliedContent else { return }
-        appliedContent = content
+        guard let mapView else { return }
         mapView.accessibilityValue = Self.summary(of: content)
+        guard content != appliedContent else { return }
+        appliedContent = content
         switch content {
         case .cameras(let cameras):
             removeAggregates(from: mapView)
@@ -178,9 +189,18 @@ final class CameraMapCoordinator: NSObject, MKMapViewDelegate {
     }
 
     private func zoom(to rect: MKMapRect, in mapView: MKMapView) {
+        // Ungültige oder leere Rechtecke (z. B. Cluster ohne Mitglieder während eines Diffs)
+        // würden sonst NaN erzeugen und MapKit in den Nordpazifik verschieben.
+        guard !rect.isNull,
+              rect.origin.x.isFinite, rect.origin.y.isFinite,
+              rect.size.width.isFinite, rect.size.height.isFinite
+        else { return }
+        let centerCoordinate = MKMapPoint(x: rect.midX, y: rect.midY).coordinate
+        guard CLLocationCoordinate2DIsValid(centerCoordinate), abs(centerCoordinate.latitude) < 85 else { return }
         // Mindestens ca. 200 m, damit Punkte am selben Ort nicht unendlich vergrößert werden.
-        let minimum = MKMapPointsPerMeterAtLatitude(MKMapPoint(x: rect.midX, y: rect.midY).coordinate.latitude) * 200
+        let minimum = MKMapPointsPerMeterAtLatitude(centerCoordinate.latitude) * 200
         let size = max(minimum, max(rect.width, rect.height))
+        guard size.isFinite, size > 0 else { return }
         let padded = MKMapRect(x: rect.midX - size / 2, y: rect.midY - size / 2, width: size, height: size)
         mapView.setVisibleMapRect(
             padded,
@@ -225,7 +245,9 @@ final class CameraMapCoordinator: NSObject, MKMapViewDelegate {
             model.select(camera.camera)
         case let cluster as MKClusterAnnotation:
             mapView.deselectAnnotation(cluster, animated: false)
-            let rect = cluster.memberAnnotations.reduce(MKMapRect.null) { partial, member in
+            let members = cluster.memberAnnotations.filter { CLLocationCoordinate2DIsValid($0.coordinate) }
+            guard !members.isEmpty else { return }
+            let rect = members.reduce(MKMapRect.null) { partial, member in
                 partial.union(MKMapRect(origin: MKMapPoint(member.coordinate), size: MKMapSize(width: 0, height: 0)))
             }
             zoom(to: rect, in: mapView)

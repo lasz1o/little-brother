@@ -198,23 +198,25 @@ final class RegressionFlowsUITests: XCTestCase {
 
     // MARK: Hinweise (F-31, F-33, F-38, F-39)
 
-    /// Sitzung mit Fahrrad und 200 m: Status, Radius und Hinweiszahl stimmen; Beenden stellt „aus“ her.
+    /// Sitzung mit Fahrrad und 500 m (über Slider): Status, Radius und Hinweiszahl stimmen; Beenden stellt „aus“ her.
     @MainActor
     func testSessionStartWithChosenModeAndRadiusThenStop() {
         let app = launchFixtureApp([])
         let status = app.buttons["warningStatusButton"]
         status.tap()
         app.buttons["Fahrrad"].tap()
-        app.buttons["200 m"].tap()
+        let slider = app.sliders["warningSession.radiusSlider"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 5), "Radius-Slider fehlt")
+        slider.adjust(toNormalizedSliderPosition: 1.0)
         let start = app.buttons["warningSession.start"]
-        scrollTo(start, in: app)
+        XCTAssertTrue(start.waitForExistence(timeout: 5), "Start-Knopf fehlt")
         start.tap()
         XCTAssertTrue(waitForValue(status, containing: "Hinweise an"), "Sitzung startet nicht: \(String(describing: status.value))")
 
         status.tap()
         XCTAssertTrue(app.navigationBars["Unterwegs-Hinweise"].waitForExistence(timeout: 5))
         XCTAssertTrue(element(containing: "Fahrrad", in: app).exists, "Fortbewegung nicht übernommen")
-        XCTAssertTrue(app.descendants(matching: .any)["warningSession.radius"].label.contains("200 m"), "Radius nicht übernommen")
+        XCTAssertTrue(app.descendants(matching: .any)["warningSession.radius"].label.contains("500 m"), "Radius nicht übernommen")
         // Am festen Fixture-Standort liegt eine Kamera: Es kommt mindestens ein Hinweis.
         let hintCount = app.descendants(matching: .any)["warningSession.hintCount"]
         let atLeastOne = NSPredicate(format: "NOT (label ENDSWITH ', 0') AND NOT (value == '0')")

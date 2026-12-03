@@ -209,29 +209,47 @@ private struct ReportDuplicateView: View {
             }
         }
         // Die Entscheidung bleibt sichtbar, auch wenn die Liste länger ist als der Bildschirm.
-        .safeAreaInset(edge: .bottom) {
-            VStack(spacing: 10) {
-                Button {
-                    model.confirmDuplicate()
-                } label: {
-                    Label(isSingle ? "Ja, diese Kamera ist es" : "Ja, eine dieser Kameras ist es", systemImage: "checkmark.circle")
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) {
+                Divider()
+                VStack(spacing: 10) {
+                    Button {
+                        model.confirmDuplicate()
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "checkmark.circle")
+                                .accessibilityHidden(true)
+                            Text(isSingle ? "Ja, diese Kamera ist es" : "Ja, eine dieser Kameras ist es")
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                         .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.glass)
-                .accessibilityIdentifier("report.duplicate.yes")
-                Button {
-                    model.rejectDuplicate()
-                } label: {
-                    Label("Nein, es ist eine andere Kamera", systemImage: "plus.circle")
+                    }
+                    .buttonStyle(.glass)
+                    .adaptiveButtonBorderShape()
+                    .accessibilityIdentifier("report.duplicate.yes")
+                    Button {
+                        model.rejectDuplicate()
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "plus.circle")
+                                .accessibilityHidden(true)
+                            Text("Nein, es ist eine andere Kamera")
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                         .foregroundStyle(LBColor.onAccent)
                         .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.glassProminent)
+                    .adaptiveButtonBorderShape()
+                    .accessibilityIdentifier("report.duplicate.no")
                 }
-                .buttonStyle(.glassProminent)
-                .accessibilityIdentifier("report.duplicate.no")
+                .controlSize(.large)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
             }
-            .controlSize(.large)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
+            .background(.bar)
         }
     }
 }
@@ -249,11 +267,12 @@ private struct MissingCameraForm: View {
                     ReportPositionMap(coordinate: fix.coordinate, accuracyMeters: fix.horizontalAccuracy)
                         .frame(height: 160)
                         .listRowInsets(EdgeInsets())
-                    Label {
-                        Text("Per GPS, Genauigkeit ca. \(ReportText.meters(fix.horizontalAccuracy))")
-                    } icon: {
+                    HStack(alignment: .top, spacing: 8) {
                         AttributeIcon(systemName: "location.fill")
+                        Text("Per GPS, Genauigkeit ca. \(ReportText.meters(fix.horizontalAccuracy))")
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                    .accessibilityElement(children: .combine)
                     Button("Position neu bestimmen") { model.relocate() }
                 } header: {
                     Text("Position")

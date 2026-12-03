@@ -445,7 +445,10 @@ public final class WarningController {
         isStationary = false
         sessionState = .inactive
         lastSessionEnd = reason
-        Task { await engine.purgeExpiredCooldowns() }
+        Task {
+            await engine.cancelSessionJobs()
+            await engine.purgeExpiredCooldowns()
+        }
     }
 
     private func updateSessionState() {

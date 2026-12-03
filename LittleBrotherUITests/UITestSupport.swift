@@ -237,6 +237,7 @@ extension XCTestCase {
     /// folgte die App der Simulatorsprache und zeigte englische Texte.
     @MainActor
     func makeApp(_ arguments: [String] = [], language: String = "de") -> XCUIApplication {
+        UITestWarmUp.ensure()
         let app = XCUIApplication()
         let locale = language == "de" ? "de_DE" : "en_US"
         // Ohne Startanimation: Sie läge sonst bei jedem Start gut zwei Sekunden über der Oberfläche.
@@ -359,5 +360,26 @@ extension XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+    }
+}
+
+/// Einmaliger Aufwärmstart je Testprozess. Direkt nach der Installation startete der erste Test die
+/// App, während iOS sie noch einrichtete; sie lief dann ohne Startargumente (Englisch, echte Daten)
+/// und der Test schlug mit „Tabs erscheinen nicht“ fehl (Gesamttest 6.11.2026; gezielte Läufe mit
+/// `-only-testing` am 30.11. und 03.12.2026, die `A0WarmUpUITests` nicht mitlaufen lassen).
+/// Deshalb wartet `makeApp` vor dem ersten Start eines Prozesses die Installation einmal ab.
+@MainActor
+enum UITestWarmUp {
+    private static var done = false
+
+    static func ensure() {
+        guard !done else { return }
+        done = true
+        let app = XCUIApplication()
+        app.launchArguments = ["-LBFixtureMode", "-LBSkipSplash", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launch()
+        _ = app.wait(for: .runningForeground, timeout: 60)
+        app.terminate()
+        _ = app.wait(for: .notRunning, timeout: 10)
     }
 }

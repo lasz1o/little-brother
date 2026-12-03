@@ -114,13 +114,25 @@ struct NearbyList: View {
     @ViewBuilder private var referenceDescription: some View {
         switch model.referenceKind {
         case .currentLocation:
-            Label("Aktueller Standort (wird nicht gespeichert)", systemImage: "location")
-                .font(.subheadline)
-                .foregroundStyle(LBColor.secondaryText)
+            HStack(alignment: .top, spacing: 8) {
+                Image(systemName: "location")
+                    .accessibilityHidden(true)
+                Text("Aktueller Standort (wird nicht gespeichert)")
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .font(.subheadline)
+            .foregroundStyle(LBColor.secondaryText)
+            .accessibilityElement(children: .combine)
         case .mapCenter:
-            Label("Mitte des Kartenausschnitts", systemImage: "map")
-                .font(.subheadline)
-                .foregroundStyle(LBColor.secondaryText)
+            HStack(alignment: .top, spacing: 8) {
+                Image(systemName: "map")
+                    .accessibilityHidden(true)
+                Text("Mitte des Kartenausschnitts")
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .font(.subheadline)
+            .foregroundStyle(LBColor.secondaryText)
+            .accessibilityElement(children: .combine)
         case .manualPlace:
             // Bei großer Schrift untereinander, damit der Ortsname nicht mitten im Wort umbricht.
             let layout = dynamicTypeSize.isAccessibilitySize
@@ -191,13 +203,15 @@ struct NearbyList: View {
     private func results(_ result: NearbyModel.Result) -> some View {
         Section {
             if let accuracy = result.approximateAccuracyMeters {
-                Label {
-                    Text("Standort ungenau (± \(DistanceText.rounded(accuracy))): Entfernungen und Reihenfolge können abweichen.")
-                } icon: {
+                HStack(alignment: .top, spacing: 8) {
                     Image(systemName: "location.slash")
                         .foregroundStyle(LBColor.warning)
+                        .accessibilityHidden(true)
+                    Text("Standort ungenau (± \(DistanceText.rounded(accuracy))): Entfernungen und Reihenfolge können abweichen.")
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .font(.subheadline)
+                .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("nearby.approximate")
             }
             ForEach(result.items) { item in

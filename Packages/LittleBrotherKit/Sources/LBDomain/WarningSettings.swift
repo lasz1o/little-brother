@@ -3,8 +3,13 @@ import Foundation
 public enum WarningRadius: Int, CaseIterable, Hashable, Sendable, Codable {
     case m50 = 50
     case m100 = 100
+    case m150 = 150
     case m200 = 200
+    case m250 = 250
     case m300 = 300
+    case m350 = 350
+    case m400 = 400
+    case m450 = 450
     case m500 = 500
 
     public static let `default` = WarningRadius.m100

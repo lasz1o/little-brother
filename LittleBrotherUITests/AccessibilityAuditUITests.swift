@@ -65,13 +65,17 @@ final class AccessibilityAuditUITests: XCTestCase {
     private func auditAllScreens(_ app: XCUIApplication) {
         let next = app.buttons["onboarding.next"]
         guard require(next, "Einführung erscheint nicht", timeout: 20) else { return }
+        // Jede Seite auch gescrollt: Bei großer Schrift läuft der Text hinter die untere Leiste.
         audit(app, screen: "Einführung 1")
+        auditScrolled(app, screen: "Einführung 1", swipes: 1)
         next.tap()
         audit(app, screen: "Einführung 2")
+        auditScrolled(app, screen: "Einführung 2", swipes: 1)
         next.tap()
         let finish = app.buttons["onboarding.finish"]
         if require(finish, "Letzte Einführungsseite fehlt") {
             audit(app, screen: "Einführung 3")
+            auditScrolled(app, screen: "Einführung 3", swipes: 1)
             finish.tap()
         }
         guard require(tab("Karte", in: app), "Tabs erscheinen nicht", timeout: 10) else { return }
@@ -87,25 +91,12 @@ final class AccessibilityAuditUITests: XCTestCase {
     /// Unterwegs-Hinweise-Start, Kamera melden.
     @MainActor
     private func auditMapFlow(_ app: XCUIApplication) {
-        let isLargestText = !screenPrefix.isEmpty
-        let isShortScreen = app.frame.height <= 700
-        let isCompactScreen = app.frame.width <= 390 || isShortScreen
         let marker = singleCameraMarker(in: app)
-        if require(
-            marker,
-            "Kein Einzelmarker sichtbar",
-            timeout: 15,
-            knownIssue: isLargestText && isShortScreen ? "OFFEN-01: Karten-Chips verdecken bei XXXL die Karte" : nil
-        ) {
+        if require(marker, "Kein Einzelmarker sichtbar", timeout: 15) {
             audit(app, screen: "Karte")
 
-            marker.tap()
             let details = app.buttons["quickInfo.details"]
-            if require(
-                details,
-                "Kurzinfo erscheint nicht",
-                knownIssue: isLargestText && isCompactScreen ? "OFFEN-01: Karten-Chips verdecken bei XXXL Marker und Karte" : nil
-            ) {
+            if openVisibleCameraQuickInfo(in: app) && require(details, "Kurzinfo erscheint nicht") {
                 audit(app, screen: "Kurzinfo")
                 details.tap()
                 if require(app.descendants(matching: .any)["detail.content"], "Kameradetails öffnen nicht") {
@@ -128,11 +119,7 @@ final class AccessibilityAuditUITests: XCTestCase {
 
         // Filter-Sheet.
         app.buttons["map.filter"].tap()
-        if require(
-            app.navigationBars["Filter"],
-            "Filter öffnet nicht",
-            knownIssue: isLargestText && isShortScreen ? "OFFEN-01: Karten-Chips überdecken bei XXXL Karten-Bedienelemente" : nil
-        ) {
+        if require(app.navigationBars["Filter"], "Filter öffnet nicht") {
             audit(app, screen: "Filter")
             auditScrolled(app, screen: "Filter", swipes: 2)
         }
@@ -173,9 +160,14 @@ final class AccessibilityAuditUITests: XCTestCase {
             if require(app.navigationBars["Unterwegs-Hinweise"], "Start-Sheet öffnet nicht") {
                 audit(app, screen: "Unterwegs-Hinweise starten")
                 let car = app.buttons["Auto"].firstMatch
-                if car.waitForExistence(timeout: 3) { car.tap() } else { app.staticTexts["Auto"].firstMatch.tap() }
-                audit(app, screen: "Unterwegs-Hinweise starten (Auto)")
-                auditScrolled(app, screen: "Unterwegs-Hinweise starten (Auto)", swipes: 2)
+                if car.waitForExistence(timeout: 2) {
+                    car.tap()
+                    audit(app, screen: "Unterwegs-Hinweise starten (Auto)")
+                    auditScrolled(app, screen: "Unterwegs-Hinweise starten (Auto)", swipes: 2)
+                } else {
+                    // Bei größter Schrift ist die Fortbewegung ein Menü (adaptivePickerStyle).
+                    auditScrolled(app, screen: "Unterwegs-Hinweise starten", swipes: 2)
+                }
             }
             dismissSheet(app)
         }
@@ -195,14 +187,7 @@ final class AccessibilityAuditUITests: XCTestCase {
             report.tap()
             if no.waitForExistence(timeout: 10) { break }
         }
-        let isLargestText = !screenPrefix.isEmpty
-        let chipsCoverReport = isLargestText && (app.frame.width <= 390 || app.frame.height <= 700 || isIOS26)
-        guard require(
-            no,
-            "Duplikatfrage erscheint nicht",
-            timeout: 1,
-            knownIssue: chipsCoverReport ? "OFFEN-01: Karten-Chips verdecken bei XXXL den Melde-Knopf" : nil
-        ) else { return }
+        guard require(no, "Duplikatfrage erscheint nicht", timeout: 1) else { return }
         audit(app, screen: "Kamera melden: Duplikatfrage")
         tapCenter(of: no)
 
@@ -403,7 +388,7 @@ final class AccessibilityAuditUITests: XCTestCase {
                 }
                 return
             } catch where (error as NSError).code == -56 {
-                Thread.sleep(forTimeInterval: 2)
+                Thread.sleep(forTimeInterval: 5)
                 if attempt == 2 {
                     auditIndividually(app, screen: screen)
                     return
@@ -415,11 +400,19 @@ final class AccessibilityAuditUITests: XCTestCase {
         }
     }
 
+    /// Wartezeiten vor den Wiederholungen eines einzelnen Audit-Typs nach Timeout (-56).
+    /// Ansteigend, weil der Timeout unter Last auftritt (Matrix mit parallelen Läufen, großes Display
+    /// des iPhone Duo): Am 03.12.2026 scheiterte `contrast` auf „Datenschutz (gescrollt)“ dreimal mit
+    /// je 3 s Pause, einzeln wiederholt lief derselbe Audit grün. Ein Timeout bleibt nach allen
+    /// Versuchen ein `auditError`; er wird nie still übergangen.
+    private static let individualRetryDelays: [TimeInterval] = [3, 8, 15, 25]
+
     @MainActor
     private func auditIndividually(_ app: XCUIApplication, screen: String) {
         for single in Self.individualAuditTypes where auditTypes.contains(single) {
             var completed = false
-            for attempt in 1...2 {
+            let attempts = Self.individualRetryDelays.count + 1
+            for attempt in 1...attempts {
                 do {
                     try app.performAccessibilityAudit(for: single) { issue in
                         guard !self.isKnownFalsePositive(issue, in: app) else { return true }
@@ -428,8 +421,8 @@ final class AccessibilityAuditUITests: XCTestCase {
                     }
                     completed = true
                     break
-                } catch where attempt == 1 && (error as NSError).code == -56 {
-                    Thread.sleep(forTimeInterval: 2)
+                } catch where attempt < attempts && (error as NSError).code == -56 {
+                    Thread.sleep(forTimeInterval: Self.individualRetryDelays[attempt - 1])
                 } catch {
                     add(screen: screen, type: "auditError", element: Self.name(of: single), detail: String(describing: error), longDetail: String(describing: error))
                     completed = true
@@ -504,13 +497,27 @@ final class AccessibilityAuditUITests: XCTestCase {
     }
 
     /// Leisten samt Randbereich des Scroll-Edge-Effekts. Die schwebende Tab-Leiste von iOS 26 ist nicht
-    /// immer als `tabBars` erreichbar; ihre Knöpfe zählen deshalb mit.
+    /// immer als `tabBars` erreichbar; ihre Knöpfe zählen deshalb mit. Obere Leisten decken auch den
+    /// Statusleistenbereich und nach oben herausgescrollte Listenzeilen (`minY < 0`) ab.
     @MainActor
     private func edgeZones(in app: XCUIApplication) -> [CGRect] {
         if let cachedEdgeZones { return cachedEdgeZones }
-        let bars = [app.navigationBars, app.tabBars, app.toolbars].flatMap(\.allElementsBoundByIndex)
+        let appFrame = app.frame
+        var zones: [CGRect] = []
+        for navBar in app.navigationBars.allElementsBoundByIndex where navBar.exists {
+            let f = navBar.frame
+            let top = min(f.minY - 24, -500)
+            zones.append(CGRect(x: appFrame.minX, y: top, width: appFrame.width, height: (f.maxY + 24) - top))
+        }
+        // Eigene untere Leiste der Einführung (Seitenpunkte und „Weiter“) wirkt wie eine Werkzeugleiste.
+        let bottomBars = [app.tabBars, app.toolbars].flatMap(\.allElementsBoundByIndex)
+            + [app.otherElements["onboarding.bottomBar"]]
         let tabs = ["Karte", "Umgebung", "Mehr"].map { tab($0, in: app) }
-        let zones = (bars + tabs).filter(\.exists).map { $0.frame.insetBy(dx: 0, dy: -24) }
+        for bar in (bottomBars + tabs) where bar.exists {
+            let f = bar.frame
+            let top = f.minY - 40
+            zones.append(CGRect(x: appFrame.minX, y: top, width: appFrame.width, height: (appFrame.maxY + 200) - top))
+        }
         cachedEdgeZones = zones
         return zones
     }
@@ -601,43 +608,27 @@ final class AccessibilityAuditUITests: XCTestCase {
     /// Typ, Screen und Element exakt einem Eintrag der Liste bekannter Fehler entsprechen.
     @MainActor
     private func knownIssueTag(for finding: Finding, pass: String, in app: XCUIApplication) -> String? {
-        if pass == "default", isIOS26 {
-            if finding.type == "hitRegion", finding.element.contains("#map.dataStatus") {
-                return "OFFEN-04"
-            }
-            if finding.type == "contrast" {
-                let knownContrastScreens: Set<String> = [
-                    "Kameradetails (gescrollt)", "Filter", "Kamera melden: Duplikatfrage", "Umgebung (Liste) (gescrollt)",
-                ]
-                if finding.screens.allSatisfy({ knownContrastScreens.contains($0) }),
-                   finding.element.hasPrefix("staticText ") {
-                    return "OFFEN-05"
-                }
+        guard isIOS26 else { return nil }
+        if pass == "default", finding.type == "contrast" {
+            let knownContrastScreens: Set<String> = [
+                "Filter", "Kamera melden: Duplikatfrage",
+            ]
+            if finding.screens.allSatisfy({ knownContrastScreens.contains($0) }),
+               finding.element.hasPrefix("staticText ") {
+                return "OFFEN-05"
             }
         }
-
-        if pass == "xxxl" {
-            // OFFEN-02: Seitenpunkte in OnboardingView überdecken bei XXXL auf 17e/18 Pro Max Fließtext.
-            let isOnboardingOverlapDevice = app.frame.width <= 390 || app.frame.width >= 440
-            if isOnboardingOverlapDevice,
-               finding.type == "textClipped",
-               finding.screens.allSatisfy({ $0.hasPrefix("XXXL Einführung") }) {
-                return "OFFEN-02"
-            }
-
-            // OFFEN-03: 10 XXXL-Befunde (textClipped/dynamicType) unter iOS 26.5.
-            if isIOS26, finding.type == "textClipped" || finding.type == "dynamicType" {
-                let knownIOS26Screens: Set<String> = [
-                    "XXXL Kurzinfo",
-                    "XXXL Kameradetails",
-                    "XXXL Kameradetails (gescrollt)",
-                    "XXXL Filter",
-                    "XXXL Filter (gescrollt)",
-                    "XXXL Umgebung (Liste)",
-                ]
-                if finding.screens.allSatisfy({ knownIOS26Screens.contains($0) }) {
-                    return "OFFEN-03"
-                }
+        if pass == "xxxl", finding.type == "textClipped" || finding.type == "dynamicType" {
+            let knownIOS26Screens: Set<String> = [
+                "XXXL Kurzinfo",
+                "XXXL Kameradetails",
+                "XXXL Kameradetails (gescrollt)",
+                "XXXL Filter",
+                "XXXL Filter (gescrollt)",
+                "XXXL Kamera melden: Formular",
+            ]
+            if finding.screens.allSatisfy({ knownIOS26Screens.contains($0) }) {
+                return "OFFEN-03"
             }
         }
         return nil
@@ -742,6 +733,61 @@ final class AccessibilityAuditUITests: XCTestCase {
         app.otherElements
             .matching(NSPredicate(format: "identifier == 'VKPointFeature' AND label ENDSWITH 'OpenStreetMap'"))
             .firstMatch
+    }
+
+    /// Tippt einen unverdeckten Einzelmarker im sicheren Kartenbereich an; liegen beim Start (z. B. bei
+    /// größter Schrift) nur Cluster in der Mitte, zoomt es zunächst einmal über einen zentralen Cluster hinein.
+    @MainActor
+    private func openVisibleCameraQuickInfo(in app: XCUIApplication) -> Bool {
+        if tapVisibleSingleMarker(in: app) { return true }
+        let mid = CGPoint(x: app.frame.midX, y: app.frame.midY)
+        let safeRect = mapSafeRect(in: app)
+        let clusters = app.otherElements
+            .matching(NSPredicate(format: "identifier == 'VKPointFeature' AND label BEGINSWITH 'Gruppe mit'"))
+            .allElementsBoundByIndex
+            .filter { $0.exists && safeRect.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }
+            .sorted {
+                hypot($0.frame.midX - mid.x, $0.frame.midY - mid.y) < hypot($1.frame.midX - mid.x, $1.frame.midY - mid.y)
+            }
+        if let cluster = clusters.first {
+            tapCenter(of: cluster)
+            Thread.sleep(forTimeInterval: 1.5)
+            if tapVisibleSingleMarker(in: app) { return true }
+        }
+        // Letzter Rückfall: beliebiger hittable Einzelmarker.
+        let marker = singleCameraMarker(in: app)
+        if marker.exists, marker.isHittable {
+            marker.tap()
+            return app.buttons["quickInfo.details"].waitForExistence(timeout: 5)
+        }
+        return false
+    }
+
+    @MainActor
+    private func tapVisibleSingleMarker(in app: XCUIApplication) -> Bool {
+        let mid = CGPoint(x: app.frame.midX, y: app.frame.midY)
+        let safeRect = mapSafeRect(in: app)
+        let candidates = app.otherElements
+            .matching(NSPredicate(format: "identifier == 'VKPointFeature' AND label ENDSWITH 'OpenStreetMap'"))
+            .allElementsBoundByIndex
+            .filter { $0.exists && $0.isHittable && safeRect.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }
+            .sorted {
+                hypot($0.frame.midX - mid.x, $0.frame.midY - mid.y) < hypot($1.frame.midX - mid.x, $1.frame.midY - mid.y)
+            }
+        for candidate in candidates.prefix(3) {
+            tapCenter(of: candidate)
+            if app.buttons["quickInfo.details"].waitForExistence(timeout: 4) { return true }
+        }
+        return false
+    }
+
+    @MainActor
+    private func mapSafeRect(in app: XCUIApplication) -> CGRect {
+        let f = app.frame
+        let topLimit = max(f.height * 0.28, app.buttons["warningStatusButton"].exists ? app.buttons["warningStatusButton"].frame.maxY + 12 : 0)
+        let rightLimit = app.buttons["map.filter"].exists ? app.buttons["map.filter"].frame.minX - 12 : f.width * 0.78
+        let bottomLimit = min(f.height * 0.76, app.buttons["map.attribution"].exists ? app.buttons["map.attribution"].frame.minY - 12 : f.height * 0.76)
+        return CGRect(x: f.width * 0.08, y: topLimit, width: max(40, rightLimit - f.width * 0.08), height: max(40, bottomLimit - topLimit))
     }
 
     @MainActor

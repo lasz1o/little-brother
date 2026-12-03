@@ -97,6 +97,13 @@ public actor PackManager {
                 let current = active ?? installed
                 storage.removeGenerations(except: current.generation)
                 return current.info
+            } catch PackError.untrustedKey {
+                // Aktive Generation wurde mit einem inzwischen widerrufenen oder entfernten Schlüssel
+                // signiert: Rückfall auf den Seed und Downgrade-Schutz auf die Seed-Generation
+                // zurückverankern, damit ein Angreifer mit manipulierter hoher Generation keine
+                // künftigen Updates mit dem Ersatzschlüssel blockiert.
+                Logger.pack.error("Aktive Generation mit nicht mehr vertrauenswürdigem Schlüssel, Rückfall auf Seed")
+                return try installSeed(try seed.get(), resetDowngradeFloor: true)
             } catch {
                 Logger.pack.error("Aktive Generation unbrauchbar, Rückfall auf Seed: \(String(describing: error), privacy: .private)")
             }
@@ -105,6 +112,7 @@ public actor PackManager {
     }
 
     /// Prüft höchstens einmal pro `automaticCheckInterval` (außer `force`) auf eine neue Generation.
+    /// Nach einer fehlgeschlagenen Prüfung gilt nur das kürzere `failedCheckRetryInterval`.
     /// Bei jedem Fehler bleibt die bisherige Generation aktiv.
     public func checkForUpdate(force: Bool) async throws -> PackUpdateResult {
         guard let baseURL = configuration.remoteBaseURL else { return .disabled }
@@ -114,9 +122,15 @@ public actor PackManager {
         let country = try validatedCountry()
 
         let now = clock.now
-        if !force, let lastCheck = state.lastCheckAt {
-            let elapsed = now.timeIntervalSince(lastCheck)
-            if elapsed >= 0, elapsed < configuration.automaticCheckInterval { return .skipped }
+        if !force {
+            if let lastSuccess = state.lastSuccessfulCheckAt {
+                let elapsed = now.timeIntervalSince(lastSuccess)
+                if elapsed >= 0, elapsed < configuration.automaticCheckInterval { return .skipped }
+            }
+            if let lastCheck = state.lastCheckAt {
+                let elapsed = now.timeIntervalSince(lastCheck)
+                if elapsed >= 0, elapsed < configuration.failedCheckRetryInterval { return .skipped }
+            }
         }
         state.lastCheckAt = now
         persistStateBestEffort()
@@ -222,13 +236,21 @@ public actor PackManager {
     }
 
     /// Seed-Installation ist unabhängig von der höchsten akzeptierten Generation erlaubt
-    /// (der Seed stammt aus dem signierten App-Bundle).
-    private func installSeed(_ seed: SeedPack) throws -> PackInfo {
+    /// (der Seed stammt aus dem signierten App-Bundle). Bei einem Schlüsselwiderruf wird
+    /// der Downgrade-Schutz auf die vertrauenswürdige Seed-Generation zurückverankert.
+    private func installSeed(_ seed: SeedPack, resetDowngradeFloor: Bool = false) throws -> PackInfo {
         try ensureCapacity(bytes: seed.manifest.pack.uncompressedSize)
         let work = try storage.makeStagingDirectory()
         defer { try? FileManager.default.removeItem(at: work) }
         try stage(manifest: seed.manifest, envelope: seed.envelope, packFile: seed.packURL, into: work)
-        let info = try commit(staged: work, manifest: seed.manifest, origin: .bundled, etag: nil, checkedAt: nil)
+        let info = try commit(
+            staged: work,
+            manifest: seed.manifest,
+            origin: .bundled,
+            etag: nil,
+            checkedAt: nil,
+            resetDowngradeFloor: resetDowngradeFloor
+        )
         Logger.pack.info("Seed-Pack aktiviert: Generation \(seed.manifest.generation, privacy: .private)")
         return info
     }
@@ -270,7 +292,8 @@ public actor PackManager {
         manifest: PackManifest,
         origin: PackInfo.Origin,
         etag: String?,
-        checkedAt: Date?
+        checkedAt: Date?,
+        resetDowngradeFloor: Bool = false
     ) throws -> PackInfo {
         let generation = manifest.generation
         let target = storage.generationDirectory(generation)
@@ -315,7 +338,9 @@ public actor PackManager {
 
         var newState = state
         newState.activeGeneration = generation
-        newState.highestAcceptedGeneration = max(newState.highestAcceptedGeneration, generation)
+        newState.highestAcceptedGeneration = resetDowngradeFloor
+            ? generation
+            : max(newState.highestAcceptedGeneration, generation)
         newState.origin = origin
         newState.etag = etag
         if let checkedAt { newState.lastSuccessfulCheckAt = checkedAt }

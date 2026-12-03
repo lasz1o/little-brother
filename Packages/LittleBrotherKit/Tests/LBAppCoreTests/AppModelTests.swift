@@ -78,6 +78,29 @@ struct AppModelTests {
         #expect(await pack.updateCalls == [false, false])
     }
 
+    @Test("Fehlgeschlagene automatische Prüfung wird nach kurzem Intervall erneut versucht")
+    func failedAutomaticCheckRetriesSooner() async {
+        let pack = FakePackProvider(
+            bootstrap: [.success(packInfo(generation: 1))],
+            updates: [.failure(.network("offline")), .success(.upToDate(packInfo(generation: 1)))]
+        )
+        let model = makeModel(pack)
+        await model.start()
+
+        await model.automaticUpdateCheckIfDue()
+        await model.automaticUpdateCheckIfDue()
+        #expect(await pack.updateCalls == [false])
+
+        clock.advance(by: AppModel.failedCheckRetryInterval + 1)
+        await model.automaticUpdateCheckIfDue()
+        #expect(await pack.updateCalls == [false, false])
+
+        // Nach dem Erfolg gilt wieder das 24-Stunden-Intervall.
+        clock.advance(by: 60 * 60)
+        await model.automaticUpdateCheckIfDue()
+        #expect(await pack.updateCalls == [false, false])
+    }
+
     @Test("Automatische Prüfung übernimmt eine neue Generation und meldet nötige App-Updates")
     func automaticCheckAppliesResult() async {
         let updated = packInfo(generation: 5)

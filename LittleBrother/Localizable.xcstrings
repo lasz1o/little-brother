@@ -376,6 +376,16 @@
         }
       }
     },
+    "Aktualisierung läuft …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updating …"
+          }
+        }
+      }
+    },
     "Aktuelle Genauigkeit: ca. %@. Benötigt werden %@ oder besser." : {
       "localizations" : {
         "en" : {
@@ -1990,6 +2000,16 @@
         }
       }
     },
+    "Endet automatisch (max. 8 Std.). Dauerhafte Hinweise: Mehr → Hinweise." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ends automatically (max. 8 hrs). Ongoing alerts: More → Alerts."
+          }
+        }
+      }
+    },
     "Endet spätestens" : {
       "localizations" : {
         "en" : {
@@ -2818,6 +2838,16 @@
         }
       }
     },
+    "Hinweise beziehen sich nur auf bekannte Kameras aus OpenStreetMap und sind ohne Gewähr: Kameras können fehlen, verlegt oder außer Betrieb sein, Hinweise können verspätet kommen oder ausbleiben. Dein Standort wird nur auf diesem iPhone verarbeitet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerts apply only to known cameras from OpenStreetMap and come with no guarantee: cameras may be missing, moved or inactive, and alerts may arrive late or not at all. Your location is processed only on this iPhone."
+          }
+        }
+      }
+    },
     "Hinweise beziehen sich nur auf bekannte Kameras aus OpenStreetMap und sind ohne Gewähr: Kameras können fehlen, verlegt oder außer Betrieb sein, Hinweise können verspätet kommen oder ausbleiben. Dein Standort wird nur auf diesem iPhone verarbeitet. Die Sitzung endet automatisch nach der gewählten Dauer." : {
       "localizations" : {
         "en" : {
@@ -3145,6 +3175,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Camera data is not available"
+          }
+        }
+      }
+    },
+    "Kameradaten werden aktualisiert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updating camera data."
           }
         }
       }
@@ -4172,6 +4212,16 @@
         }
       }
     },
+    "Nur bekannte OSM-Kameras, ohne Gewähr – lokal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Known OSM cameras only, no guarantee – local"
+          }
+        }
+      }
+    },
     "Nur flüchtig im Arbeitsspeicher für Karte, Umgebung und Hinweise. Sie wird nicht gespeichert, nicht protokolliert und nicht an uns gesendet." : {
       "localizations" : {
         "en" : {
@@ -4670,6 +4720,16 @@
         }
       }
     },
+    "Prüft auf neuere Kameradaten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checks for newer camera data."
+          }
+        }
+      }
+    },
     "Prüfung fehlgeschlagen. Bitte später erneut versuchen." : {
       "localizations" : {
         "en" : {
@@ -4740,6 +4800,16 @@
         }
       }
     },
+    "Radius & Dauer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radius & Duration"
+          }
+        }
+      }
+    },
     "Ruhezeit" : {
       "localizations" : {
         "en" : {
@@ -4800,6 +4870,16 @@
         }
       }
     },
+    "Seite %lld von %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
     "Sitzung anzeigen oder beenden" : {
       "localizations" : {
         "en" : {
@@ -4856,6 +4936,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Storage"
+          }
+        }
+      }
+    },
+    "Stand" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data"
           }
         }
       }
@@ -5356,6 +5446,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Updates are disabled in this build."
+          }
+        }
+      }
+    },
+    "Veraltet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outdated"
           }
         }
       }
@@ -6006,6 +6106,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Measuring…"
+          }
+        }
+      }
+    },
+    "§ 23 Abs. 1c StVO verbietet Funktionen zur Anzeige von Verkehrsüberwachung am Steuer. Verkehrs-, Kennzeichen- und gesperrte Kameras sind ausgeschlossen. Vor Abfahrt starten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Section 23(1c) StVO prohibits functions that display traffic enforcement while driving. Traffic, ANPR and restricted cameras are excluded. Start before driving."
+          }
+        }
+      }
+    },
+    "© OSM" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© OSM"
           }
         }
       }

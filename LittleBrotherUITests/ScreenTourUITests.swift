@@ -90,11 +90,6 @@ final class ScreenTourUITests: XCTestCase {
             anyCluster.tap()
             attachScreenshot(of: app, named: "tour-08-cluster-zoom")
         }
-
-        // Datenstand-Chip führt zu „Mehr › Datenstand & Speicher“.
-        app.buttons["map.dataStatus"].tap()
-        XCTAssertTrue(app.navigationBars["Datenstand & Speicher"].waitForExistence(timeout: 5))
-        attachScreenshot(of: app, named: "tour-09-datenstand")
     }
 
     @MainActor
@@ -172,35 +167,18 @@ final class ScreenTourUITests: XCTestCase {
     /// Annotationselemente, die nach Zoomwechseln teils veraltet im Baum bleiben.
     @MainActor
     func testAggregatesAtWideZoom() throws {
-        let app = makeApp(["-LBFixtureMode", "-LBFixtureDense"])
+        let app = makeApp(["-LBFixtureMode", "-LBFixtureDense", "-LBFixtureWideZoom"])
         app.launch()
         completeOnboarding(app)
 
-        // Der Start zoomt auf den (festen) Standort; erst auf die stabile Karte warten,
-        // dann für die Gesamtansicht herauszoomen.
-        let isNonStandardZoomViewport = Int(app.frame.width.rounded()) != 402 || Int(app.frame.height.rounded()) != 874
         XCTAssertTrue(app.buttons["map.attribution"].waitForExistence(timeout: 10))
         let map = app.otherElements["map.view"].firstMatch
         XCTAssertTrue(map.waitForExistence(timeout: 15))
-        let loaded = NSPredicate(format: "value CONTAINS 'Kamera' OR value CONTAINS 'zusammengefasst'")
-        _ = waitFor(map, loaded, timeout: 10)
-
         let aggregated = NSPredicate(format: "value CONTAINS 'zusammengefasst'")
-        for _ in 0..<6 {
-            if map.exists, aggregated.evaluate(with: map) { break }
-            if map.exists {
-                map.pinch(withScale: 0.35, velocity: -2.5)
-            }
-            _ = waitFor(map, aggregated, timeout: 3)
-        }
-        let reachedAggregates = map.exists && waitFor(map, aggregated, timeout: 5)
-        expectKnownIssue(
-            "OFFEN-07: XCUITest-Pinch-Zoom auf MKMapView ist auf Nicht-Standard-Bildschirmformaten im Simulator unzuverlässig",
-            when: isNonStandardZoomViewport
-        ) {
-            XCTAssertTrue(reachedAggregates, "Keine Aggregate bei weitem Zoom: \(String(describing: map.exists ? map.value : nil))")
-        }
-        guard reachedAggregates else { return }
+        XCTAssertTrue(
+            waitFor(map, aggregated, timeout: 15),
+            "Keine Aggregate bei weitem Zoom: \(String(describing: map.exists ? map.value : nil))"
+        )
         XCTAssertTrue(mapFeature(in: app, labelPrefix: "Bereich mit").waitForExistence(timeout: 5))
         attachScreenshot(of: app, named: "tour-20-aggregate")
 
@@ -219,14 +197,7 @@ final class ScreenTourUITests: XCTestCase {
         for attempt in 0..<6 {
             if attempt > 0, map.exists, waitFor(map, single, timeout: 8) { break }
             // Erst warten, bis die Karte ausgerollt ist (sonst stoppt der Tipp nur die Bewegung).
-            Thread.sleep(forTimeInterval: 3)
-            // Ist der Pinch durch Trägheit bis auf ein einziges Gesamt-Aggregat ausgerollt,
-            // zuerst eine Stufe hineinzoomen, damit einzelne Bereiche mit engeren Bounds vorliegen.
-            if map.exists, let value = map.value as? String, value.contains("in einem Bereich zusammengefasst") {
-                map.pinch(withScale: 2.0, velocity: 2)
-                triedTargets.removeAll()
-                continue
-            }
+            Thread.sleep(forTimeInterval: 2)
             let frames = aggregateFrames(in: try app.snapshot())
             let unobstructed = frames.filter { safeRect.contains(CGPoint(x: $0.midX, y: $0.midY)) }
             let pool = unobstructed.isEmpty ? frames : unobstructed
@@ -242,13 +213,10 @@ final class ScreenTourUITests: XCTestCase {
             triedTargets.append(point)
             app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: point.x, dy: point.y)).tap()
         }
-        // Großzügig: Unter Last (Gesamtlauf) kam der Zielzustand mehrfach knapp nach 10 s.
-        expectKnownIssue(
-            "OFFEN-07: XCUITest-Zoom auf Aggregate ist auf Nicht-Standard-Bildschirmformaten im Simulator unzuverlässig",
-            when: isNonStandardZoomViewport
-        ) {
-            XCTAssertTrue(map.exists && waitFor(map, single, timeout: 25), "Tippen auf Aggregate zoomt nicht bis zu Einzelkameras: \(String(describing: map.exists ? map.value : nil))")
-        }
+        XCTAssertTrue(
+            map.exists && waitFor(map, single, timeout: 25),
+            "Tippen auf Aggregate zoomt nicht bis zu Einzelkameras: \(String(describing: map.exists ? map.value : nil))"
+        )
         attachScreenshot(of: app, named: "tour-21-aggregat-zoom")
     }
 

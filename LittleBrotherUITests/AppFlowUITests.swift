@@ -43,7 +43,7 @@ final class AppFlowUITests: XCTestCase {
         XCTAssertTrue(attribution.waitForExistence(timeout: 5))
         XCTAssertTrue(attribution.isHittable)
         XCTAssertTrue(attribution.label.contains("OpenStreetMap"))
-        XCTAssertTrue(app.buttons["map.dataStatus"].exists)
+        XCTAssertFalse(app.buttons["map.dataStatus"].exists)
         // Kurz warten, damit Marker und Kartenkacheln im Screenshot sichtbar sind.
         _ = app.buttons["map.status"].waitForExistence(timeout: 3)
         attachScreenshot(of: app, named: "02-map")
@@ -123,12 +123,24 @@ final class AppFlowUITests: XCTestCase {
 
     @MainActor
     func testStaleDataIsMarkedOnMap() {
-        let app = makeApp(["-LBFixtureMode", "-LBFixtureStale"])
+        let app = makeApp(["-LBFixtureMode", "-LBFixtureStale", "-LBFixtureUpdates", "updated"])
         app.launch()
         completeOnboarding(app)
         let chip = app.buttons["map.dataStatus"]
         XCTAssertTrue(chip.waitForExistence(timeout: 5))
         XCTAssertTrue(chip.label.contains("Daten veraltet"), "Datenstand-Chip: \(chip.label)")
         attachScreenshot(of: app, named: "08-stale")
+
+        chip.tap()
+        let updating = NSPredicate(format: "label CONTAINS 'Aktualisierung läuft'")
+        if XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: updating, object: chip)], timeout: 3) == .completed {
+            attachScreenshot(of: app, named: "08b-updating")
+        }
+        let gone = NSPredicate(format: "exists == false")
+        XCTAssertEqual(
+            XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: gone, object: chip)], timeout: 5),
+            .completed,
+            "Veraltet-Chip verschwindet nach erfolgreichem Update nicht"
+        )
     }
 }

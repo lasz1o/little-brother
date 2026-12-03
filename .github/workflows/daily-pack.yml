@@ -34,10 +34,10 @@ jobs:
 
     steps:
       - name: Repository auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: uv einrichten
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
           cache-dependency-glob: "pipeline/uv.lock"
@@ -53,13 +53,39 @@ jobs:
         run: |
           DATA_DIR="${RUNNER_TEMP}/lb-data"
           mkdir -p "$DATA_DIR"
-          curl -fsSL -o "$DATA_DIR/germany-latest.osm.pbf" \
-            https://download.geofabrik.de/europe/germany-latest.osm.pbf
-          curl -fsSL -o "$DATA_DIR/germany-latest.osm.pbf.md5" \
-            https://download.geofabrik.de/europe/germany-latest.osm.pbf.md5
-          curl -fsSL -o "$DATA_DIR/germany.poly" \
-            https://download.geofabrik.de/europe/germany.poly
-          (cd "$DATA_DIR" && md5sum -c germany-latest.osm.pbf.md5)
+          fetch() {
+            curl -fsSL \
+              --connect-timeout 30 \
+              --speed-limit 10240 --speed-time 60 \
+              --retry 4 --retry-delay 15 --retry-all-errors \
+              -A "LittleBrother-PackPipeline/1.0" \
+              -o "$1" "$2"
+          }
+          ok=false
+          for attempt in 1 2 3; do
+            echo "Geofabrik-Download (Versuch ${attempt}/3)..."
+            rm -f "$DATA_DIR/germany-latest.osm.pbf" \
+                  "$DATA_DIR/germany-latest.osm.pbf.md5" \
+                  "$DATA_DIR/germany.poly"
+            if fetch "$DATA_DIR/germany-latest.osm.pbf" \
+                 https://download.geofabrik.de/europe/germany-latest.osm.pbf \
+              && fetch "$DATA_DIR/germany-latest.osm.pbf.md5" \
+                 https://download.geofabrik.de/europe/germany-latest.osm.pbf.md5 \
+              && fetch "$DATA_DIR/germany.poly" \
+                 https://download.geofabrik.de/europe/germany.poly \
+              && (cd "$DATA_DIR" && md5sum -c germany-latest.osm.pbf.md5); then
+              ok=true
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Geofabrik-Download oder Prüfsumme fehlgeschlagen (Versuch ${attempt}/3), warte 60 s..."
+              sleep 60
+            fi
+          done
+          if [ "$ok" != "true" ]; then
+            echo "::error::Geofabrik-Download nach 3 Versuchen fehlgeschlagen."
+            exit 1
+          fi
           uv run lbpipeline state \
             --input "$DATA_DIR/germany-latest.osm.pbf" \
             --out "$DATA_DIR/germany-updates-state.txt"
@@ -79,10 +105,14 @@ jobs:
           R2_ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           PREV_DIR="${RUNNER_TEMP}/lb-prev"
           mkdir -p "$PREV_DIR"
-          if aws s3api head-object \
+          set +e
+          HEAD_ERR="$(aws s3api head-object \
             --endpoint-url "$R2_ENDPOINT" \
             --bucket "$R2_BUCKET" \
-            --key "v1/packs/${COUNTRY}/manifest.json" >/dev/null 2>&1; then
+            --key "v1/packs/${COUNTRY}/manifest.json" 2>&1 >/dev/null)"
+          HEAD_RC=$?
+          set -e
+          if [ "$HEAD_RC" -eq 0 ]; then
             aws s3 cp \
               --endpoint-url "$R2_ENDPOINT" \
               "s3://${R2_BUCKET}/v1/packs/${COUNTRY}/manifest.json" \
@@ -95,9 +125,12 @@ jobs:
               "s3://${R2_BUCKET}/v1/packs/${COUNTRY}/${PREV_PACK}" \
               "$PREV_DIR/${PREV_PACK}"
             echo "HAS_PREVIOUS=true" >> "$GITHUB_ENV"
-          else
+          elif printf '%s' "$HEAD_ERR" | grep -Eq '\(404\)|Not Found|NoSuchKey'; then
             echo "Kein bisheriger Stand im Bucket (Erstlauf)."
             echo "HAS_PREVIOUS=false" >> "$GITHUB_ENV"
+          else
+            echo "::error::R2-Prüfung auf bisherigen Stand fehlgeschlagen (Exit ${HEAD_RC}): ${HEAD_ERR}"
+            exit 1
           fi
 
       - name: Kamerapack bauen und unabhängig verifizieren
@@ -222,7 +255,7 @@ jobs:
 
       - name: Build-Report als Artifact sichern
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pack-report-${{ github.run_number }}
           path: |

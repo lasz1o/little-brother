@@ -69,6 +69,8 @@ public actor WarningEngine {
     private var drainTask: Task<Void, Never>?
     /// Wird beim Zurücksetzen erhöht; laufende Zustellungen setzen danach keinen Cooldown mehr.
     private var generation = 0
+    /// Nur für Sitzungsaufträge: Beenden einer Unterwegs-Sitzung lässt passive Aufträge unberührt.
+    private var sessionGeneration = 0
     /// Nur für Bereichsaufträge: Abschalten der passiven Hinweise lässt laufende Sitzungsaufträge unberührt.
     private var areaGeneration = 0
     public private(set) var lastRecord: WarningEvaluationRecord?
@@ -107,6 +109,16 @@ public actor WarningEngine {
         startDrainingIfNeeded()
     }
 
+    /// Verwirft wartende Sitzungs-Fixes und lässt eine laufende Sitzungsauswertung verfallen,
+    /// damit nach „Beenden“ kein verspäteter Hinweis mehr zugestellt wird. Cooldowns und passive
+    /// Aufträge bleiben unberührt.
+    public func cancelSessionJobs() {
+        sessionGeneration += 1
+        if pendingFix?.trigger == .session {
+            pendingFix = nil
+        }
+    }
+
     /// Verwirft wartende Bereichsaufträge und lässt laufende verfallen (Ausschalten der passiven
     /// Hinweise, auch bei laufender Sitzung). Cooldowns bleiben erhalten.
     public func cancelAreaJobs() {
@@ -125,6 +137,7 @@ public actor WarningEngine {
     /// Löscht Cooldowns und Drosselung, verwirft wartende Aufträge (Abschalten/Datenschutz-Reset).
     public func clearCooldowns() {
         generation += 1
+        sessionGeneration += 1
         areaGeneration += 1
         pendingFix = nil
         pendingAreas.removeAll()
@@ -193,6 +206,10 @@ public actor WarningEngine {
     @discardableResult
     private func process(_ job: FixJob) async -> WarningOutcome? {
         let generation = self.generation
+        let sessionGeneration = self.sessionGeneration
+        var isCurrent: Bool {
+            generation == self.generation && (job.trigger != .session || sessionGeneration == self.sessionGeneration)
+        }
         guard job.settings.isActive(for: job.trigger) else { return record(.disabled, hitCount: 0) }
         let assessment = WarningEvaluator.assess(job.fix, radiusMeters: job.settings.radius.meters, now: clock.now)
         guard assessment == .usable else { return record(.unusableFix(assessment), hitCount: 0) }
@@ -208,7 +225,7 @@ public actor WarningEngine {
         } catch {
             return record(.dataUnavailable, hitCount: 0)
         }
-        guard generation == self.generation else { return nil }
+        guard isCurrent else { return nil }
 
         let now = clock.now
         let evaluation = WarningEvaluator.evaluate(
@@ -234,7 +251,7 @@ public actor WarningEngine {
                 Self.logger.error("Hinweis wurde nicht angenommen; kein Cooldown gesetzt")
                 return record(.deliveryFailed, hitCount: alert.hits.count)
             }
-            guard generation == self.generation else { return nil }
+            guard isCurrent else { return nil }
             var state = currentCooldowns(now: clock.now)
             state.record(alert, cooldown: job.settings.cooldown.seconds)
             storeCooldowns(state)

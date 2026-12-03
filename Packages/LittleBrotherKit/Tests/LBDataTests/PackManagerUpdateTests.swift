@@ -130,12 +130,22 @@ struct PackManagerUpdateTests {
         #expect(harness.downloader.manifestRequests.count == 3)
     }
 
-    @Test("Auch eine fehlgeschlagene Prüfung zählt fürs Intervall")
+    @Test("Fehlgeschlagene Prüfung drosselt kurz, sperrt aber keine 24 Stunden")
     func failedCheckCountsForInterval() async throws {
         let manager = try await bootstrappedManager()
         await #expect(throws: PackError.network("HTTP 404")) { try await manager.checkForUpdate(force: false) }
         #expect(try await manager.checkForUpdate(force: false) == .skipped)
         #expect(await manager.lastSuccessfulCheck() == nil)
+
+        // Nach Ablauf des kurzen Rückfallintervalls (15 min) darf automatisch neu geprüft werden.
+        harness.clock.advance(by: 16 * 60)
+        harness.downloader.publishManifest(try Contracts.data("fixtures/pack/manifest.json"))
+        #expect(try await manager.checkForUpdate(force: false) != .skipped)
+        #expect(await manager.lastSuccessfulCheck() == harness.clock.now)
+
+        // Nach erfolgreicher Prüfung greift wieder das volle 24-Stunden-Intervall.
+        harness.clock.advance(by: 60 * 60)
+        #expect(try await manager.checkForUpdate(force: false) == .skipped)
     }
 
     @Test("Ohne Basis-URL → disabled")

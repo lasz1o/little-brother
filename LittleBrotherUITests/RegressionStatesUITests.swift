@@ -197,9 +197,7 @@ final class RegressionStatesUITests: XCTestCase {
         tab("Umgebung", in: app).tap()
         let hint = app.descendants(matching: .any)["nearby.approximate"].firstMatch
         XCTAssertTrue(hint.waitForExistence(timeout: 10), "Hinweis auf ungenauen Standort fehlt")
-        expectKnownIssue("OFFEN-06: Unter iOS 26.5 meldet das Label-Symbol „Ortungsdienste Deaktiviert“ statt des Hinweistexts", when: isIOS26) {
-            XCTAssertTrue(hint.label.contains("1,5 km"), hint.label)
-        }
+        XCTAssertTrue(hint.label.contains("1,5 km"), hint.label)
         attachScreenshot(of: app, named: "s10-umgebung-ungenau")
         app.buttons.matching(identifier: "nearby.row").firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Bauform"].waitForExistence(timeout: 5))

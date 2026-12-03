@@ -78,6 +78,7 @@ struct CameraDetailContent: View {
             } footer: {
                 Text("Kameradaten © OpenStreetMap-Mitwirkende · ODbL · Karte: Apple")
                     .foregroundStyle(LBColor.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Section {
@@ -154,15 +155,30 @@ private struct AttributeRow: View {
     let title: LocalizedStringKey
     let value: String
     let symbol: String
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        LabeledContent {
-            Text(value)
-        } label: {
-            Label {
-                Text(title)
-            } icon: {
-                AttributeIcon(systemName: symbol)
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    AttributeIcon(systemName: symbol)
+                    Text(title)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Text(value)
+                    .foregroundStyle(LBColor.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .combine)
+        } else {
+            LabeledContent {
+                Text(value)
+            } label: {
+                Label {
+                    Text(title)
+                } icon: {
+                    AttributeIcon(systemName: symbol)
+                }
             }
         }
     }

@@ -3,6 +3,7 @@
 **Big Brother schaut zu – LittleBrother zeigt dir, wo.**  
 *Native, offline-first iPhone app showing known public surveillance cameras in Germany from OpenStreetMap – with local proximity alerts, no account, no tracking, and no ads.*
 
+- **App Store:** [LittleBrother im App Store](https://apps.apple.com/de/app/id6828369675) (iPhone, ab iOS 26.5, Deutschland)
 - **Website:** [little-brother.de](https://little-brother.de)
 - **Daten & ODbL-Download:** [little-brother.de/daten](https://little-brother.de/daten)
 - **Code-Lizenz:** [Apache-2.0](LICENSE) ([NOTICE](NOTICE)) · **Kameradaten:** [ODbL 1.0](LICENSES/DATA-ODbL-1.0.md) · **Markenhinweis:** [TRADEMARKS.md](TRADEMARKS.md)

@@ -51,8 +51,10 @@ struct PrivacyView: View {
             } header: {
                 Text("Geht an OpenStreetMap (nur beim Melden)")
             } footer: {
+                #if DEBUG
                 Text("Debug-Builds senden an den Testserver von OpenStreetMap, veröffentlichte Builds an openstreetmap.org.")
                     .foregroundStyle(LBColor.secondaryText)
+                #endif
             }
 
             Section {

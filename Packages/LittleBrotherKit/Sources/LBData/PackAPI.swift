@@ -49,8 +49,10 @@ public struct PackConfiguration: Sendable {
     public var remoteBaseURL: URL?
     public var trustStore: TrustStore
     public var limits: PackLimits
-    /// Mindestabstand automatischer Manifestprüfungen.
+    /// Mindestabstand automatischer Manifestprüfungen nach einer erfolgreichen Prüfung.
     public var automaticCheckInterval: TimeInterval
+    /// Kürzeres Rückfallintervall nach einer fehlgeschlagenen Prüfung (z. B. Erststart ohne Netz).
+    public var failedCheckRetryInterval: TimeInterval
 
     public init(
         countryCode: String = "DE",
@@ -59,7 +61,8 @@ public struct PackConfiguration: Sendable {
         remoteBaseURL: URL?,
         trustStore: TrustStore,
         limits: PackLimits = PackLimits(),
-        automaticCheckInterval: TimeInterval = 24 * 60 * 60
+        automaticCheckInterval: TimeInterval = 24 * 60 * 60,
+        failedCheckRetryInterval: TimeInterval = 15 * 60
     ) {
         self.countryCode = countryCode
         self.storageDirectory = storageDirectory
@@ -68,6 +71,7 @@ public struct PackConfiguration: Sendable {
         self.trustStore = trustStore
         self.limits = limits
         self.automaticCheckInterval = automaticCheckInterval
+        self.failedCheckRetryInterval = failedCheckRetryInterval
     }
 }
 

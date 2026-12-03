@@ -80,9 +80,7 @@ struct WarningSettingsView: View {
 
     private var hintSection: some View {
         Section {
-            Picker("Radius", selection: binding(\.radius)) {
-                ForEach(WarningRadius.allCases, id: \.self) { Text($0.title).tag($0) }
-            }
+            WarningRadiusSlider(selection: binding(\.radius), identifier: "warnings.radiusSlider")
             Picker("Erneuter Hinweis frühestens nach", selection: binding(\.cooldown)) {
                 ForEach(WarningCooldown.allCases, id: \.self) { Text($0.title).tag($0) }
             }
