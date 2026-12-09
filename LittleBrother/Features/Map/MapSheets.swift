@@ -114,6 +114,7 @@ private struct QuickInfoContent: View {
 /// Marker der Karte im Kleinen, für die Legende im Filter.
 private struct LegendRow: View {
     let fill: UIColor
+    var foreground: Color = LBColor.onAccent
     var symbol: String?
     var count: Int?
     let title: LocalizedStringKey
@@ -128,7 +129,7 @@ private struct LegendRow: View {
                     Text(count.formatted()).font(.caption2.weight(.bold))
                 }
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(foreground)
             .frame(width: 26, height: 26)
             .overlay(Circle().stroke(.white, lineWidth: 1.5))
             .shadow(color: .black.opacity(0.2), radius: 1, y: 1)
@@ -152,7 +153,7 @@ struct MapFilterSheet: View {
                 Section {
                     LegendRow(fill: LBColor.cameraMarker, symbol: "video.fill", title: "Kamera")
                     LegendRow(fill: LBColor.alprMarker, symbol: "video.fill", title: "Kamera mit Kennzeichenerfassung")
-                    LegendRow(fill: LBColor.clusterMarker, count: 12, title: "Gruppe, die Zahl nennt die Kameras darin")
+                    LegendRow(fill: LBColor.clusterMarker, foreground: .white, count: 12, title: "Gruppe, die Zahl nennt die Kameras darin")
                 } header: {
                     Text("Legende")
                 }

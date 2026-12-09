@@ -16,7 +16,10 @@ let package = Package(
     ],
     targets: [
         // Fachlicher Kern: nur Foundation, kein SwiftUI/MapKit/GRDB/CoreLocation.
-        .target(name: "LBDomain"),
+        .target(
+            name: "LBDomain",
+            resources: [.process("Resources")]
+        ),
         // Pack-Verifikation, -Installation und SQLite/R-Tree-Abfragen.
         .target(
             name: "LBData",

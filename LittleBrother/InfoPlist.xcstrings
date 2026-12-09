@@ -35,6 +35,23 @@
         }
       }
     },
+    "NSBluetoothAlwaysUsageDescription" : {
+      "comment" : "Privacy - Bluetooth Always Usage Description",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother sucht nur auf deinen Wunsch nach Bluetooth-Signalen bekannter Kamerabrillen in der Nähe. Nichts wird gespeichert oder übertragen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother searches for Bluetooth signals of known camera glasses nearby only when you start a scan. Nothing is stored or transmitted."
+          }
+        }
+      }
+    },
     "NSLocationAlwaysAndWhenInUseUsageDescription" : {
       "comment" : "Privacy - Location Always and When In Use Usage Description",
       "localizations" : {

@@ -45,7 +45,7 @@ final class AccessibilityAuditUITests: XCTestCase {
 
     @MainActor
     func testAuditAllScreens() {
-        let app = launchFixtureApp()
+        let app = launchFixtureApp(["-LBFixtureGlasses", "meta"], skipOnboarding: false)
         auditAllScreens(app)
         report("default", in: app)
     }
@@ -54,13 +54,17 @@ final class AccessibilityAuditUITests: XCTestCase {
     func testAuditLargestText() {
         auditTypes = Self.largeTextAuditTypes
         screenPrefix = "XXXL "
-        let app = makeApp(["-LBFixtureMode", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        let app = makeApp([
+            "-LBFixtureMode",
+            "-LBFixtureGlasses", "meta",
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
+        ])
         app.launch()
         auditAllScreens(app)
         report("xxxl", in: app)
     }
 
-    /// Einführung (jede Seite), Karte mit allen Sheets, Umgebung, Mehr mit Unterseiten.
+    /// Einführung (jede Seite), Karte mit allen Sheets, Umgebung, Brillen, Mehr mit Unterseiten.
     @MainActor
     private func auditAllScreens(_ app: XCUIApplication) {
         let next = app.buttons["onboarding.next"]
@@ -82,6 +86,7 @@ final class AccessibilityAuditUITests: XCTestCase {
 
         auditMapFlow(app)
         auditNearby(app)
+        auditGlasses(app)
         auditMore(app)
     }
 
@@ -249,6 +254,76 @@ final class AccessibilityAuditUITests: XCTestCase {
         selectReference("Standort", in: app)
     }
 
+    /// Brillen: Einführung, Leerlauf, laufende Suche mit Meta-Treffer, Erkennungshilfe, Ergebnis und Bericht.
+    @MainActor
+    private func auditGlasses(_ app: XCUIApplication) {
+        tab("Brillen", in: app).tap()
+        guard require(app.navigationBars["Brillen"], "Brillen öffnet nicht") else { return }
+
+        audit(app, screen: "Brillen: Einführung")
+        auditScrolled(app, screen: "Brillen: Einführung", swipes: screenPrefix.isEmpty ? 1 : 4)
+
+        let enableReports = app.buttons["glasses.intro.enableReports"]
+        bringIntoView(enableReports, in: app)
+        guard require(enableReports, "Einführungsknopf „Berichte anbieten“ fehlt") else { return }
+        tapCenter(of: enableReports)
+
+        let statusCard = app.descendants(matching: .any)["glasses.statusCard"]
+        guard require(statusCard, "Brillen-Leerlauf öffnet nicht") else { return }
+        audit(app, screen: "Brillen: Leerlauf")
+        auditScrolled(app, screen: "Brillen: Leerlauf", swipes: screenPrefix.isEmpty ? 1 : 4)
+
+        let start = app.buttons["glasses.start"]
+        bringIntoView(start, in: app)
+        guard require(start, "Knopf „Suche starten“ fehlt") else { return }
+        tapCenter(of: start)
+
+        for _ in 0..<4 { app.swipeDown() }
+        let scanningLabel = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS 'Suche läuft'"))
+            .firstMatch
+        guard require(scanningLabel, "Brillen-Suche startet nicht") else { return }
+        audit(app, screen: "Brillen: Suche mit Treffer")
+        auditScrolled(app, screen: "Brillen: Suche mit Treffer", swipes: screenPrefix.isEmpty ? 1 : 3)
+
+        let hit = app.descendants(matching: .any)["glasses.hit.meta"]
+        bringIntoView(hit, in: app)
+        if require(hit, "Meta-Trefferkarte fehlt") {
+            let inspect = app.buttons["glasses.inspect"]
+            bringIntoView(inspect, in: app)
+            if require(inspect, "Knopf „Selbst nachsehen“ fehlt") {
+                tapCenter(of: inspect)
+                if require(app.navigationBars["Kamerabrillen erkennen"], "Erkennungshilfe öffnet nicht") {
+                    audit(app, screen: "Brillen: Erkennungshilfe")
+                    auditScrolled(app, screen: "Brillen: Erkennungshilfe", swipes: screenPrefix.isEmpty ? 2 : 5)
+                    tapBackButton(in: app)
+                    _ = app.navigationBars["Brillen"].waitForExistence(timeout: 3)
+                }
+            }
+        }
+
+        let stop = app.buttons["glasses.stop"]
+        bringIntoView(stop, in: app)
+        guard require(stop, "Knopf „Suche beenden“ fehlt") else { return }
+        tapCenter(of: stop)
+
+        for _ in 0..<4 { app.swipeDown() }
+        let summary = app.descendants(matching: .any)["glasses.summary"]
+        guard require(summary, "Ergebnis-Zusammenfassung fehlt") else { return }
+        audit(app, screen: "Brillen: Ergebnis")
+        auditScrolled(app, screen: "Brillen: Ergebnis", swipes: screenPrefix.isEmpty ? 1 : 2)
+
+        let reportButton = app.buttons["glasses.report"]
+        bringIntoView(reportButton, in: app)
+        guard require(reportButton, "Knopf „Bericht erstellen …“ fehlt") else { return }
+        tapCenter(of: reportButton)
+        if require(app.navigationBars["Technischer Bericht"], "Bericht-Sheet öffnet nicht") {
+            audit(app, screen: "Brillen: Bericht")
+            auditScrolled(app, screen: "Brillen: Bericht", swipes: screenPrefix.isEmpty ? 2 : 4)
+        }
+        dismissTopSheet(labels: ["Abbrechen"], in: app)
+    }
+
     /// Bezugspunkt per Segment wählen (nur Standardschrift, siehe `auditNearby`).
     @MainActor
     private func selectReference(_ title: String, in app: XCUIApplication) {
@@ -286,11 +361,22 @@ final class AccessibilityAuditUITests: XCTestCase {
             .map(\.frame.maxY)
             .max() ?? 0
         if center.y < navBarBottom + 16 { return false }
-        let tabBarTop = ["Karte", "Umgebung", "Mehr"].map { tab($0, in: app) }
+        let tabFrames = ["Karte", "Umgebung", "Brillen", "Mehr"].map { tab($0, in: app) }
             .filter { $0.exists && $0.isHittable }
-            .map(\.frame.minY)
-            .min()
-        if let tabBarTop, center.y > tabBarTop - 16 { return false }
+            .map(\.frame)
+        if let first = tabFrames.first {
+            let bar = tabFrames.dropFirst().reduce(first) { $0.union($1) }
+            if bar.width >= bar.height {
+                // Leiste quer am unteren Rand: verdeckt die ganze Breite.
+                if center.y > bar.minY - 16 { return false }
+            } else if bar.insetBy(dx: -16, dy: -16).contains(center) {
+                // Leiste hochkant am Rand (iPhone Duo bei größter Schrift): verdeckt nur ihren eigenen
+                // Bereich. Mit vier Tabs reicht sie weit nach oben; die Höhe ihres obersten Tabs als
+                // Grenze für die ganze Breite ließ die zweite Zeile in „Mehr“ nie als sichtbar gelten
+                // (Matrix 04.12.2026).
+                return false
+            }
+        }
         if app.frame.insetBy(dx: 0, dy: 110).contains(center) { return true }
         return element.isHittable
     }
@@ -512,7 +598,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         // Eigene untere Leiste der Einführung (Seitenpunkte und „Weiter“) wirkt wie eine Werkzeugleiste.
         let bottomBars = [app.tabBars, app.toolbars].flatMap(\.allElementsBoundByIndex)
             + [app.otherElements["onboarding.bottomBar"]]
-        let tabs = ["Karte", "Umgebung", "Mehr"].map { tab($0, in: app) }
+        let tabs = ["Karte", "Umgebung", "Brillen", "Mehr"].map { tab($0, in: app) }
         for bar in (bottomBars + tabs) where bar.exists {
             let f = bar.frame
             let top = f.minY - 40
@@ -611,7 +697,12 @@ final class AccessibilityAuditUITests: XCTestCase {
         guard isIOS26 else { return nil }
         if pass == "default", finding.type == "contrast" {
             let knownContrastScreens: Set<String> = [
-                "Filter", "Kamera melden: Duplikatfrage",
+                "Filter",
+                "Kamera melden: Duplikatfrage",
+                "Brillen: Leerlauf",
+                "Brillen: Leerlauf (gescrollt)",
+                "Brillen: Suche mit Treffer",
+                "Brillen: Ergebnis",
             ]
             if finding.screens.allSatisfy({ knownContrastScreens.contains($0) }),
                finding.element.hasPrefix("staticText ") {
@@ -628,6 +719,17 @@ final class AccessibilityAuditUITests: XCTestCase {
                 "XXXL Kamera melden: Formular",
             ]
             if finding.screens.allSatisfy({ knownIOS26Screens.contains($0) }) {
+                return "OFFEN-03"
+            }
+            // Brillen-Suche unter iOS 26.5: Vollständig sichtbare, mehrzeilig umbrochene Zeilen im Leerlauf-
+            // Footer und in der Ergebnisansicht gelten unter iOS 26.5 als abgeschnitten; unter iOS 27.2 auf
+            // allen Rollen kein Befund.
+            if finding.type == "textClipped",
+               finding.screens.allSatisfy({
+                   $0 == "XXXL Brillen: Ergebnis (gescrollt)" || $0 == "XXXL Brillen: Leerlauf (gescrollt)"
+               }),
+               finding.element.hasPrefix("staticText "),
+               finding.element.contains("· Dauer") || finding.element.contains("Am besten beim Ankommen starten") {
                 return "OFFEN-03"
             }
         }

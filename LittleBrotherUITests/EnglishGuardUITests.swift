@@ -30,6 +30,10 @@ final class EnglishGuardUITests: XCTestCase {
         "osmfoundation", "copyright", "Alexanderplatz", "Berliner", "Dom", "Berlin", "Hamburg",
         "Hauptbahnhof", "Mitte", "Germany", "Deutschland", "camera", "type", "mount", "direction",
         "surveillance", "zone", "man_made", "man", "made",
+        "Meta", "EssilorLuxottica", "Oakley", "Ray", "Ban", "Brilliant", "Labs", "Frame", "Halo",
+        "Mentra", "Live", "Rokid", "Snap", "Spectacles", "Quest", "Nuance", "Bluetooth", "BLE",
+        "UUID", "GitHub", "JSON", "Markdown", "dBm", "LED", "HmbBfDI", "StGB", "KUG", "DSGVO",
+        "GDPR", "TDDDG", "Hey",
     ]
 
     /// Ganze Texte, die absichtlich deutsch sind (z. B. die OSM-Note für deutsche Freiwillige).
@@ -43,7 +47,7 @@ final class EnglishGuardUITests: XCTestCase {
 
     @MainActor
     func testEnglishScreensContainNoGerman() throws {
-        let app = launchFixtureApp(language: "en")
+        let app = launchFixtureApp(["-LBFixtureGlasses", "meta"], skipOnboarding: false, language: "en")
 
         // Einführung (drei Seiten).
         let next = app.buttons["onboarding.next"]
@@ -159,6 +163,53 @@ final class EnglishGuardUITests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(identifier: "nearby.row").firstMatch.waitForExistence(timeout: 10))
         try audit(app, screen: "Nearby (place)")
         app.buttons["Location"].firstMatch.tap()
+
+        // Brillen / Glasses.
+        tab("Glasses", in: app).tap()
+        XCTAssertTrue(app.staticTexts["Foreground Bluetooth Only"].waitForExistence(timeout: 5), "Glasses intro does not appear")
+        try audit(app, screen: "Glasses Intro")
+        let enableReports = app.buttons["glasses.intro.enableReports"]
+        reach(enableReports, in: app)
+        try audit(app, screen: "Glasses Intro (bottom)")
+        enableReports.tap()
+
+        let startGlasses = app.buttons["glasses.start"]
+        XCTAssertTrue(startGlasses.waitForExistence(timeout: 5), "Glasses start button missing")
+        try audit(app, screen: "Glasses Idle")
+        startGlasses.tap()
+
+        let hit = app.descendants(matching: .any)["glasses.hit.meta"]
+        XCTAssertTrue(hit.waitForExistence(timeout: 5), "Meta hit missing")
+        try audit(app, screen: "Glasses Scanning")
+        app.swipeUp()
+        try audit(app, screen: "Glasses Scanning (bottom)")
+
+        let inspect = app.buttons["glasses.inspect"]
+        reach(inspect, in: app)
+        inspect.tap()
+        XCTAssertTrue(app.navigationBars["Spotting Camera Glasses"].waitForExistence(timeout: 5), "Glasses info does not open")
+        try audit(app, screen: "Glasses Info")
+        app.swipeUp()
+        try audit(app, screen: "Glasses Info (scrolled)")
+        app.swipeUp()
+        try audit(app, screen: "Glasses Info (bottom)")
+        tapBackButton(in: app)
+
+        let stopGlasses = app.buttons["glasses.stop"]
+        reach(stopGlasses, in: app)
+        stopGlasses.tap()
+        for _ in 0..<4 { app.swipeDown() }
+        XCTAssertTrue(app.descendants(matching: .any)["glasses.summary"].waitForExistence(timeout: 5), "Glasses scan does not stop")
+
+        let reportButton = app.buttons["glasses.report"]
+        reach(reportButton, in: app)
+        try audit(app, screen: "Glasses Finished")
+        reportButton.tap()
+        XCTAssertTrue(app.navigationBars["Technical Report"].waitForExistence(timeout: 5), "Glasses report does not open")
+        try audit(app, screen: "Glasses Report")
+        app.swipeUp()
+        try audit(app, screen: "Glasses Report (bottom)")
+        dismissSheet(app)
 
         // Mehr und Unterseiten.
         tab("More", in: app).tap()

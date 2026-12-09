@@ -30,7 +30,10 @@ final class StoreScreenshotsUITests: XCTestCase {
     @MainActor
     private func capture(language: String) {
         let de = language == "de"
-        let app = launchFixtureApp([], language: language)
+        let app = launchFixtureApp(
+            ["-LBFixtureGlasses", "meta", "-LBFixtureGlassesSkipIntro", "-LBFixtureHideDebugTools"],
+            language: language
+        )
         let prefix = "store-\(language)"
 
         // 1 Karte mit Einzelkameras und Gruppen.
@@ -89,6 +92,17 @@ final class StoreScreenshotsUITests: XCTestCase {
         tab(de ? "Karte" : "Map", in: app).tap()
         Thread.sleep(forTimeInterval: 3)
         attachScreenshot(of: app, named: "\(prefix)-6-karte-dunkel")
+
+        // 7 Kamerabrillen-Suche (Hellmodus, Meta-Umfeld-Treffer).
+        XCUIDevice.shared.appearance = .light
+        tab(de ? "Brillen" : "Glasses", in: app).tap()
+        let startGlasses = app.buttons["glasses.start"]
+        XCTAssertTrue(startGlasses.waitForExistence(timeout: 5), "Startknopf im Brillen-Tab fehlt")
+        startGlasses.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["glasses.hit.meta"].waitForExistence(timeout: 5), "Trefferkarte erscheint nicht")
+        Thread.sleep(forTimeInterval: 0.8)
+        attachScreenshot(of: app, named: "\(prefix)-7-brillen")
+        if app.buttons["glasses.stop"].exists { app.buttons["glasses.stop"].tap() }
     }
 
     /// Tippt sichtbare Einzelmarker nacheinander an (bevorzugt unverdeckt und nah an der Mitte),
@@ -96,6 +110,7 @@ final class StoreScreenshotsUITests: XCTestCase {
     /// Einzelmarker erreichbar ist, zoomt es über einen zentralen Cluster hinein und versucht es erneut.
     @MainActor
     private func openCameraQuickInfo(in app: XCUIApplication, language: String) -> Bool {
+        exposeMapFeatures(in: app)
         if tryOpenQuickInfoFromVisibleMarkers(in: app) {
             return true
         }
@@ -110,15 +125,34 @@ final class StoreScreenshotsUITests: XCTestCase {
         return false
     }
 
+    /// MapKit meldet seine Kartenelemente (`VKPointFeature`) erst nach der ersten Kartenbewegung. Ohne
+    /// Einführung steht die Karte beim Start still; dann gibt es nur die Ansichten der Marker als
+    /// Schaltflächen, auch die der in Gruppen versteckten Kameras an der Position ihrer Gruppe. Ein Tipp
+    /// darauf zoomt auf die Gruppe, statt die Kurzinfo zu öffnen. Deshalb die Karte einmal kurz an einer
+    /// freien Stelle verschieben und auf die Kartenelemente warten.
+    @MainActor
+    private func exposeMapFeatures(in app: XCUIApplication) {
+        let features = app.otherElements.matching(NSPredicate(format: "identifier == 'VKPointFeature'"))
+        if features.firstMatch.waitForExistence(timeout: 2) { return }
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.33))
+        let end = start.withOffset(CGVector(dx: 0, dy: -14))
+        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+        _ = features.firstMatch.waitForExistence(timeout: 10)
+    }
+
     @MainActor
     private func tryOpenQuickInfoFromVisibleMarkers(in app: XCUIApplication) -> Bool {
         let details = app.buttons["quickInfo.details"]
+        let features = app.otherElements.matching(NSPredicate(format: "identifier == 'VKPointFeature'"))
         let vkMarkers = app.otherElements
             .matching(NSPredicate(format: "identifier == 'VKPointFeature' AND label ENDSWITH 'OpenStreetMap'"))
         let mapButtons = app.otherElements["map.view"].buttons
             .matching(NSPredicate(format: "label ENDSWITH 'OpenStreetMap'"))
 
         _ = vkMarkers.firstMatch.waitForExistence(timeout: 5) || mapButtons.firstMatch.waitForExistence(timeout: 5)
+        // Die Schaltflächen taugen nur als Rückfall, solange MapKit gar keine Kartenelemente meldet:
+        // Sie enthalten auch versteckte Gruppenmitglieder (siehe `exposeMapFeatures`).
+        let queries = features.firstMatch.exists ? [vkMarkers] : [vkMarkers, mapButtons]
 
         let bounds = app.frame
         let safeRect = CGRect(
@@ -136,7 +170,7 @@ final class StoreScreenshotsUITests: XCTestCase {
         let center = CGPoint(x: bounds.midX, y: bounds.midY)
 
         var candidates: [(element: XCUIElement, frame: CGRect, safe: Bool, distance: CGFloat)] = []
-        for query in [vkMarkers, mapButtons] {
+        for query in queries {
             let count = min(query.count, 20)
             for index in 0..<count {
                 let element = query.element(boundBy: index)

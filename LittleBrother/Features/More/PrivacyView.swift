@@ -16,6 +16,7 @@ struct PrivacyView: View {
                 PrivacyRow(symbol: "clock", title: "Hinweis-Sperrzeiten", text: "Nur Kamera-ID und Ablaufzeit, bis zum Ablauf. Es gibt keinen Verlauf.")
                 PrivacyRow(symbol: "iphone", title: "Überwachte Regionen (passiv)", text: "Werden von iOS lokal verwaltet und beim Abschalten entfernt. iOS speichert registrierte Regionszentren lokal auch über das Beenden der App hinaus; eines davon ist der Ort der letzten Planung, also dein damaliger Standort.")
                 PrivacyRow(symbol: "rectangle.badge.checkmark", title: "Live-Aktivität (Sperrbildschirm)", text: "Zeigt während einer Unterwegs-Sitzung nur Status, Fortbewegung, Zahl der Hinweise, Uhrzeit des letzten Hinweises und Sitzungsende – nie Kameras, Orte, Abstände oder Richtungen. Sie wird lokal aktualisiert und endet mit der Sitzung. Abschaltbar in den iOS-Einstellungen.")
+                PrivacyRow(symbol: "eyeglasses", title: "Kamerabrillen-Suche (Bluetooth)", text: "Nur auf deinen Wunsch im Vordergrund. Bluetooth-Werbesignale werden ausschließlich flüchtig im Arbeitsspeicher geprüft – ohne Verlauf, ohne Geräteadressen und ohne Hintergrundsuche.")
             } header: {
                 Text("Bleibt auf diesem iPhone")
             }
@@ -58,6 +59,12 @@ struct PrivacyView: View {
             }
 
             Section {
+                PrivacyRow(symbol: "doc.text", title: "Technische Brillen-Berichte", text: "Nur wenn du nach einer Suche selbst auf „Bericht erstellen …“ tippst und den Vorschautext teilst (per GitHub-Issue, Mail, Kopie oder Teilen-Dialog). Der Bericht enthält technische Angaben zur Suche und zu erkannten Signaturen, aber keinen Ort, keine Uhrzeit, keine Geräteadresse und keine Klartext-Namen. Nutzdaten werden auf die ersten 8 Bytes gekürzt. Die Vorschau zeigt den vollständigen Inhalt.")
+            } header: {
+                Text("Nur auf deinen Wunsch geteilt")
+            }
+
+            Section {
                 Label("Kein Konto, keine Werbung, keine Analyse-Dienste, kein Tracking.", systemImage: "checkmark.shield")
             } header: {
                 Text("Nicht erhoben")
@@ -85,7 +92,7 @@ struct PrivacyView: View {
                     Text("Danach erscheint die Einführung erneut.")
                 }
             } footer: {
-                Text("Löscht Filter, gewählten Ort, Hinweis-Einstellungen, Sperrzeiten und beendet laufende Hinweise. Die Kameradaten bleiben erhalten.")
+                Text("Löscht Filter, gewählten Ort, Hinweis- und Brillen-Einstellungen, Sperrzeiten und beendet laufende Hinweise. Die Kameradaten bleiben erhalten.")
                     .foregroundStyle(LBColor.secondaryText)
             }
         }

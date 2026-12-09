@@ -66,6 +66,7 @@ final class LaunchSmokeTests: XCTestCase {
         app.buttons["onboarding.finish"].tap()
         XCTAssertTrue(tab("Map", in: app).waitForExistence(timeout: 10), "Tab „Map“ fehlt")
         XCTAssertTrue(tab("Nearby", in: app).exists, "Tab „Nearby“ fehlt")
+        XCTAssertTrue(tab("Glasses", in: app).exists, "Tab „Glasses“ fehlt")
         XCTAssertTrue(tab("More", in: app).exists, "Tab „More“ fehlt")
         attachScreenshot(of: app, named: "00-english")
     }

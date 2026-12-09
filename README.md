@@ -12,7 +12,7 @@
 
 ## Grundsätze
 
-- **Lokal statt Tracking:** Karte, Umgebungsliste und Hinweise laufen vollständig auf dem iPhone. Standortdaten werden niemals an eigene Server übertragen.
+- **Lokal statt Tracking:** Karte, Umgebungsliste, Hinweise und die experimentelle Kamerabrillen-Suche laufen vollständig auf dem iPhone. Standort- oder Bluetooth-Daten werden niemals automatisch übertragen.
 - **Kein Konto, kein Tracking, keine Werbung:** Keine Analyse-SDKs, kein Fingerprinting, kein Login.
 - **Verifizierte Kamerapacks:** Datenpakete werden aus OpenStreetMap erzeugt, mit **Ed25519** signiert und per **SHA-256** sowie Downgrade-Schutz auf dem Gerät geprüft.
 - **Schutzfilter:** Private Hauskameras, militärische Bereiche und Blitzer-Umgebungen werden bereits in der Datenpipeline gefiltert bzw. für Hinweise gesperrt.
@@ -22,7 +22,7 @@
 
 | Pfad | Inhalt |
 |---|---|
-| `LittleBrother/` | iOS-App-Target (SwiftUI, MapKit, Core Location, UserNotifications) |
+| `LittleBrother/` | iOS-App-Target (SwiftUI, MapKit, Core Location, CoreBluetooth, UserNotifications) |
 | `Packages/LittleBrotherKit/` | Swift Package mit `LBDomain` (Fachkern), `LBData` (Signatur-/Hash-Prüfung, SQLite/R-Tree), `LBAppCore` (Feature-Modelle, Hinweis-Engine) und `LBLiveActivity` |
 | `LittleBrotherLiveActivity/` | Widget-Extension für die Live Activity der Unterwegs-Sitzung (Sperrbildschirm & Dynamic Island) |
 | `LiveActivityShared/` | Gemeinsamer Code für App und Extension (`LiveActivityIntent`) |
@@ -53,6 +53,16 @@ Der enthaltene Seed-Pack (`LittleBrother/Resources/SeedPack/`) liefert einen Off
 | `-LBFixtureMode` | Synthetische Kameras um Berlin-Mitte, fester Standort, kein Netzwerk |
 | `-LBFixtureDense` | Dichter Bestand zum Prüfen der Cluster-Aggregation (mit `-LBFixtureMode`) |
 | `-LBFixtureStale` | Simulierter veralteter Datenstand (mit `-LBFixtureMode`) |
+| `-LBFixtureGlasses <sz>` | Simulierte BLE-Kamerabrillen-Suche (`none`, `meta`, `definite`, `uncertain`, `bluetoothOff`, `denied`, `notDetermined`) |
+| `-LBFixtureHideDebugTools` | Blendet Entwicklerwerkzeuge der Debug-Builds aus (für die Store-Screenshots) |
+
+## Experimentelle Kamerabrillen-Suche
+
+Ab Version 1.1 enthält LittleBrother einen eigenen Tab **Brillen**, der auf Wunsch im Vordergrund nach bekannten Bluetooth-Low-Energy-Werbesignalen von Kamerabrillen sucht – ohne Karte, ohne Richtungsangabe, ohne Verlauf und ohne Hintergrundsuche.
+
+- **Grenzen:** Getragene Brillen funken oft nur beim Einschalten, Koppeln oder Herausnehmen aus dem Etui. „Nichts gefunden“ schließt keine Brille aus, und ein Signal belegt keine aktive Aufnahme.
+- **Signaturkatalog:** Die Erkennungsregeln liegen versioniert in [`Packages/LittleBrotherKit/Sources/LBDomain/Resources/glasses-signatures-v1.json`](Packages/LittleBrotherKit/Sources/LBDomain/Resources/glasses-signatures-v1.json).
+- **Freiwillige Berichte:** Nach einer Suche lässt sich optional ein stark gekürzter technischer Bericht (ohne Ort, Uhrzeit, Geräteadresse oder Klartext-Namen; Nutzdaten auf 8 Bytes gekürzt) per Vorlage [`.github/ISSUE_TEMPLATE/brillen-bericht.md`](.github/ISSUE_TEMPLATE/brillen-bericht.md) als GitHub-Issue, per Mail oder über die Zwischenablage teilen.
 
 ## Tests ausführen
 

@@ -300,13 +300,70 @@ extension XCTestCase {
                 if direction { app.swipeUp() } else { app.swipeDown() }
             }
         }
+        // Dritter Durchgang für kurze Bildschirme (iPhone SE, iPhone Duo): Wischgesten mit Schwung
+        // überspringen dort Zeilen einer langen Liste. Nach dem Zurückwischen steht die Liste am
+        // Anfang; von dort in kleinen Schritten ohne Schwung nach unten.
+        if !(element.exists && element.isHittable) {
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.38))
+            for _ in 0..<30 where !(element.exists && element.isHittable) {
+                start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.15)
+            }
+        }
+        XCTAssertTrue(element.exists && element.isHittable, "\(element) nicht erreichbar", file: file, line: line)
+    }
+
+    /// Wie `scrollTo`, rückt das Element danach aber aus dem Bereich der Leisten: `isHittable` meldet
+    /// auch Zeilen als antippbar, deren Mitte hinter der Navigationsleiste oder der schwebenden
+    /// Tab-Leiste liegt; ein Tipp trifft dann die Leiste und geht verloren (Matrix 04.12.2026:
+    /// iPhone SE und iPhone 18 Pro Max).
+    @MainActor
+    func reach(_ element: XCUIElement, in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        scrollTo(element, in: app, file: file, line: line)
+        for _ in 0..<5 {
+            guard element.exists else { break }
+            let centerY = element.frame.midY
+            let navBarBottom = app.navigationBars.allElementsBoundByIndex
+                .filter(\.exists)
+                .map(\.frame.maxY)
+                .max() ?? 0
+            // Die Tab-Schaltflächen tragen sprachunabhängig den Namen ihres Symbols. Nur eine quer am
+            // unteren Rand liegende Leiste verdeckt Listenzeilen; hochkant am Rand (iPhone Duo) nicht.
+            let tabFrames = ["map", "location.viewfinder", "eyeglasses", "ellipsis"]
+                .map { app.buttons[$0].firstMatch }
+                .filter { $0.exists && $0.isHittable }
+                .map(\.frame)
+            var tabBarTop = app.frame.maxY
+            if let first = tabFrames.first {
+                let bar = tabFrames.dropFirst().reduce(first) { $0.union($1) }
+                if bar.width >= bar.height { tabBarTop = bar.minY }
+            }
+            let step: CGFloat
+            if centerY < navBarBottom + 12 {
+                step = app.frame.height * 0.18
+            } else if centerY > tabBarTop - 12 {
+                step = -app.frame.height * 0.18
+            } else {
+                break
+            }
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            from.press(
+                forDuration: 0.05,
+                thenDragTo: from.withOffset(CGVector(dx: 0, dy: step)),
+                withVelocity: .slow,
+                thenHoldForDuration: 0.15
+            )
+        }
         XCTAssertTrue(element.exists && element.isHittable, "\(element) nicht erreichbar", file: file, line: line)
     }
 
     /// Schalter umlegen; tippt auf den Schalter selbst (rechter Rand), nicht auf die Beschriftung.
     @MainActor
     func flip(_ toggle: XCUIElement, in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
-        scrollTo(toggle, in: app, file: file, line: line)
+        // `reach` statt `scrollTo`: Mit vier Tabs reicht die schwebende Tab-Leiste auf dem iPhone SE bis an
+        // den rechten Rand; ein Schalter dahinter galt als antippbar, der Tipp traf aber den Tab „Mehr“
+        // und sprang zur Wurzel zurück (Matrix 04.12.2026).
+        reach(toggle, in: app, file: file, line: line)
         let before = toggle.value as? String
         let control = toggle.switches.firstMatch.exists ? toggle.switches.firstMatch : toggle
         control.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()

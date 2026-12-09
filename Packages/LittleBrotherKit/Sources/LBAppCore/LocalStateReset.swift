@@ -11,6 +11,7 @@ public enum LocalStateReset {
         map: MapModel,
         nearby: NearbyModel,
         app: AppModel,
+        glasses: GlassesScanModel? = nil,
         onResetNavigation: () -> Void = {}
     ) async {
         preferences.resetAll()
@@ -18,6 +19,7 @@ public enum LocalStateReset {
         map.clearSelection()
         map.reloadPreferences()
         nearby.reloadPreferences()
+        glasses?.resetLocalState()
         onResetNavigation()
         app.reloadPreferences()
     }

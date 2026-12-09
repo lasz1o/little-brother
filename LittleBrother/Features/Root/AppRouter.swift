@@ -5,6 +5,7 @@ import Observation
 enum AppTab: Hashable {
     case map
     case nearby
+    case glasses
     case more
 }
 
@@ -13,6 +14,10 @@ enum AppRoute: Hashable {
     case camera(CameraID)
     /// Deep Link mit unbekanntem Inhalt.
     case invalidLink
+    case glassesInfo
+    #if DEBUG
+    case glassesDebug
+    #endif
     case warnings
     case dataStatus
     case licenses
@@ -27,6 +32,7 @@ final class AppRouter {
     var selectedTab: AppTab = .map
     var mapPath: [AppRoute] = []
     var nearbyPath: [AppRoute] = []
+    var glassesPath: [AppRoute] = []
     var morePath: [AppRoute] = []
 
     /// Deep Links öffnen im Karten-Tab; „Zurück“ führt dann zur Karte.
@@ -43,6 +49,7 @@ final class AppRouter {
         switch tab {
         case .map: mapPath = [route]
         case .nearby: nearbyPath = [route]
+        case .glasses: glassesPath = [route]
         case .more: morePath = [route]
         }
     }
@@ -51,6 +58,7 @@ final class AppRouter {
         selectedTab = .map
         mapPath = []
         nearbyPath = []
+        glassesPath = []
         morePath = []
     }
 }

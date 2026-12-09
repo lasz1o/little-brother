@@ -40,6 +40,7 @@ final class AppDependencies {
     let noteSubmitter: any OSMNoteSubmitting
     let reportQuota: ReportQuotaStore
     let osmAPIHost: String
+    let glassesScanner: any GlassesScanning
 
     init(mode: Mode) {
         self.mode = mode
@@ -58,12 +59,19 @@ final class AppDependencies {
             noteSubmitter = URLSessionOSMNoteClient(baseURL: apiBaseURL, appVersion: AppConfiguration.appVersion)
             reportQuota = ReportQuotaStore()
             osmAPIHost = apiBaseURL.host() ?? ""
+            glassesScanner = CoreBluetoothGlassesScanner()
         case .fixtures:
             let options = FixtureOptions.current
             let defaults = UserDefaults(suiteName: "lb.fixtures") ?? .standard
             if !options.keepsState { defaults.removePersistentDomain(forName: "lb.fixtures") }
             preferences = PreferencesStore(defaults: defaults)
             if options.skipsOnboarding { preferences.hasCompletedOnboarding = true }
+            if options.skipsGlassesIntro {
+                var prefs = preferences.glassesPreferences
+                prefs.hasCompletedIntro = true
+                prefs.offerReports = true
+                preferences.glassesPreferences = prefs
+            }
             packManager = PackManager(configuration: AppConfiguration.packConfiguration())
             cameras = InMemoryCameraStore.preview
             let access = options.locationAccess ?? LocationAccess(authorization: .whenInUse, isFullAccuracy: true)
@@ -84,6 +92,12 @@ final class AppDependencies {
             reportQuota = ReportQuotaStore(defaults: defaults)
             for _ in 0..<options.reportsUsedToday { reportQuota.recordSubmission(now: Date()) }
             osmAPIHost = URLSessionOSMNoteClient.productionBaseURL.host() ?? ""
+            #if DEBUG
+            let glassesScenario = options.glassesScenario.flatMap(FixtureGlassesScenario.init(rawValue:)) ?? .none
+            glassesScanner = FixtureGlassesScanner(scenario: glassesScenario)
+            #else
+            glassesScanner = CoreBluetoothGlassesScanner()
+            #endif
         }
         let notifications = UserNotificationService()
         notificationService = notifications

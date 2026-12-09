@@ -59,6 +59,7 @@ final class CameraMarkerView: MKMarkerAnnotationView {
         guard let camera = (annotation as? CameraAnnotation)?.camera else { return }
         clusteringIdentifier = Self.clusterIdentifier
         markerTintColor = camera.alpr == .yes ? LBColor.alprMarker : LBColor.cameraMarker
+        glyphTintColor = LBColor.onAccentUI
         glyphImage = UIImage(systemName: CameraPresentation.markerSymbol(for: camera))
         accessibilityLabel = CameraPresentation.accessibilityLabel(for: camera, distanceMeters: nil)
         accessibilityHint = String(localized: "Zeigt die Kurzinfo.")

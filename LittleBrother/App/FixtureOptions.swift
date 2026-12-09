@@ -39,6 +39,14 @@ struct FixtureOptions {
     var reportFailures: [OSMNoteError] = []
     /// Bereits gesendete Meldungen heute (Tageslimit).
     var reportsUsedToday = 0
+    /// Szenario für die experimentelle Kamerabrillen-Suche (`-LBFixtureGlasses ...`).
+    var glassesScenario: String?
+    /// Brillen-Einführung überspringen.
+    var skipsGlassesIntro = false
+    /// Kürzere maximale Suchdauer (Sekunden) für Timeout-Tests.
+    var glassesMaxSeconds: Int?
+    /// Blendet Entwicklerwerkzeuge der Debug-Builds aus (Store-Screenshots zeigen die App wie im Release).
+    var hidesDebugTools = false
 
     static let current = FixtureOptions(arguments: ProcessInfo.processInfo.arguments)
 
@@ -87,6 +95,10 @@ struct FixtureOptions {
             reportFailures = raw.split(separator: ",").compactMap { Self.noteError(String($0)) }
         }
         reportsUsedToday = value(after: "-LBFixtureReportQuotaUsed").flatMap(Int.init) ?? 0
+        glassesScenario = value(after: "-LBFixtureGlasses")
+        skipsGlassesIntro = arguments.contains("-LBFixtureGlassesSkipIntro")
+        glassesMaxSeconds = value(after: "-LBFixtureGlassesMaxSeconds").flatMap(Int.init)
+        hidesDebugTools = arguments.contains("-LBFixtureHideDebugTools")
     }
 
     private static func packError(_ name: String) -> PackError {

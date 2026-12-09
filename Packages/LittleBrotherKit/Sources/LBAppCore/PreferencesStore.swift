@@ -13,6 +13,29 @@ public struct ManualPlace: Hashable, Sendable, Codable {
     }
 }
 
+/// Lokale Einstellungen für die experimentelle Kamerabrillen-Suche.
+public struct GlassesPreferences: Hashable, Sendable, Codable {
+    public var hasCompletedIntro: Bool
+    public var showUncertainMatches: Bool
+    public var offerReports: Bool
+
+    public static let `default` = GlassesPreferences(
+        hasCompletedIntro: false,
+        showUncertainMatches: false,
+        offerReports: false
+    )
+
+    public init(
+        hasCompletedIntro: Bool = false,
+        showUncertainMatches: Bool = false,
+        offerReports: Bool = false
+    ) {
+        self.hasCompletedIntro = hasCompletedIntro
+        self.showUncertainMatches = showUncertainMatches
+        self.offerReports = offerReports
+    }
+}
+
 /// Lokale Einstellungen in `UserDefaults`. Thread-sicher; von UI und Warn-Engine nutzbar.
 /// Enthält keine Standortverläufe, keine Warnhistorie und keine Kennungen.
 public final class PreferencesStore: Sendable {
@@ -21,6 +44,7 @@ public final class PreferencesStore: Sendable {
         static let warningSettings = "lb.warnings.settings.v1"
         static let mapFilter = "lb.map.filter.v1"
         static let manualPlace = "lb.nearby.manualPlace.v1"
+        static let glassesPreferences = "lb.glasses.preferences.v1"
     }
 
     // UserDefaults ist laut Apple thread-sicher.
@@ -52,9 +76,14 @@ public final class PreferencesStore: Sendable {
         }
     }
 
+    public var glassesPreferences: GlassesPreferences {
+        get { decode(GlassesPreferences.self, forKey: Key.glassesPreferences) ?? .default }
+        set { encode(newValue, forKey: Key.glassesPreferences) }
+    }
+
     /// Setzt alle App-Einstellungen zurück (Datenschutz-Cockpit).
     public func resetAll() {
-        for key in [Key.onboardingCompleted, Key.warningSettings, Key.mapFilter, Key.manualPlace] {
+        for key in [Key.onboardingCompleted, Key.warningSettings, Key.mapFilter, Key.manualPlace, Key.glassesPreferences] {
             defaults.removeObject(forKey: key)
         }
     }

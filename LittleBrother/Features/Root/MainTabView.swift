@@ -1,8 +1,9 @@
 import LBAppCore
 import LBDomain
 import SwiftUI
+import UIKit
 
-/// Tabs Karte | Umgebung | Mehr, jeweils mit eigenem NavigationStack.
+/// Tabs Karte | Umgebung | Brillen | Mehr, jeweils mit eigenem NavigationStack.
 struct MainTabView: View {
     let session: AppSession
     @Environment(\.scenePhase) private var scenePhase
@@ -25,6 +26,13 @@ struct MainTabView: View {
                 }
                 .contentForegroundStyle()
             }
+            Tab("Brillen", systemImage: "eyeglasses", value: AppTab.glasses) {
+                NavigationStack(path: $router.glassesPath) {
+                    GlassesScreen(model: session.glasses, onInspect: { router.glassesPath.append(.glassesInfo) })
+                        .navigationDestination(for: AppRoute.self) { RouteDestination(route: $0, session: session) }
+                }
+                .contentForegroundStyle()
+            }
             Tab("Mehr", systemImage: "ellipsis", value: AppTab.more) {
                 NavigationStack(path: $router.morePath) {
                     MoreScreen(session: session)
@@ -42,11 +50,25 @@ struct MainTabView: View {
             session.map.clearSelection()
             session.router.open(AppLink(url: url) ?? .invalid)
         }
+        // Während einer Brillen-Suche bleibt der Bildschirm an, auch auf einem anderen Tab oder in
+        // einer Unteransicht. Die Suche endet beim Wechsel in den Hintergrund, damit auch die Sperre.
+        .onChange(of: session.glasses.keepsScreenAwake, initial: true) { _, keepAwake in
+            UIApplication.shared.isIdleTimerDisabled = keepAwake
+        }
         // Updateprüfung erst nach Anzeige der Oberfläche; das Modell begrenzt auf einmal pro Tag.
         .task { await session.app.automaticUpdateCheckIfDue() }
         .onChange(of: scenePhase) { _, phase in
-            guard phase == .active else { return }
-            Task { await session.app.automaticUpdateCheckIfDue() }
+            switch phase {
+            case .active:
+                session.glasses.retryAvailabilityCheck()
+                Task { await session.app.automaticUpdateCheckIfDue() }
+            case .background:
+                session.glasses.handleDidEnterBackground()
+            case .inactive:
+                break
+            @unknown default:
+                break
+            }
         }
     }
 }
@@ -61,6 +83,12 @@ struct RouteDestination: View {
             CameraDetailView(model: session.detailModel(for: id), session: session)
         case .invalidLink:
             InvalidLinkView()
+        case .glassesInfo:
+            GlassesInfoView()
+        #if DEBUG
+        case .glassesDebug:
+            GlassesDebugLogView(model: session.glasses)
+        #endif
         case .warnings:
             WarningSettingsView(dependencies: session.dependencies)
         case .dataStatus:

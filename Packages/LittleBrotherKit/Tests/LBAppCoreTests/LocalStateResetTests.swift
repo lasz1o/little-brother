@@ -48,18 +48,33 @@ struct LocalStateResetTests {
             CooldownState(expiries: [camera.id: harness.clock.now.addingTimeInterval(600)]),
             now: harness.clock.now
         )
+        preferences.glassesPreferences = GlassesPreferences(
+            hasCompletedIntro: true,
+            showUncertainMatches: true,
+            offerReports: true
+        )
 
         var navigationResetCount = 0
+        let scanner = IdleMockGlassesScanner()
+        let glasses = GlassesScanModel(scanner: scanner, preferences: preferences)
+        glasses.completeIntro(offerReports: true)
+        glasses.startScan()
+        #expect(glasses.keepsScreenAwake)
+
         await LocalStateReset.perform(
             preferences: preferences,
             warnings: harness.controller,
             map: map,
             nearby: nearby,
             app: app,
+            glasses: glasses,
             onResetNavigation: { navigationResetCount += 1 }
         )
 
         #expect(!app.hasCompletedOnboarding)
+        #expect(!glasses.hasCompletedIntro)
+        #expect(!glasses.keepsScreenAwake)
+        #expect(preferences.glassesPreferences == .default)
         #expect(app.phase == .ready(info))
         #expect(map.filter == .default)
         #expect(map.selection == nil)
@@ -73,4 +88,16 @@ struct LocalStateResetTests {
         #expect(harness.location.held.isEmpty)
         #expect(harness.cooldowns.load(now: harness.clock.now).isEmpty)
     }
+}
+
+@MainActor
+private final class IdleMockGlassesScanner: GlassesScanning {
+    var authorization: BluetoothAuthorization = .allowed
+    var radioState: BluetoothRadioState = .poweredOn
+    var onStateChange: (@MainActor (BluetoothRadioState, BluetoothAuthorization) -> Void)?
+    var onAdvertisement: (@MainActor (BLEAdvertisement) -> Void)?
+    var recentRawLogs: [RawBLEAdvertisementLog] = []
+    func startScanning() {}
+    func stopScanning() {}
+    func clearRawLogs() { recentRawLogs.removeAll() }
 }

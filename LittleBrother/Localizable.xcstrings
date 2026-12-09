@@ -133,6 +133,26 @@
         }
       }
     },
+    "%@ · %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "%@ · Dauer %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · Duration %2$@"
+          }
+        }
+      }
+    },
     "%@ · zuletzt geändert am %@" : {
       "localizations" : {
         "de" : {
@@ -145,6 +165,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ · last edited on %2$@"
+          }
+        }
+      }
+    },
+    "%lld Kamerabrillen-Signaturen empfangen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld camera glasses signatures detected."
           }
         }
       }
@@ -296,6 +326,36 @@
         }
       }
     },
+    "%lld min %lld s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld min %2$lld s"
+          }
+        }
+      }
+    },
+    "%lld mögliche Kamerabrillen-Signaturen empfangen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld possible camera glasses signatures detected."
+          }
+        }
+      }
+    },
+    "%lld s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s"
+          }
+        }
+      }
+    },
     "%lld von %lld Zeichen" : {
       "localizations" : {
         "en" : {
@@ -396,12 +456,32 @@
         }
       }
     },
+    "Aktuelle Hinweise" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current notices"
+          }
+        }
+      }
+    },
     "Aktueller Standort (wird nicht gespeichert)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current location (not stored)"
+          }
+        }
+      }
+    },
+    "Alle Funksignale bleiben nur flüchtig im Arbeitsspeicher. Du kannst nach der Suche freiwillig einen stark gekürzten Bericht teilen – ohne Ort, Uhrzeit oder Namen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All radio signals remain only transiently in memory. After a scan, you can optionally share a heavily redacted report — with no location, time of day, or names."
           }
         }
       }
@@ -436,6 +516,16 @@
         }
       }
     },
+    "Am besten beim Ankommen starten – getragene Brillen funken oft nur beim Einschalten oder aus dem Etui." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Best started when arriving—worn glasses often advertise only briefly when powering on or leaving their case."
+          }
+        }
+      }
+    },
     "An" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -453,6 +543,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Send to OpenStreetMap"
+          }
+        }
+      }
+    },
+    "An einer oder beiden Ecken vorn sitzt statt eines einfachen Ziernietes ein kleines rundes Linsenmodul in einer Verdickung des Rahmens." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instead of a flat decorative rivet, a small round camera lens sits inside a thicker corner of the front frame."
+          }
+        }
+      }
+    },
+    "Andere / unbekannt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other / unknown"
           }
         }
       }
@@ -537,6 +647,26 @@
         }
       }
     },
+    "Auch unsichere Treffer zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include uncertain matches"
+          }
+        }
+      }
+    },
+    "Auf GitHub melden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report on GitHub"
+          }
+        }
+      }
+    },
     "Auf Wunsch gibt die App Hinweise, wenn du dich einer bekannten Kamera näherst. Die Entscheidung fällt lokal auf diesem iPhone." : {
       "localizations" : {
         "en" : {
@@ -567,6 +697,16 @@
         }
       }
     },
+    "Auf diesem Gerät ist kein E-Mail-Konto eingerichtet. Du kannst den Bericht stattdessen kopieren oder als GitHub-Issue öffnen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No email account is set up on this device. You can copy the report or open it as a GitHub issue instead."
+          }
+        }
+      }
+    },
     "Auf diesem Gerät ist kein Kompass verfügbar." : {
       "localizations" : {
         "en" : {
@@ -577,12 +717,42 @@
         }
       }
     },
+    "Aufnahme-LED an der Ecke" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording LED near the corner"
+          }
+        }
+      }
+    },
+    "Aufnahme-LED, Linse, Bügel und rechtliche Einordnung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording LED, lens, temple arm, and legal overview"
+          }
+        }
+      }
+    },
     "Aus" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Off"
+          }
+        }
+      }
+    },
+    "Aus Dokumentationen abgeleitete Kennung – Fehlalarme sind möglich." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identifier derived from documentation — false positives are possible."
           }
         }
       }
@@ -617,12 +787,42 @@
         }
       }
     },
+    "Auslösen über Zuruf (z. B. „Hey Meta …“) oder durch kurzes Antippen bzw. Drücken an der Oberseite des Bügels." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triggered by voice prompt (e.g. “Hey Meta …”) or by tapping or pressing the top of the temple arm."
+          }
+        }
+      }
+    },
     "Auto" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Car"
+          }
+        }
+      }
+    },
+    "BLE-Rohpakete" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BLE Raw Packets"
+          }
+        }
+      }
+    },
+    "BLE-Rohpakete (Debug)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BLE Raw Packets (Debug)"
           }
         }
       }
@@ -687,12 +887,42 @@
         }
       }
     },
+    "Bei hellem Sonnenlicht, aus seitlichem Winkel oder auf mehrere Meter Entfernung ist die LED schwer zu sehen. Bei manchen Modellen leuchtet sie für reine Sprach-/KI-Abfragen nicht mit und wird eine Verdeckung teils nur beim Videostart geprüft (HmbBfDI, September 2026)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In bright sunlight, from side angles, or at several meters distance, the LED is hard to spot. On some models it stays off for voice-only AI queries, and obstruction checks may only run when video starts (HmbBfDI, September 2026)."
+          }
+        }
+      }
+    },
+    "Beide Wege öffnen die Suche und lassen sich jederzeit im Tab „Brillen“ ändern. Erst beim Start der Suche fragt iOS nach der Bluetooth-Erlaubnis." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both options open the scanner and can be changed anytime in the Glasses tab. iOS asks for Bluetooth permission only when you start a scan."
+          }
+        }
+      }
+    },
     "Beim Betreten eines Bereichs: eine Position und ein Bereichshinweis mit der ungefähren Zahl bekannter Kameras." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "When you enter an area: one position fix and an area alert with the approximate number of known cameras."
+          }
+        }
+      }
+    },
+    "Beim Verlassen der App beendet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopped when leaving the app"
           }
         }
       }
@@ -859,12 +1089,82 @@
         }
       }
     },
+    "Bereit zur Suche" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready to scan"
+          }
+        }
+      }
+    },
     "Bereits gemeldet (Cooldown)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Already alerted (cooldown)"
+          }
+        }
+      }
+    },
+    "Bericht erstellen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Report …"
+          }
+        }
+      }
+    },
+    "Bericht kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Report"
+          }
+        }
+      }
+    },
+    "Bericht kopiert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report Copied"
+          }
+        }
+      }
+    },
+    "Bericht selbst teilen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Report Yourself"
+          }
+        }
+      }
+    },
+    "Berichte anbieten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offer Reports"
+          }
+        }
+      }
+    },
+    "Berichte nach der Suche anbieten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offer reports after scan"
           }
         }
       }
@@ -999,12 +1299,122 @@
         }
       }
     },
+    "Bluetooth Low Energy nicht verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth Low Energy unavailable"
+          }
+        }
+      }
+    },
+    "Bluetooth ist ausgeschaltet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth Is Turned Off"
+          }
+        }
+      }
+    },
+    "Bluetooth startet neu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth Is Restarting"
+          }
+        }
+      }
+    },
+    "Bluetooth war während der Suche nicht mehr verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth became unavailable during the scan"
+          }
+        }
+      }
+    },
+    "Bluetooth-Zugriff fehlt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth Access Missing"
+          }
+        }
+      }
+    },
     "Breite %@, Länge %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Latitude %1$@, longitude %2$@"
+          }
+        }
+      }
+    },
+    "Breiterer Bügel und Aufnahmetaste" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thicker temple arm and capture button"
+          }
+        }
+      }
+    },
+    "Brillen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glasses"
+          }
+        }
+      }
+    },
+    "Brilliant Labs Frame oder Halo – wahrscheinlich eine Kamerabrille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brilliant Labs Frame or Halo — likely camera glasses"
+          }
+        }
+      }
+    },
+    "Brilliant Labs Frame – wahrscheinlich eine Kamerabrille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brilliant Labs Frame — likely camera glasses"
+          }
+        }
+      }
+    },
+    "Brilliant Labs Halo – wahrscheinlich eine Kamerabrille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brilliant Labs Halo — likely camera glasses"
+          }
+        }
+      }
+    },
+    "Brilliant Labs – mögliche Kamerabrille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brilliant Labs — possible camera glasses"
           }
         }
       }
@@ -1109,6 +1519,16 @@
         }
       }
     },
+    "Das GitHub-Issue ist öffentlich und unter deinem GitHub-Konto sichtbar; der Bericht selbst enthält keine Angaben über dich." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The GitHub issue is public and linked to your GitHub account; the report text itself contains no personal details about you."
+          }
+        }
+      }
+    },
     "Das Kartenbild für den angezeigten Ausschnitt lädt Apple Maps." : {
       "localizations" : {
         "en" : {
@@ -1129,12 +1549,32 @@
         }
       }
     },
+    "Das Tragen einer Kamerabrille ist nicht verboten, und das Filmen im öffentlichen Raum ist nicht pauschal strafbar. Strafbar können unbefugte Aufnahmen in Wohnungen und in gegen Einblick besonders geschützten Räumen sein (§ 201a StGB), unbefugte Aufnahmen intimer Körperbereiche (§ 184k StGB) und das unbefugte Aufnehmen nichtöffentlich gesprochener Worte (§ 201 StGB). § 22 KUG regelt das Verbreiten von Bildnissen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wearing camera glasses is not prohibited, and filming in public is not a criminal offence as such. Under German law, unauthorized recordings in homes and in rooms specially protected from view can be punishable (Section 201a StGB), as can unauthorized recordings of intimate body areas (Section 184k StGB) and unauthorized recording of words not spoken in public (Section 201 StGB). Section 22 KUG governs the distribution of images of a person."
+          }
+        }
+      }
+    },
     "Das angebotene Update war ungültig und wurde verworfen. Die bisherigen Daten bleiben aktiv." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The offered update was invalid and has been discarded. The existing data remains active."
+          }
+        }
+      }
+    },
+    "Das bedeutet nicht, dass gerade aufgenommen wird. Bitte sprich niemanden allein wegen dieses Hinweises an." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This does not prove anyone is recording. Do not confront anyone solely based on this notice."
           }
         }
       }
@@ -1155,6 +1595,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This happens locally on this iPhone."
+          }
+        }
+      }
+    },
+    "Das schließt nicht aus, dass eine Kamerabrille in der Nähe ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This does not rule out that camera glasses are nearby."
           }
         }
       }
@@ -1359,6 +1809,16 @@
         }
       }
     },
+    "Deine Beobachtung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Observation"
+          }
+        }
+      }
+    },
     "Der Datenstand schließt diese Kamera von Hinweisen aus, zum Beispiel aus rechtlichen Gründen." : {
       "localizations" : {
         "en" : {
@@ -1515,6 +1975,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The viewing direction is only measured when you determine it for a report, and only used if you choose to."
+          }
+        }
+      }
+    },
+    "Die Bluetooth-Suche zeigt nur ein Funksignal in der Nähe – sie beweist keine aktive Aufnahme. Ob es sich tatsächlich um eine Kamerabrille handelt, lässt sich nur vorsichtig vor Ort erkennen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth scanning only detects nearby radio signals — it cannot prove active recording. Whether someone is wearing camera glasses can only be judged carefully on site."
+          }
+        }
+      }
+    },
+    "Die Bluetooth-Verbindung wird kurz neu aufgebaut. Versuche es gleich erneut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth is resetting briefly. Try again in a moment."
           }
         }
       }
@@ -1699,6 +2179,16 @@
         }
       }
     },
+    "Die Suche läuft nur, solange diese App offen ist – höchstens 30 Minuten. Im Hintergrund findet unter iOS keine Suche statt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanning runs only while this app is open in the foreground — for at most 30 minutes. No background scanning happens on iOS."
+          }
+        }
+      }
+    },
     "Die Suche nutzt Apple Maps. Deine Eingaben gehen an Apple; LittleBrother speichert keine Suchhistorie." : {
       "localizations" : {
         "en" : {
@@ -1789,6 +2279,16 @@
         }
       }
     },
+    "Dies ist eine sachliche Übersicht und keine Rechtsberatung. Bitte sprich niemanden allein wegen eines Bluetooth-Hinweises an – Verwechslungen mit normalen Brillen oder anderen Geräten sind möglich." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is factual overview information, not legal advice. Please do not approach anyone solely because of a Bluetooth notice — false positives with regular glasses or other devices are possible."
+          }
+        }
+      }
+    },
     "Diese Angaben stammen aus OpenStreetMap und wurden nicht vor Ort bestätigt. Sie sind kein Nachweis, dass die Kamera in Betrieb ist oder aufzeichnet. Erfassungsbereich und Reichweite sind nicht bekannt." : {
       "localizations" : {
         "en" : {
@@ -1855,6 +2355,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This place could not be resolved. Try another suggestion."
+          }
+        }
+      }
+    },
+    "Dieses Gerät unterstützt die erforderliche Bluetooth-Suche nicht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device does not support the required Bluetooth scan."
           }
         }
       }
@@ -1939,6 +2449,16 @@
         }
       }
     },
+    "Eindeutige Signatur" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Specific signature"
+          }
+        }
+      }
+    },
     "Eine Karte bekannter, stationärer Überwachungskameras in Deutschland – lokal, ohne Konto und ohne Tracking." : {
       "localizations" : {
         "en" : {
@@ -1990,12 +2510,32 @@
         }
       }
     },
+    "Einstellungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
     "Einstellungen öffnen" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open Settings"
+          }
+        }
+      }
+    },
+    "Elektronik und Akku machen die Bügel oft breiter als bei normalen Brillen; oben am rechten Bügel sitzt bei vielen Modellen eine kleine Auslösetaste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Electronics and battery often make temple arms thicker than on standard frames; many models have a small shutter button on top of the right arm."
           }
         }
       }
@@ -2040,12 +2580,32 @@
         }
       }
     },
+    "Enthält keinen Ort, keine Uhrzeit, keine Geräteadresse und keine Klartext-Namen. Nutzdaten sind auf die ersten 8 Bytes gekürzt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contains no location, time of day, device address, or plaintext device names. Payloads are truncated to the first 8 bytes."
+          }
+        }
+      }
+    },
     "Ergebnis" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Result"
+          }
+        }
+      }
+    },
+    "Erkennungshilfe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to Spot"
           }
         }
       }
@@ -2066,6 +2626,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allowed"
+          }
+        }
+      }
+    },
+    "Erneut prüfen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Again"
+          }
+        }
+      }
+    },
+    "Erneut suchen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan Again"
           }
         }
       }
@@ -2117,6 +2697,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Created: %@"
+          }
+        }
+      }
+    },
+    "Es gibt bewusst kein Freitextfeld. So bleiben persönliche Angaben ausgeschlossen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is intentionally no free-text field so personal information cannot be included."
           }
         }
       }
@@ -2181,6 +2771,16 @@
         }
       }
     },
+    "Es wird nichts gespeichert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing Is Stored"
+          }
+        }
+      }
+    },
     "Etwa %lld im Umkreis – Hinweis im Hintergrund, ohne genaue Entfernung." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2202,6 +2802,36 @@
         }
       }
     },
+    "Experimentell · Ohne Gewähr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimental · No warranty"
+          }
+        }
+      }
+    },
+    "Experimentell. Ohne Gewähr." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimental. No Warranty."
+          }
+        }
+      }
+    },
+    "Experimentell. Ohne Gewähr. Wird mit euren Berichten besser." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimental. No warranty. Improves with your reports."
+          }
+        }
+      }
+    },
     "Experimentell: Hinweise können deutlich später kommen oder ausbleiben, vor allem im Stromsparmodus oder ohne Hintergrundaktualisierung. iOS speichert die Mittelpunkte der registrierten Bereiche lokal, auch über das Beenden der App hinaus." : {
       "localizations" : {
         "en" : {
@@ -2218,6 +2848,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bike"
+          }
+        }
+      }
+    },
+    "Fehlalarme durch andere Geräte sind möglich. Ein Hinweis zeigt nur ein Funksignal – nicht, ob gerade aufgenommen wird. Die Erkennung lebt von Rückmeldungen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "False alarms from other devices are possible. A notice only shows a radio signal — not whether a recording is taking place. Detection depends on community feedback."
           }
         }
       }
@@ -2504,6 +3144,36 @@
         }
       }
     },
+    "Getragene Brillen funken oft nur selten. „Nichts gefunden“ bedeutet nicht, dass keine Brille in der Nähe ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Worn glasses rarely advertise. “Nothing found” does not mean there are no glasses nearby."
+          }
+        }
+      }
+    },
+    "Getragene Brillen funken oft nur selten. „Nichts gefunden“ schließt keine Brille aus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Worn glasses rarely advertise. \"Nothing found\" does not rule out glasses nearby."
+          }
+        }
+      }
+    },
+    "Getragene Brillen funken selten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Worn Glasses Rarely Broadcast"
+          }
+        }
+      }
+    },
     "Gewählter Ort (Umgebung)" : {
       "localizations" : {
         "en" : {
@@ -2520,6 +3190,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limitations"
+          }
+        }
+      }
+    },
+    "Grenzen der Aufnahme-LED" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limits of the Recording LED"
           }
         }
       }
@@ -2610,6 +3290,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Group; the number is how many cameras it holds"
+          }
+        }
+      }
+    },
+    "Hast du eine Kamerabrille gesehen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did you see camera glasses?"
           }
         }
       }
@@ -2758,6 +3448,16 @@
         }
       }
     },
+    "Hinweis unsicher – auch VR-Headsets oder Zubehör können diese Kennung senden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uncertain match — VR headsets or accessories may also broadcast this identifier."
+          }
+        }
+      }
+    },
     "Hinweis zugestellt" : {
       "localizations" : {
         "en" : {
@@ -2824,6 +3524,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alerts off"
+          }
+        }
+      }
+    },
+    "Hinweise aus dieser Suche" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notices from this scan"
           }
         }
       }
@@ -2998,12 +3708,32 @@
         }
       }
     },
+    "In Funkreichweite" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Within radio range"
+          }
+        }
+      }
+    },
     "In den iOS-Einstellungen aus" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Off in iOS Settings"
+          }
+        }
+      }
+    },
+    "In der Nähe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nearby"
           }
         }
       }
@@ -3034,6 +3764,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Is it one of these cameras?"
+          }
+        }
+      }
+    },
+    "Ja" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes"
           }
         }
       }
@@ -3135,6 +3875,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Camera, type unknown"
+          }
+        }
+      }
+    },
+    "Kamerabrillen erkennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spotting Camera Glasses"
+          }
+        }
+      }
+    },
+    "Kamerabrillen-Suche (Bluetooth)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera glasses scan (Bluetooth)"
           }
         }
       }
@@ -3249,6 +4009,16 @@
         }
       }
     },
+    "Kameralinse am Rahmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera lens on the frame"
+          }
+        }
+      }
+    },
     "Kamerapack: Generation %lld, Stand %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3357,6 +4127,16 @@
         }
       }
     },
+    "Karte, Umgebung und Hinweise funktionieren weiterhin ohne Bluetooth." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map, Nearby, and Alerts continue to work without Bluetooth."
+          }
+        }
+      }
+    },
     "Kartenansicht" : {
       "localizations" : {
         "en" : {
@@ -3427,6 +4207,16 @@
         }
       }
     },
+    "Kein Beweis für eine Aufnahme – bitte niemanden allein wegen dieses Hinweises ansprechen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does not prove anyone is recording—do not confront anyone solely based on this notice."
+          }
+        }
+      }
+    },
     "Kein Konto, kein Tracking" : {
       "localizations" : {
         "en" : {
@@ -3477,6 +4267,16 @@
         }
       }
     },
+    "Keine Gewähr, keine Aufnahme-Erkennung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Warranty, No Recording Detection"
+          }
+        }
+      }
+    },
     "Keine Hinweise: %@" : {
       "localizations" : {
         "en" : {
@@ -3517,12 +4317,62 @@
         }
       }
     },
+    "Keine Mail-App verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Mail App Available"
+          }
+        }
+      }
+    },
     "Keine Namen, Kennzeichen oder anderen personenbezogenen Angaben in der Beschreibung." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No names, license plates or other personal data in the description."
+          }
+        }
+      }
+    },
+    "Keine Rohpakete" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Raw Packets"
+          }
+        }
+      }
+    },
+    "Keine Verbindung zu den Herstellern (Meta, EssilorLuxottica, Snap, Brilliant Labs, Mentra, Rokid); Markennamen dienen ausschließlich zur sachlichen Einordnung und gehören ihren jeweiligen Inhabern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No affiliation with manufacturers (Meta, EssilorLuxottica, Snap, Brilliant Labs, Mentra, Rokid); brand names are used solely for factual identification and belong to their respective owners."
+          }
+        }
+      }
+    },
+    "Keine Verbindung zu den genannten Herstellern; Markennamen dienen nur der Einordnung und gehören ihren jeweiligen Inhabern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No affiliation with the named manufacturers; brand names are used solely for identification and belong to their respective owners."
+          }
+        }
+      }
+    },
+    "Keine bekannte Signatur empfangen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No known signature received."
           }
         }
       }
@@ -3557,6 +4407,16 @@
         }
       }
     },
+    "Kennung aus dem Meta-Umfeld: Auch andere Meta-Geräte ohne Kamera können ähnlich funken." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meta ecosystem identifier: other Meta devices without a camera can advertise similarly."
+          }
+        }
+      }
+    },
     "Kennzeichenerfassung" : {
       "localizations" : {
         "en" : {
@@ -3573,6 +4433,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compass"
+          }
+        }
+      }
+    },
+    "Konzernkennung von EssilorLuxottica – kann auch Audiobrillen ohne Kamera betreffen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EssilorLuxottica company identifier — may also match audio-only glasses without a camera."
           }
         }
       }
@@ -3607,12 +4477,32 @@
         }
       }
     },
+    "LED, Linse, Bügel und rechtliche Einordnung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LED, lens, temple arm, and legal overview"
+          }
+        }
+      }
+    },
     "Laufende Position" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current position"
+          }
+        }
+      }
+    },
+    "Leeren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear"
           }
         }
       }
@@ -3680,6 +4570,16 @@
         }
       }
     },
+    "Letzte Pakete (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent Packets (%lld)"
+          }
+        }
+      }
+    },
     "Link" : {
       "localizations" : {
         "en" : {
@@ -3706,6 +4606,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LittleBrother has no server of its own for this and does not store the report."
+          }
+        }
+      }
+    },
+    "LittleBrother hat keine Erlaubnis für Bluetooth. Ohne sie bleibt die Brillen-Suche deaktiviert; alle übrigen Funktionen der App bleiben voll nutzbar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother does not have Bluetooth permission. Without it, glasses scanning stays disabled while all other app features remain fully usable."
+          }
+        }
+      }
+    },
+    "LittleBrother hat keine Erlaubnis für Bluetooth. Ohne sie bleibt diese Suche deaktiviert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LittleBrother does not have Bluetooth permission. Without it, this scan stays disabled."
           }
         }
       }
@@ -3811,6 +4731,26 @@
         }
       }
     },
+    "Läuft nur im Vordergrund, höchstens 30 Minuten. Während der Suche bleibt der Bildschirm eingeschaltet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runs in the foreground only, for at most 30 minutes. The screen stays awake while scanning."
+          }
+        }
+      }
+    },
+    "Löscht Filter, gewählten Ort, Hinweis- und Brillen-Einstellungen, Sperrzeiten und beendet laufende Hinweise. Die Kameradaten bleiben erhalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clears filters, chosen place, alert and glasses settings, cooldowns, and ends active alerts. Camera data is kept."
+          }
+        }
+      }
+    },
     "Löscht Filter, gewählten Ort, Hinweis-Einstellungen, Sperrzeiten und beendet laufende Hinweise. Die Kameradaten bleiben erhalten." : {
       "localizations" : {
         "en" : {
@@ -3827,6 +4767,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Triggers alerts"
+          }
+        }
+      }
+    },
+    "Manuell beendet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopped manually"
           }
         }
       }
@@ -3951,6 +4901,56 @@
         }
       }
     },
+    "Mentra Live – wahrscheinlich eine Kamerabrille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentra Live — likely camera glasses"
+          }
+        }
+      }
+    },
+    "Mentra-Umfeld – mögliche Kamerabrille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentra ecosystem — possible camera glasses"
+          }
+        }
+      }
+    },
+    "Meta / EssilorLuxottica – möglicherweise eine Kamerabrille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meta / EssilorLuxottica — possible camera glasses"
+          }
+        }
+      }
+    },
+    "Meta / EssilorLuxottica – wahrscheinlich eine Kamerabrille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meta / EssilorLuxottica — likely camera glasses"
+          }
+        }
+      }
+    },
+    "Meta-Umfeld – unsicherer Hinweis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meta ecosystem — uncertain notice"
+          }
+        }
+      }
+    },
     "Mit deinem Standort zeigt die Liste Kameras in deiner Nähe. LittleBrother nutzt ihn nur auf diesem iPhone und speichert ihn nicht. Alternativ kannst du einen Ort suchen." : {
       "localizations" : {
         "en" : {
@@ -4062,12 +5062,62 @@
         }
       }
     },
+    "Mögliche Kamerabrille aus dem Meta-Umfeld empfangen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Possible Meta-ecosystem camera glasses signal received."
+          }
+        }
+      }
+    },
+    "Mögliche Signatur" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Possible signature"
+          }
+        }
+      }
+    },
     "Möglicherweise ist die Meldung trotzdem angekommen. Prüfe vor einem neuen Versuch auf openstreetmap.org, ob an dieser Stelle schon ein neuer Hinweis steht." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The report may have arrived anyway. Before trying again, check on openstreetmap.org whether a new note already exists at this spot."
+          }
+        }
+      }
+    },
+    "Nach 30 Minuten automatisch beendet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatically stopped after 30 minutes"
+          }
+        }
+      }
+    },
+    "Nach Einschätzung des Hamburgischen Datenschutzbeauftragten (HmbBfDI, 2026) gelten bei erkennbaren Aufnahmen fremder Personen regelmäßig strenge DSGVO-Regeln außerhalb des engen privaten Kreises. Zudem gelten örtliche Hausrechtsverbote (etwa in Bädern, Saunen oder Vereinen)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "According to the Hamburg Data Protection Authority (HmbBfDI, 2026), recognizable recordings of other people are generally subject to strict GDPR rules outside close personal circles. Local house rules (e.g. in pools, saunas, or clubs) also apply."
+          }
+        }
+      }
+    },
+    "Nein" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No"
           }
         }
       }
@@ -4192,6 +5242,16 @@
         }
       }
     },
+    "Nur Bluetooth im Vordergrund" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foreground Bluetooth Only"
+          }
+        }
+      }
+    },
     "Nur Kamera-ID und Ablaufzeit, bis zum Ablauf. Es gibt keinen Verlauf." : {
       "localizations" : {
         "en" : {
@@ -4212,6 +5272,26 @@
         }
       }
     },
+    "Nur auf deinen Wunsch geteilt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shared only at your request"
+          }
+        }
+      }
+    },
+    "Nur auf deinen Wunsch im Vordergrund. Bluetooth-Werbesignale werden ausschließlich flüchtig im Arbeitsspeicher geprüft – ohne Verlauf, ohne Geräteadressen und ohne Hintergrundsuche." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only on demand in the foreground. Bluetooth advertising packets are checked solely in temporary memory—no history, no device addresses, and no background scanning."
+          }
+        }
+      }
+    },
     "Nur bekannte OSM-Kameras, ohne Gewähr – lokal" : {
       "localizations" : {
         "en" : {
@@ -4228,6 +5308,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Held only briefly in memory for the map, Nearby and alerts. It is not stored, not logged and not sent to us."
+          }
+        }
+      }
+    },
+    "Nur im Debug-Build sichtbar – im Release nicht enthalten. Zeigt empfangene Pakete der aktuellen Sitzung im Arbeitsspeicher." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visible only in Debug builds — omitted from Release. Shows packets received in memory during the current session."
           }
         }
       }
@@ -4268,6 +5358,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Only if you explicitly confirm a report (“Camera missing?” or a problem with a camera): its text and position are published publicly and anonymously as an OSM note (ODbL). For “Camera missing?” the position is your GPS location, otherwise the position of the camera. OpenStreetMap processes your IP address in doing so. LittleBrother does not store the report."
+          }
+        }
+      }
+    },
+    "Nur wenn du nach einer Suche selbst auf „Bericht erstellen …“ tippst und den Vorschautext teilst (per GitHub-Issue, Mail, Kopie oder Teilen-Dialog). Der Bericht enthält technische Angaben zur Suche und zu erkannten Signaturen, aber keinen Ort, keine Uhrzeit, keine Geräteadresse und keine Klartext-Namen. Nutzdaten werden auf die ersten 8 Bytes gekürzt. Die Vorschau zeigt den vollständigen Inhalt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only when you tap \"Create report…\" after a scan and share the preview text yourself (via GitHub issue, email, copy, or the share sheet). The report contains technical details about the scan and the detected signatures, but no location, no time, no device address, and no plain-text names. Payloads are truncated to the first 8 bytes. The preview shows the complete content."
           }
         }
       }
@@ -4319,6 +5419,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not specified"
+          }
+        }
+      }
+    },
+    "Ohne Berichte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without Reports"
           }
         }
       }
@@ -4580,12 +5690,32 @@
         }
       }
     },
+    "Payload: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payload: %@"
+          }
+        }
+      }
+    },
     "Per GPS, Genauigkeit ca. %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "By GPS, accuracy about %@"
+          }
+        }
+      }
+    },
+    "Per Mail senden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send by Email"
           }
         }
       }
@@ -4810,6 +5940,56 @@
         }
       }
     },
+    "Rechtliche Einordnung (Deutschland)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legal Overview (Germany)"
+          }
+        }
+      }
+    },
+    "Restzeit %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time left %@"
+          }
+        }
+      }
+    },
+    "Restzeit %@ · Bildschirm bleibt an" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time left %@ · Screen stays awake"
+          }
+        }
+      }
+    },
+    "Rokid Glasses – wahrscheinlich eine Kamerabrille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rokid Glasses — likely camera glasses"
+          }
+        }
+      }
+    },
+    "Rokid-Umfeld – mögliche Kamerabrille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rokid ecosystem — possible camera glasses"
+          }
+        }
+      }
+    },
     "Ruhezeit" : {
       "localizations" : {
         "en" : {
@@ -4840,6 +6020,36 @@
         }
       }
     },
+    "Schalte Bluetooth ein, um nach Kamerabrillen zu suchen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Bluetooth to scan for camera glasses."
+          }
+        }
+      }
+    },
+    "Schalte Bluetooth im Kontrollzentrum oder in den Einstellungen ein, um nach Kamerabrillen zu suchen. Karte, Umgebung und Hinweise funktionieren weiterhin ohne Bluetooth." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Bluetooth in Control Center or Settings to scan for camera glasses. Map, Nearby, and Alerts continue to work without Bluetooth."
+          }
+        }
+      }
+    },
+    "Schließt nicht aus, dass eine Brille in der Nähe ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does not rule out glasses nearby."
+          }
+        }
+      }
+    },
     "Schwenkbar" : {
       "localizations" : {
         "en" : {
@@ -4856,6 +6066,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pan-tilt camera (PTZ)"
+          }
+        }
+      }
+    },
+    "Sehr nah" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Very close"
           }
         }
       }
@@ -4880,6 +6100,46 @@
         }
       }
     },
+    "Selbst nachsehen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Yourself"
+          }
+        }
+      }
+    },
+    "Signatur aus dem Rokid-Umfeld empfangen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rokid-ecosystem signature received."
+          }
+        }
+      }
+    },
+    "Signatur einer Brilliant-Labs-Kamerabrille empfangen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brilliant Labs camera glasses signature received."
+          }
+        }
+      }
+    },
+    "Signatur einer Mentra Live empfangen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentra Live signature received."
+          }
+        }
+      }
+    },
     "Sitzung anzeigen oder beenden" : {
       "localizations" : {
         "en" : {
@@ -4896,6 +6156,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Session start"
+          }
+        }
+      }
+    },
+    "Snap-Konzernkennung; nicht eindeutig für Spectacles belegt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snap company identifier; not confirmed specifically for Spectacles."
+          }
+        }
+      }
+    },
+    "Snap-Umfeld – unsicherer Hinweis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snap ecosystem — uncertain notice"
+          }
+        }
+      }
+    },
+    "So erkennst du Kamerabrillen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to Spot Camera Glasses"
           }
         }
       }
@@ -4936,6 +6226,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Storage"
+          }
+        }
+      }
+    },
+    "Sprachbefehle und Griff an den Bügel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice prompts and temple gestures"
           }
         }
       }
@@ -5127,6 +6427,26 @@
         }
       }
     },
+    "Starte die Suche am besten beim Ankommen (z. B. im Café, in der Bahn oder in einem Raum), um Momente des Einschaltens oder Aufsetzens zu erwischen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start scanning when you arrive (e.g. in a café, on a train, or in a room) to catch moments when glasses power on or leave their case."
+          }
+        }
+      }
+    },
+    "Starte die Suche im Brillen-Tab, um BLE-Pakete in der Umgebung mitzulesen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start a scan in the Glasses tab to inspect nearby BLE advertisements."
+          }
+        }
+      }
+    },
     "Startet Hinweise für unterwegs." : {
       "localizations" : {
         "en" : {
@@ -5218,6 +6538,16 @@
         }
       }
     },
+    "Suche beenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop Scan"
+          }
+        }
+      }
+    },
     "Suche einen Ort. Er wird nur auf diesem iPhone gespeichert und funktioniert danach auch offline." : {
       "localizations" : {
         "en" : {
@@ -5228,12 +6558,42 @@
         }
       }
     },
+    "Suche läuft" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanning"
+          }
+        }
+      }
+    },
     "Suche nicht verfügbar" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search not available"
+          }
+        }
+      }
+    },
+    "Suche starten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Scan"
+          }
+        }
+      }
+    },
+    "Sucht auf deinen Wunsch im Vordergrund nach bekannten Bluetooth-Signalen von Kamerabrillen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searches on demand in the foreground for known Bluetooth signals from camera glasses."
           }
         }
       }
@@ -5284,6 +6644,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Southwest"
+          }
+        }
+      }
+    },
+    "Technische Brillen-Berichte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Technical glasses reports"
+          }
+        }
+      }
+    },
+    "Technischer Bericht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Technical Report"
+          }
+        }
+      }
+    },
+    "Teilen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share …"
           }
         }
       }
@@ -5385,6 +6775,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Approximate"
+          }
+        }
+      }
+    },
+    "Unsicher" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unsure"
+          }
+        }
+      }
+    },
+    "Unsichere Regeln treffen häufiger auch andere Geräte wie Meta Quest. Berichte teilst du immer selbst. Keine Verbindung zu den genannten Herstellern; Markennamen gehören ihren jeweiligen Inhabern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uncertain rules more frequently match other devices such as Meta Quest. You always share reports yourself. No affiliation with the named manufacturers; trademarks belong to their respective owners."
+          }
+        }
+      }
+    },
+    "Unsichere Signatur" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uncertain signature"
+          }
+        }
+      }
+    },
+    "Unsichere Signaturen treffen häufiger auch andere Geräte wie Meta-Quest-Headsets. Berichte teilst du immer selbst mit Vorschau – kein automatischer Versand." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uncertain signatures more frequently match other devices such as Meta Quest headsets. You always review and share reports yourself — nothing is sent automatically."
+          }
+        }
+      }
+    },
+    "Unsicheren Hinweis aus dem Meta-Umfeld empfangen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uncertain Meta-ecosystem signal received."
+          }
+        }
+      }
+    },
+    "Unsicheren Hinweis aus dem Snap-Umfeld empfangen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uncertain Snap-ecosystem signal received."
           }
         }
       }
@@ -5520,12 +6970,52 @@
         }
       }
     },
+    "Viele Brillen senden vor allem beim Einschalten, Koppeln oder Herausnehmen aus dem Etui. „Nichts gefunden“ heißt nicht, dass keine Brille da ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Many glasses mainly broadcast while powering on, pairing, or leaving their case. “Nothing found” does not mean no camera glasses are nearby."
+          }
+        }
+      }
+    },
+    "Viele Kamerabrillen zeigen beim Foto oder Video eine kleine LED an der oberen Fassungsecke." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Many camera glasses show a small LED near an upper corner of the front frame during photos or video."
+          }
+        }
+      }
+    },
+    "Vollständiger Bericht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full Report"
+          }
+        }
+      }
+    },
     "Von" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "From"
+          }
+        }
+      }
+    },
+    "Vordergrundsuche · höchstens 30 Min." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foreground only · up to 30 min"
           }
         }
       }
@@ -5546,6 +7036,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What the app does with data is explained in “More › Privacy” and in the privacy policy on the project website."
+          }
+        }
+      }
+    },
+    "Was die Suche kann – und was nicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the Scan Can and Cannot Do"
           }
         }
       }
@@ -5620,6 +7120,16 @@
         }
       }
     },
+    "Welches Modell? (optional)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which model? (optional)"
+          }
+        }
+      }
+    },
     "Wer ein Fahrzeug führt, darf keine Funktionen zur Anzeige von Verkehrsüberwachung nutzen (§ 23 Abs. 1c StVO). LittleBrother schließt Verkehrs- und Kennzeichenkameras sowie im Datenstand gesperrte Kameras von Hinweisen aus. Starte die Sitzung vor der Abfahrt; Bedienung während der Fahrt ist nicht vorgesehen." : {
       "localizations" : {
         "en" : {
@@ -5686,6 +7196,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stored locally, and only if you search for it yourself – never from GPS."
+          }
+        }
+      }
+    },
+    "Wird mit euren Berichten besser – alle Signale bleiben flüchtig im Arbeitsspeicher." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Improves with your reports—all signals stay strictly in temporary memory."
+          }
+        }
+      }
+    },
+    "Woran sich Kamerabrillen erkennen lassen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to Spot Camera Glasses"
           }
         }
       }
@@ -5820,6 +7350,16 @@
         }
       }
     },
+    "Zuletzt gesehen: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last seen: %@"
+          }
+        }
+      }
+    },
     "Zum Beispiel, wenn sie nicht mehr existiert oder Angaben falsch sind." : {
       "localizations" : {
         "en" : {
@@ -5916,6 +7456,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fixed"
+          }
+        }
+      }
+    },
+    "gerade eben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "just now"
           }
         }
       }
@@ -6096,6 +7646,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "uncertain status"
+          }
+        }
+      }
+    },
+    "vor %lld min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min ago"
+          }
+        }
+      }
+    },
+    "vor %lld s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s ago"
           }
         }
       }

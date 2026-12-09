@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "1.0.0",
+  "updatedAt": "2026-12-03",
+  "proximityDefaults": {
+    "windowSeconds": 10,
+    "maxSamples": 9,
+    "nearThresholdDB": -62,
+    "mediumThresholdDB": -75,
+    "minValidRSSI": -90,
+    "hysteresisDB": 3
+  },
+  "exclusions": {
+    "namePrefixes": [
+      "Quest",
+      "Even G1",
+      "Even G2"
+    ],
+    "companyIDs": [
+      "0x10F9",
+      "0x0BC6",
+      "0x05D6",
+      "0x038F",
+      "0x0157",
+      "0x009E",
+      "0x0820",
+      "0x00A3",
+      "0x07DF",
+      "0x0E35",
+      "0x0430",
+      "0x1114"
+    ]
+  },
+  "rules": [
+    {
+      "id": "brilliant-frame-halo-uuid",
+      "vendorFamily": "brilliantLabs",
+      "displayName": "Brilliant Labs Frame / Halo",
+      "confidence": "definite",
+      "serviceUUIDs": [
+        "7A230001-5475-A6A4-654C-8431F6AD49C4"
+      ],
+      "evidence": "belegt",
+      "evidenceURL": "https://github.com/brilliantlabsAR/frame-codebase/blob/main/source/application/bluetooth.c"
+    },
+    {
+      "id": "brilliant-frame-name",
+      "vendorFamily": "brilliantLabs",
+      "displayName": "Brilliant Labs Frame",
+      "confidence": "definite",
+      "nameRegex": "^Frame [0-9A-Fa-f]{2}$",
+      "evidence": "belegt",
+      "evidenceURL": "https://github.com/brilliantlabsAR/frame-codebase/blob/main/source/application/bluetooth.c"
+    },
+    {
+      "id": "brilliant-halo-name",
+      "vendorFamily": "brilliantLabs",
+      "displayName": "Brilliant Labs Halo",
+      "confidence": "definite",
+      "nameRegex": "^Halo [0-9A-Fa-f]{2}$",
+      "evidence": "belegt",
+      "evidenceURL": "https://github.com/brilliantlabsAR/halo-firmware/blob/main/modules/halo/src/ble_connection.c"
+    },
+    {
+      "id": "mentra-live-name",
+      "vendorFamily": "mentra",
+      "displayName": "Mentra Live",
+      "confidence": "definite",
+      "namePrefixes": [
+        "MENTRA_LIVE_BLE",
+        "MENTRA_LIVE_BT",
+        "mentra_live"
+      ],
+      "evidence": "belegt",
+      "evidenceURL": "https://github.com/Mentra-Community/MentraOS/blob/main/mobile/modules/bluetooth-sdk/android/src/main/java/com/mentra/bluetoothsdk/sgcs/MentraLive.kt"
+    },
+    {
+      "id": "mentra-live-mfd",
+      "vendorFamily": "mentra",
+      "displayName": "Mentra Live",
+      "confidence": "definite",
+      "companyID": "0xB822",
+      "payloadConstraint": {
+        "minLength": 12,
+        "byteEquals": [],
+        "byteRanges": [
+          {
+            "offset": 6,
+            "min": 2,
+            "max": 15
+          }
+        ],
+        "byteSequences": [
+          {
+            "offset": 10,
+            "hex": "4D50"
+          }
+        ]
+      },
+      "evidence": "belegt",
+      "evidenceURL": "https://github.com/Mentra-Community/MentraOS/blob/main/mobile/modules/bluetooth-sdk/android/src/main/java/com/mentra/bluetoothsdk/sgcs/MentraLivePairingAdvertisement.kt"
+    },
+    {
+      "id": "rokid-glasses-uuid",
+      "vendorFamily": "rokid",
+      "displayName": "Rokid Glasses",
+      "confidence": "definite",
+      "serviceUUIDs": [
+        "9100"
+      ],
+      "falsePositiveNoteKey": "rokid_unverified",
+      "evidence": "Sekundärquelle",
+      "evidenceURL": "https://github.com/buildwithfenna/rokid-docs/blob/main/cxr-m/device-connection.md"
+    },
+    {
+      "id": "meta-cid-01ab",
+      "vendorFamily": "meta",
+      "displayName": "Meta / EssilorLuxottica",
+      "confidence": "possible",
+      "companyID": "0x01AB",
+      "falsePositiveNoteKey": "meta_company_id",
+      "evidence": "belegt",
+      "evidenceURL": "https://github.com/NullPxl/banrays"
+    },
+    {
+      "id": "luxottica-cid-0d53",
+      "vendorFamily": "meta",
+      "displayName": "Meta / EssilorLuxottica",
+      "confidence": "possible",
+      "companyID": "0x0D53",
+      "falsePositiveNoteKey": "luxottica_company_id",
+      "evidence": "registriert, ohne Feldbeleg",
+      "evidenceURL": "https://bitbucket.org/bluetooth-SIG/public/src/main/assigned_numbers/company_identifiers/company_identifiers.yaml"
+    },
+    {
+      "id": "meta-glasses-name",
+      "vendorFamily": "meta",
+      "displayName": "Meta / EssilorLuxottica",
+      "confidence": "possible",
+      "namePrefixes": [
+        "Oakley Meta",
+        "Ray-Ban",
+        "RB Meta",
+        "Meta RB"
+      ],
+      "falsePositiveNoteKey": "meta_name_prefix",
+      "evidence": "belegt für „Oakley Meta“, übrige Muster ohne Feldbeleg",
+      "evidenceURL": "https://github.com/yjeanrenaud/yj_nearbyglasses/pull/64"
+    },
+    {
+      "id": "snap-cid-03c2",
+      "vendorFamily": "snap",
+      "displayName": "Snap Spectacles",
+      "confidence": "possible",
+      "companyID": "0x03C2",
+      "falsePositiveNoteKey": "snap_unverified",
+      "evidence": "registriert, ohne Feldbeleg",
+      "evidenceURL": "https://bitbucket.org/bluetooth-SIG/public/src/main/assigned_numbers/company_identifiers/company_identifiers.yaml"
+    },
+    {
+      "id": "snap-fe45-uuid",
+      "vendorFamily": "snap",
+      "displayName": "Snap Spectacles",
+      "confidence": "possible",
+      "serviceUUIDs": [
+        "FE45"
+      ],
+      "falsePositiveNoteKey": "snap_unverified",
+      "evidence": "registriert, ohne Feldbeleg",
+      "evidenceURL": "https://bitbucket.org/bluetooth-SIG/public/src/main/assigned_numbers/uuids/member_uuids.yaml"
+    },
+    {
+      "id": "meta-fd5f-uuid",
+      "vendorFamily": "meta",
+      "displayName": "Meta",
+      "confidence": "uncertain",
+      "serviceUUIDs": [
+        "FD5F"
+      ],
+      "falsePositiveNoteKey": "meta_service_fd5f",
+      "evidence": "belegt (ein Mitschnitt beim Einschalten, zusammen mit 0x01AB; Kennung der Quest-Sparte)",
+      "evidenceURL": "https://github.com/NullPxl/banrays"
+    },
+    {
+      "id": "meta-cid-058e",
+      "vendorFamily": "meta",
+      "displayName": "Meta",
+      "confidence": "uncertain",
+      "companyID": "0x058E",
+      "falsePositiveNoteKey": "meta_quest_058e",
+      "evidence": "belegt",
+      "evidenceURL": "https://github.com/yjeanrenaud/yj_nearbyglasses/issues/28"
+    },
+    {
+      "id": "meta-feb7-uuid",
+      "vendorFamily": "meta",
+      "displayName": "Meta",
+      "confidence": "uncertain",
+      "serviceUUIDs": [
+        "FEB7"
+      ],
+      "falsePositiveNoteKey": "meta_service_feb7",
+      "evidence": "registriert, ohne Feldbeleg",
+      "evidenceURL": "https://bitbucket.org/bluetooth-SIG/public/src/main/assigned_numbers/uuids/member_uuids.yaml"
+    },
+    {
+      "id": "meta-feb8-uuid",
+      "vendorFamily": "meta",
+      "displayName": "Meta",
+      "confidence": "uncertain",
+      "serviceUUIDs": [
+        "FEB8"
+      ],
+      "falsePositiveNoteKey": "meta_quest_feb8",
+      "evidence": "belegt",
+      "evidenceURL": "https://github.com/soyboitech/beacons/blob/main/docs/captures/911-2026-09-11.txt"
+    }
+  ]
+}

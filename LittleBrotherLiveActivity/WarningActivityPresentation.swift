@@ -27,11 +27,11 @@ extension WarningActivityAttributes.TravelMode {
 /// Asset-Katalog und fiele sonst auf Systemblau zurück).
 enum ActivityColor {
     static let iris = dynamic(light: 0x763DFE, dark: 0xA97BFF)
-    static let warning = dynamic(light: 0xC93400, dark: 0xFFB340)
+    static let warning = dynamic(light: 0xA85B00, dark: 0xFFB340)
     /// Nebentext wie `LBColor.secondaryText` der App (mindestens 4,5:1).
     static let secondaryText = dynamic(light: 0x6C6C70, dark: 0xAEAEB2)
     /// „Beenden“ wie „Hinweise beenden“ in der App (`LBColor.failure`).
-    static let failure = dynamic(light: 0xD70015, dark: 0xFF6961)
+    static let failure = dynamic(light: 0xC81D4E, dark: 0xFF5C7A)
 
     private nonisolated static func dynamic(light: Int, dark: Int) -> Color {
         Color(uiColor: UIColor { @Sendable traits in

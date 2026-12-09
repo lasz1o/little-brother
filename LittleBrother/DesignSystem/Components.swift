@@ -104,7 +104,7 @@ struct CameraBadge: View {
     var body: some View {
         Image(systemName: CameraPresentation.markerSymbol(for: camera))
             .font(.body.weight(.semibold))
-            .foregroundStyle(.white)
+            .foregroundStyle(LBColor.onAccent)
             .frame(width: size, height: size)
             .background(camera.alpr == .yes ? LBColor.alpr : LBColor.camera, in: .circle)
             .accessibilityHidden(true)

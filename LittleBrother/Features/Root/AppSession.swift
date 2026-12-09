@@ -10,6 +10,7 @@ final class AppSession {
     let app: AppModel
     let map: MapModel
     let nearby: NearbyModel
+    let glasses: GlassesScanModel
     let router = AppRouter()
     let placeSearch: any PlaceSearching
     let network: NetworkStatus
@@ -38,6 +39,14 @@ final class AppSession {
             location: dependencies.location,
             mapCenter: { [weak map] in map?.visibleRect?.center }
         )
+        let glassesDuration = dependencies.mode == .fixtures
+            ? TimeInterval(FixtureOptions.current.glassesMaxSeconds ?? 30 * 60)
+            : TimeInterval(30 * 60)
+        glasses = GlassesScanModel(
+            scanner: dependencies.glassesScanner,
+            preferences: dependencies.preferences,
+            maxDuration: glassesDuration
+        )
         placeSearch = dependencies.mode == .fixtures ? StaticPlaceSearch.preview : MapKitPlaceSearch()
         app.onPackChanged = { [weak warnings = dependencies.warnings] in warnings?.dataDidChange() }
     }
@@ -51,6 +60,7 @@ final class AppSession {
             map: map,
             nearby: nearby,
             app: app,
+            glasses: glasses,
             onResetNavigation: { router.reset() }
         )
     }
